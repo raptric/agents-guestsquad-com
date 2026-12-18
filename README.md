@@ -53,6 +53,15 @@ An article whose `topic` is not in `topics.json` fails the build with a clear er
 | `/index.md`, `/agents.md` | Home as Markdown, instructions for agents |
 | `/llms.txt`, `/llms-full.txt` | Site index, all articles in one file |
 | `/search-index.json` | Articles, topics and tags as JSON |
+| `/api/v1/*`, `/openapi.json` | Read-only JSON API (serverless) and its OpenAPI 3.1 spec |
+| `/mcp`, `/mcp/server-card` | Stateless read-only MCP server (serverless) and its server card |
+| `/webmcp.js` | WebMCP tools registered in supporting browsers |
+| `/.well-known/ard.json` | Agent discovery index (MCP server and API) |
+| `/docs/` | Public docs page, from `src/content/pages/docs.md` |
 | `/sitemap.xml`, `/rss.xml`, `/robots.txt` | Standard discovery files |
 
 No cookies, no analytics, no forms, no environment variables.
+
+## How new articles reach the API, MCP server and WebMCP
+
+They all read the same `src/content/articles/` files as the pages. Push a new article to `main`; Vercel rebuilds and redeploys; the pages, `search-index.json`, `llms.txt`, the API, the MCP server and WebMCP all include it. Nothing else to update. Vercel clears its cache on every deploy, so there is no stale data.
