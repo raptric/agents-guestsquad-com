@@ -21,6 +21,14 @@ const year = new Date().getFullYear();
 ) : (
 <footer class="site-footer">
   <div class="wrap footer-inner">
+    <div class="footer-cta">
+      <p>{SITE.footerCta.heading}</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href={SITE.footerCta.primary.href}>{SITE.footerCta.primary.label}</a>
+        <a class="btn btn-ghost" href={SITE.footerCta.secondary.href}>{SITE.footerCta.secondary.label}</a>
+      </div>
+    </div>
+    <hr class="footer-rule" />
     <div class="footer-cols">
       <nav aria-label="Topics">
         <h2>Topics</h2>
@@ -57,7 +65,6 @@ const year = new Date().getFullYear();
         </ul>
       </nav>
     </div>
-    <hr class="footer-rule" />
     <a class="footer-brand" href="/">
       <img src="/brand-assets/guestsquad-logo-horizontal.svg" alt="" width="160" height="28" />
       <span class="visually-hidden">Guest Squad Articles home</span>

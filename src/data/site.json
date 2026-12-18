@@ -9,10 +9,33 @@
   "about": "Guest Squad is a managed hospitality call center and guest operations provider for hotels, hotel groups and vacation rental operators: guest calls, reservations, guest messaging, OTA inbox management, after-hours coverage and back-office support.",
   "notFor": "quotes, availability, onboarding or contracts",
   "mainLinks": [
-    { "label": "Hotel Answering Service", "href": "https://guestsquad.com/services/hotel-answering-service" },
-    { "label": "Central Reservations", "href": "https://guestsquad.com/services/central-reservations" },
-    { "label": "Vacation Rentals", "href": "https://guestsquad.com/services/vacation-rental-answering-service" },
-    { "label": "Guest Squad", "href": "https://guestsquad.com" }
+    {
+      "label": "Hotel Answering Service",
+      "href": "https://guestsquad.com/services/hotel-answering-service"
+    },
+    {
+      "label": "Central Reservations",
+      "href": "https://guestsquad.com/services/central-reservations"
+    },
+    {
+      "label": "Vacation Rentals",
+      "href": "https://guestsquad.com/services/vacation-rental-answering-service"
+    },
+    {
+      "label": "Guest Squad",
+      "href": "https://guestsquad.com"
+    }
   ],
-  "headerLinks": 3
+  "headerLinks": 3,
+  "footerCta": {
+    "heading": "Learn what Guest Squad can take off your front desk",
+    "primary": {
+      "label": "Visit Guest Squad",
+      "href": "https://guestsquad.com"
+    },
+    "secondary": {
+      "label": "Hotel answering service",
+      "href": "https://guestsquad.com/services/hotel-answering-service"
+    }
+  }
 }
