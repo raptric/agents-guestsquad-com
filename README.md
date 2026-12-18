@@ -11,6 +11,6 @@ npm install
 npm run dev
 ```
 
-## Links
+## Notes
 
-All calls to action point to the main website (`SITE.mainContactUrl` in `lib/site-data.ts`) until this site has its own content. No environment variables are required.
+The site has no calls to action or forms for now. No environment variables are required.

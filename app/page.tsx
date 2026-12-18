@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CoverageReviewButton } from "@/components/site/coverage-review-button";
 import { Section, SectionHeading } from "@/components/site/section";
 import { PlatformLogos } from "@/components/site/platform-logos";
 import { buildMetadata, faqSchema, webPageSchema, organizationSchema, websiteSchema } from "@/lib/seo";
@@ -80,17 +79,6 @@ export default function HomePage() {
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-soft">
               Guest Squad provides hospitality-trained teams for hotels, hotel groups and vacation rental operators, managing guest calls, reservations, messaging and back-office operations within your existing systems.
             </p>
-            <div className="mt-7 flex flex-col gap-4 sm:flex-row">
-              <CoverageReviewButton variant="gold" size="lg" ctaLocation="homepage_hero">
-                Get a Coverage Quote
-              </CoverageReviewButton>
-              <a
-                href="#solutions"
-                className="inline-flex items-center justify-center rounded-lg border border-line px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-ink/40 hover:bg-surface"
-              >
-                Explore Our Services
-              </a>
-            </div>
             <p className="mt-6 text-xs font-medium tracking-wide text-ink-muted">Your brand. Your systems. Our people.</p>
           </div>
 
@@ -361,11 +349,6 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-        <div className="mt-8 flex justify-center">
-          <CoverageReviewButton variant="gold" ctaLocation="homepage_how_it_works">
-            Get a Coverage Quote
-          </CoverageReviewButton>
-        </div>
       </Section>
 
       {/* TECHNOLOGY COMPATIBILITY */}
@@ -429,59 +412,23 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-        <div className="mt-8 flex justify-center">
-          <CoverageReviewButton variant="gold" size="lg" ctaLocation="homepage_pricing_cta">
-            Get a Coverage Quote
-          </CoverageReviewButton>
-        </div>
         <p className="mt-5 text-center text-xs text-ink-muted">
           Flexible pricing based on your operations. Pilot engagements may be available depending on the agreed scope and coverage requirements.
         </p>
       </Section>
 
-      {/* FAQ + STICKY */}
+      {/* FAQ */}
       <Section id="guides" surface>
-        <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
-          {/* Left column: FAQ only */}
-          <div id="faq" className="rounded-lg border border-line bg-paper p-7">
+        <div>
+                    <div id="faq" className="rounded-lg border border-line bg-paper p-7">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Common Questions</p>
             <h2 className="text-2xl font-medium text-ink">Frequently Asked Questions</h2>
             <div className="mt-6">
               <FaqAccordion items={HOME_FAQS} defaultOpenCount={2} />
             </div>
           </div>
-
-          {/* Sticky card */}
-          <div className="rounded-lg border border-line bg-paper p-7 h-fit lg:sticky lg:top-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark mb-2">Next Step</p>
-            <h3 className="text-xl font-medium text-ink mb-3">
-              Not sure which service fits?
-            </h3>
-            <p className="text-sm leading-relaxed text-ink-soft mb-5">
-              Tell us about your property and coverage gaps. We&apos;ll identify the right service and coverage hours for your operation.
-            </p>
-            <CoverageReviewButton variant="gold" ctaLocation="homepage_guides_sticky" className="w-full justify-center">
-              Get a Coverage Quote
-            </CoverageReviewButton>
-          </div>
         </div>
       </Section>
-
-      {/* FINAL CTA */}
-      <section className="border-t border-line bg-ink">
-        <div className="container py-16 text-center md:py-20">
-          <h2 className="text-3xl font-medium text-paper md:text-4xl">Extend Your Hospitality Team Without Expanding Your Front Desk</h2>
-          <p className="mt-4 mx-auto max-w-xl text-base leading-relaxed text-paper/60">
-            Tell us about your properties, guest communication requirements and coverage needs. We will help define a managed support model around your operations.
-          </p>
-          <div className="mt-8">
-            <CoverageReviewButton variant="gold" size="lg" ctaLocation="homepage_final_cta">
-              Get a Coverage Quote
-            </CoverageReviewButton>
-          </div>
-          <p className="mt-5 text-xs text-paper/40">Flexible coverage. Hospitality-trained people. Your existing systems.</p>
-        </div>
-      </section>
     </>
   );
 }

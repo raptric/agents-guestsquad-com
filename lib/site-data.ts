@@ -10,5 +10,4 @@ export const SITE = {
   orgId: "https://agents.guestsquad.com/#organization",
   siteId: "https://agents.guestsquad.com/#website",
   mainUrl: "https://guestsquad.com",
-  mainContactUrl: "https://guestsquad.com/contact",
 };
