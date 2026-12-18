@@ -1,0 +1,90 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#F7F5F0"/>
+
+  <!-- Subtle grid lines -->
+  <line x1="0" y1="150" x2="800" y2="150" stroke="#E8E4DC" stroke-width="1"/>
+  <line x1="0" y1="300" x2="800" y2="300" stroke="#E8E4DC" stroke-width="1"/>
+  <line x1="0" y1="450" x2="800" y2="450" stroke="#E8E4DC" stroke-width="1"/>
+  <line x1="200" y1="0" x2="200" y2="600" stroke="#E8E4DC" stroke-width="1"/>
+  <line x1="400" y1="0" x2="400" y2="600" stroke="#E8E4DC" stroke-width="1"/>
+  <line x1="600" y1="0" x2="600" y2="600" stroke="#E8E4DC" stroke-width="1"/>
+
+  <!-- Left card: AI System -->
+  <rect x="60" y="160" width="230" height="280" rx="12" fill="#FFFFFF" stroke="#E0DBD0" stroke-width="1.5"/>
+
+  <!-- AI icon circle -->
+  <circle cx="175" cy="230" r="40" fill="#F0ECE4" stroke="#D4C9A8" stroke-width="1.5"/>
+  <!-- Bot face -->
+  <rect x="155" y="214" width="40" height="32" rx="6" fill="#2C2416" opacity="0.08"/>
+  <circle cx="163" cy="226" r="4" fill="#2C2416" opacity="0.5"/>
+  <circle cx="187" cy="226" r="4" fill="#2C2416" opacity="0.5"/>
+  <rect x="160" y="236" width="30" height="3" rx="1.5" fill="#2C2416" opacity="0.3"/>
+  <!-- Antenna -->
+  <line x1="175" y1="190" x2="175" y2="205" stroke="#2C2416" stroke-width="2" opacity="0.3"/>
+  <circle cx="175" cy="188" r="3" fill="#B8973A"/>
+
+  <!-- AI label -->
+  <text x="175" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1A1309" text-anchor="middle">AI Receptionist</text>
+  <text x="175" y="304" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#8A7D60" text-anchor="middle">Handles routine</text>
+  <text x="175" y="318" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#8A7D60" text-anchor="middle">guest requests</text>
+
+  <!-- Activity dots -->
+  <circle cx="145" cy="358" r="4" fill="#4CAF50" opacity="0.7"/>
+  <text x="155" y="362" font-family="system-ui, sans-serif" font-size="10" fill="#8A7D60">247 resolved today</text>
+
+  <!-- Center: Escalation trigger -->
+  <rect x="330" y="220" width="140" height="160" rx="12" fill="#FFFFFF" stroke="#B8973A" stroke-width="1.5"/>
+
+  <!-- Alert icon -->
+  <circle cx="400" cy="265" r="22" fill="#B8973A" opacity="0.12"/>
+  <path d="M400 248 L414 272 H386 Z" fill="#B8973A" opacity="0.8"/>
+  <text x="400" y="268" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#8A6A1A" text-anchor="middle">!</text>
+
+  <text x="400" y="302" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1A1309" text-anchor="middle">Exception</text>
+  <text x="400" y="316" font-family="system-ui, sans-serif" font-size="10" fill="#8A7D60" text-anchor="middle">Triggered</text>
+
+  <rect x="350" y="332" width="100" height="22" rx="5" fill="#B8973A" opacity="0.15"/>
+  <text x="400" y="347" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#8A6A1A" text-anchor="middle">ESCALATE NOW</text>
+
+  <!-- Left arrow -->
+  <line x1="295" y1="300" x2="325" y2="300" stroke="#B8973A" stroke-width="2" stroke-dasharray="5 3"/>
+  <polygon points="325,295 335,300 325,305" fill="#B8973A"/>
+
+  <!-- Right arrow -->
+  <line x1="475" y1="300" x2="505" y2="300" stroke="#B8973A" stroke-width="2"/>
+  <polygon points="505,295 515,300 505,305" fill="#B8973A"/>
+
+  <!-- Right card: Human Agent -->
+  <rect x="510" y="160" width="230" height="280" rx="12" fill="#FFFFFF" stroke="#E0DBD0" stroke-width="1.5"/>
+
+  <!-- Human silhouette -->
+  <circle cx="625" cy="222" r="22" fill="#D4C9A8" opacity="0.6"/>
+  <ellipse cx="625" cy="260" rx="28" ry="18" fill="#D4C9A8" opacity="0.4"/>
+  <!-- Face details -->
+  <circle cx="618" cy="219" r="2.5" fill="#2C2416" opacity="0.4"/>
+  <circle cx="632" cy="219" r="2.5" fill="#2C2416" opacity="0.4"/>
+  <path d="M618 228 Q625 233 632 228" stroke="#2C2416" stroke-width="1.5" stroke-linecap="round" opacity="0.4" fill="none"/>
+
+  <!-- Headset indicator -->
+  <path d="M603 215 Q603 200 625 200 Q647 200 647 215" stroke="#B8973A" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <rect x="599" y="213" width="6" height="10" rx="3" fill="#B8973A"/>
+  <rect x="645" y="213" width="6" height="10" rx="3" fill="#B8973A"/>
+
+  <!-- Human label -->
+  <text x="625" y="296" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1A1309" text-anchor="middle">Human Agent</text>
+  <text x="625" y="314" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#8A7D60" text-anchor="middle">Resolves complex</text>
+  <text x="625" y="328" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#8A7D60" text-anchor="middle">guest issues</text>
+
+  <!-- Status indicator -->
+  <circle cx="595" cy="358" r="4" fill="#B8973A"/>
+  <text x="605" y="362" font-family="system-ui, sans-serif" font-size="10" fill="#8A7D60">Available 24/7</text>
+
+  <!-- Bottom label -->
+  <rect x="240" y="490" width="320" height="52" rx="10" fill="#FFFFFF" stroke="#E0DBD0" stroke-width="1.5"/>
+  <text x="400" y="513" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1A1309" text-anchor="middle">Managed Human Escalation</text>
+  <text x="400" y="530" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#8A7D60" text-anchor="middle">Hospitality-trained · AI-agnostic · 24/7</text>
+
+  <!-- Connecting arc line bottom -->
+  <path d="M175 440 Q175 468 240 480 Q320 492 400 492 Q480 492 560 480 Q625 468 625 440" stroke="#E0DBD0" stroke-width="1.5" stroke-dasharray="6 3" fill="none"/>
+</svg>
