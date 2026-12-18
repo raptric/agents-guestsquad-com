@@ -177,4 +177,14 @@ a.tag:hover{border-color:var(--gold);color:var(--ink)}
 .footer-links{display:flex;flex-wrap:wrap;gap:10px 26px}
 .footer-links a{color:var(--gold-dark);text-decoration:underline;text-underline-offset:4px}
 .footer-links a:hover{color:var(--ink)}
+.pill-btn{display:inline-flex;align-items:center;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.pill-btn:hover{background:var(--gold-dark)}
+.pill-chip{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink)}
+.menu-foot{padding:12px;border-top:1px solid var(--line);margin-top:8px}
+@media (max-width:860px){.topbar-cta{display:none}}
+.cta-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:32px;margin:40px 0}
+.cta-card h2{font-size:24px;color:#fff;margin:0 0 6px}
+.cta-card p{color:#d9dce6;margin:0}
+.cta-card .btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.cta-card .btn{padding:12px 24px}
 @media print{.topbar,.site-footer,.site-footer-slim,.home-files{display:none}}

@@ -14,6 +14,7 @@ const links = MAIN_LINKS.slice(0, SITE.headerLinks);
       <nav class="topnav" aria-label="Guest Squad">
         {links.map((l) => <a class="topnav-link" href={l.href}>{l.label}</a>)}
       </nav>
+      <a class="pill-btn topbar-cta" href={SITE.cta.href}>{SITE.cta.label}<span class="pill-chip" aria-hidden="true">→</span></a>
       <details class="menu">
         <summary class="burger" aria-label="Menu"><span class="burger-line"></span><span class="burger-line"></span></summary>
         <div class="menu-panel">
@@ -21,6 +22,7 @@ const links = MAIN_LINKS.slice(0, SITE.headerLinks);
             <a class="menu-link" href="/">Articles</a>
             {MAIN_LINKS.map((l) => <a class="menu-link" href={l.href}>{l.label}</a>)}
           </nav>
+          <div class="menu-foot"><a class="pill-btn" href={SITE.cta.href}>{SITE.cta.label}<span class="pill-chip" aria-hidden="true">→</span></a></div>
         </div>
       </details>
     </div>

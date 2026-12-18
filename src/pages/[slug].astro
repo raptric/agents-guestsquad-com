@@ -69,6 +69,12 @@ const related = article
         </nav>
       )}
       <div class="prose"><Content /></div>
+      <aside class="cta-card" aria-labelledby="cta-title">
+        <div class="cta-text"><h2 id="cta-title">{SITE.articleCta.heading}</h2><p>{SITE.articleCta.text}</p></div>
+        <div class="btn-row">
+          {SITE.articleCta.buttons.map((b) => <a class={b.primary ? "btn btn-gold" : "btn btn-ghost"} href={b.href}>{b.label}</a>)}
+        </div>
+      </aside>
       {article.data.faqs.length > 0 && (
         <section class="faq" aria-labelledby="faq">
           <h2 id="faq">Common questions</h2>

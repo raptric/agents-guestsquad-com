@@ -30,12 +30,31 @@
   "footerCta": {
     "heading": "Learn what Guest Squad can take off your front desk",
     "primary": {
-      "label": "Visit Guest Squad",
-      "href": "https://guestsquad.com"
+      "label": "Talk to Guest Squad",
+      "href": "https://guestsquad.com/contact"
     },
     "secondary": {
-      "label": "Hotel answering service",
-      "href": "https://guestsquad.com/services/hotel-answering-service"
+      "label": "Visit guestsquad.com",
+      "href": "https://guestsquad.com"
     }
+  },
+  "cta": {
+    "label": "Talk to Guest Squad",
+    "href": "https://guestsquad.com/contact"
+  },
+  "articleCta": {
+    "heading": "Want this handled for your property?",
+    "text": "Tell the Guest Squad team about your hotel or rental portfolio and get a quote.",
+    "buttons": [
+      {
+        "label": "Talk to Guest Squad",
+        "href": "https://guestsquad.com/contact",
+        "primary": true
+      },
+      {
+        "label": "Hotel answering service",
+        "href": "https://guestsquad.com/services/hotel-answering-service"
+      }
+    ]
   }
 }
