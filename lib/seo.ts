@@ -208,11 +208,6 @@ export function webPageSchema({
   };
 }
 
-/** BreadcrumbList schema — pairs with the visible Breadcrumbs component. */
-/** Compact Organization stub — include on every page so parsers don't see a dangling @id reference. */
-/** Article schema for comparison/resource and insight pages. */
-/** CollectionPage + ItemList schema for the /services hub. */
-/** WebApplication schema for interactive tools. */
 /** FAQPage schema — feed it the same FAQ arrays already rendered on the page. */
 export function faqSchema(faqs: { q: string; a: string }[]) {
   return {
