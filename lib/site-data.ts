@@ -9,8 +9,6 @@ export const SITE = {
   url: "https://agents.guestsquad.com",
   orgId: "https://agents.guestsquad.com/#organization",
   siteId: "https://agents.guestsquad.com/#website",
-  calendlyUrl: "https://calendly.com/guestsquad-info/30min",
-  email: "info@guestsquad.com",
-  phone: "+1 509 588 7311",
-  phoneHref: "+15095887311",
+  mainUrl: "https://guestsquad.com",
+  mainContactUrl: "https://guestsquad.com/contact",
 };

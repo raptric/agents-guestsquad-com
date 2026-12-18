@@ -11,9 +11,6 @@ npm install
 npm run dev
 ```
 
-## Environment variables
+## Links
 
-The "Get a Coverage Quote" form posts to `/api/coverage-review`, which sends email through Gmail:
-
-- `GMAIL_USER`
-- `GMAIL_APP_PASSWORD`
+All calls to action point to the main website (`SITE.mainContactUrl` in `lib/site-data.ts`) until this site has its own content. No environment variables are required.

@@ -77,8 +77,6 @@ export function organizationSchema() {
     url: `${SITE.url}/`,
     description:
       "Guest Squad is a managed hospitality call center and guest operations provider offering live guest support, reservations, guest messaging, OTA inbox management and back-office outsourcing for hotels, hotel groups and vacation rental operators. Guest Squad also provides specialized customer operations for travel, restaurant and storage businesses.",
-    email: SITE.email,
-    telephone: SITE.phone,
     address: {
       "@type": "PostalAddress",
       streetAddress: "40 Corbin Ave",
@@ -101,15 +99,6 @@ export function organizationSchema() {
     sameAs: [
       "https://www.linkedin.com/company/guest-squad/",
       "https://www.crunchbase.com/organization/guest-squad",
-    ],
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        contactType: "sales",
-        email: SITE.email,
-        telephone: SITE.phone,
-        availableLanguage: "English",
-      },
     ],
     naics: "561421",
     founder: [

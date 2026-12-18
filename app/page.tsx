@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
-import { ButtonLink } from "@/components/site/button-link";
 import { Section, SectionHeading } from "@/components/site/section";
 import { PlatformLogos } from "@/components/site/platform-logos";
 import { buildMetadata, faqSchema, webPageSchema, organizationSchema, websiteSchema } from "@/lib/seo";
