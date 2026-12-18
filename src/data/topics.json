@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "hotel-answering-service",
+    "name": "Hotel answering service",
+    "description": "How hotel answering services work, what they cost and how they compare with AI voice agents and generic call centers.",
+    "whenToUse": "Hotel answering services: what they do, what they cost and how they compare with AI voice agents and generic call centers."
+  },
+  {
+    "slug": "after-hours-and-overflow",
+    "name": "After-hours and overflow",
+    "description": "Overnight, weekend and peak-time coverage for the front desk: what to cover, what to keep in-house and how to set it up.",
+    "whenToUse": "After-hours front desk support and overflow coverage: what to cover, what to keep in-house and how to set it up."
+  },
+  {
+    "slug": "guest-messaging",
+    "name": "Guest messaging and OTA inboxes",
+    "description": "Keeping Booking.com, Expedia and direct guest messages answered quickly, with checklists and an SOP template.",
+    "whenToUse": "OTA inbox management and guest messaging: response times on Booking.com and Expedia, and how to write a messaging SOP."
+  }
+]

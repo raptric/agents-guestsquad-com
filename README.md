@@ -20,7 +20,7 @@ Create `src/content/articles/<slug>.md`:
 ---
 title: "Article title"
 description: "One or two sentences. Used as the lead, meta description and llms.txt summary."
-topic: "hotel-answering-service"   # one of the slugs in src/lib/site.ts (TOPICS)
+topic: "hotel-answering-service"   # must match a slug in src/data/topics.json
 tags: ["pricing", "checklist"]
 datePublished: "2026-12-19"
 dateModified: "2026-12-19"
@@ -31,6 +31,19 @@ Body in Markdown. Use `##` headings; they become the table of contents.
 ```
 
 Everything else is generated: the page, the `.md` twin, `llms.txt`, `llms-full.txt`, `sitemap.xml`, `rss.xml`, `search-index.json`, topic and tag pages and structured data.
+
+## Where things are managed (no template edits needed)
+
+| To change | Edit | Effect everywhere |
+| --- | --- | --- |
+| Site name, tagline, description, "what we are", main-site links, header link count | `src/data/site.json` | Header, footer, home, meta tags, llms.txt, agents.md, schema |
+| Add or rename a **topic** | `src/data/topics.json` (slug, name, description, whenToUse) | Home filter chips, topic page, footer, llms.txt, agents.md, sitemap, search index |
+| Add an **article** | New file in `src/content/articles/` | Article page, `.md` twin, topic and tag pages, llms files, sitemap, RSS, search index |
+| Add a **tag** | Just use it in an article's `tags` | Tag page, counts, sitemap, search index |
+| Tag description or display name (optional) | `src/data/tags.json` | Tag page and meta description |
+| Add a **page** (About, Privacy, ...) | New file in `src/content/pages/` (`footer: true` adds it to the footer) | Page, `.md` twin, sitemap, llms.txt |
+
+An article whose `topic` is not in `topics.json` fails the build with a clear error, so typos never go live.
 
 ## What is generated
 

@@ -1,0 +1,4 @@
+{
+  "_readme": "Optional. Tags are created automatically from article front matter. Add an entry here only to give a tag a custom display name or description. Key = the tag slug (lowercase, hyphens).",
+  "pricing": { "description": "What hotel answering and guest support services cost, with published price ranges and the fees to ask about." }
+}

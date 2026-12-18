@@ -1,4 +1,4 @@
-import { SITE, TOPICS, articleUrl, topicOf, type Article } from "./site";
+import { SITE, TOPICS, articleUrl, pageUrl, topicOf, type Article, type Page } from "./site";
 
 export const organizationSchema = () => ({
   "@context": "https://schema.org",
@@ -101,3 +101,15 @@ export const listSchema = (name: string, url: string, description: string, artic
 });
 
 export const topicsUsed = TOPICS;
+
+export const pageSchema = (p: Page) => {
+  const url = pageUrl(p.id);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      websiteNode(),
+      { "@type": "WebPage", "@id": `${url}#webpage`, url, name: p.data.title, description: p.data.description, inLanguage: "en", dateModified: p.data.updated, isPartOf: { "@id": `${SITE.url}/#website` }, publisher: { "@id": SITE.orgId } },
+      breadcrumbNode([{ name: "Articles", url: `${SITE.url}/` }, { name: p.data.title, url }]),
+    ],
+  };
+};

@@ -1,47 +1,18 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 
-export const SITE = {
-  name: "Guest Squad Articles",
-  brand: "Guest Squad",
-  url: "https://agents.guestsquad.com",
-  mainUrl: "https://guestsquad.com",
-  orgId: "https://guestsquad.com/#organization",
-  tagline: "Everything your agent needs to know about Guest Squad",
-  description:
-    "Practical answers from the Guest Squad team on hotel answering services, after-hours and overflow coverage, OTA inboxes and guest messaging for hotels and vacation rentals.",
-  about:
-    "Guest Squad is a managed hospitality call center and guest operations provider for hotels, hotel groups and vacation rental operators: guest calls, reservations, guest messaging, OTA inbox management, after-hours coverage and back-office support.",
-};
+import siteData from "../data/site.json";
+import topicsData from "../data/topics.json";
+import tagsData from "../data/tags.json";
 
-export const MAIN_LINKS = [
-  { label: "Hotel Answering Service", href: `${SITE.mainUrl}/services/hotel-answering-service` },
-  { label: "Central Reservations", href: `${SITE.mainUrl}/services/central-reservations` },
-  { label: "Vacation Rentals", href: `${SITE.mainUrl}/services/vacation-rental-answering-service` },
-  { label: "Guest Squad", href: SITE.mainUrl },
-];
+export const SITE = siteData;
+export const MAIN_LINKS = siteData.mainLinks;
+export const TOPICS = topicsData;
 
-export const TOPICS = [
-  {
-    slug: "hotel-answering-service",
-    name: "Hotel answering service",
-    description:
-      "How hotel answering services work, what they cost and how they compare with AI voice agents and generic call centers.",
-  },
-  {
-    slug: "after-hours-and-overflow",
-    name: "After-hours and overflow",
-    description:
-      "Overnight, weekend and peak-time coverage for the front desk: what to cover, what to keep in-house and how to set it up.",
-  },
-  {
-    slug: "guest-messaging",
-    name: "Guest messaging and OTA inboxes",
-    description:
-      "Keeping Booking.com, Expedia and direct guest messages answered quickly, with checklists and an SOP template.",
-  },
-];
+type TagMeta = { name?: string; description?: string };
+const TAG_META = tagsData as unknown as Record<string, TagMeta>;
 
 export type Article = CollectionEntry<"articles">;
+export type Page = CollectionEntry<"pages">;
 
 export const slugify = (s: string) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -59,11 +30,11 @@ export const topicOf = (a: Article) => TOPICS.find((t) => t.slug === a.data.topi
 
 export async function getTags() {
   const articles = await getArticles();
-  const map = new Map<string, { name: string; slug: string; articles: Article[] }>();
+  const map = new Map<string, { name: string; slug: string; description?: string; articles: Article[] }>();
   for (const a of articles) {
     for (const t of a.data.tags) {
       const slug = slugify(t);
-      const e = map.get(slug) ?? { name: t, slug, articles: [] };
+      const e = map.get(slug) ?? { name: TAG_META[slug]?.name ?? t, slug, description: TAG_META[slug]?.description as string | undefined, articles: [] };
       e.articles.push(a);
       map.set(slug, e);
     }
@@ -103,4 +74,25 @@ ${(a.body ?? "").trim()}${faq}
 export async function lastUpdated() {
   const a = await getArticles();
   return a.map((x) => x.data.dateModified).sort().at(-1)!;
+}
+
+export async function getPages(): Promise<Page[]> {
+  const all = await getCollection("pages");
+  return all.sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
+}
+
+export const pageUrl = (slug: string) => `${SITE.url}/${slug}/`;
+
+export function pageMarkdown(p: Page): string {
+  return `---
+title: ${JSON.stringify(p.data.title)}
+description: ${JSON.stringify(p.data.description)}
+canonical: ${pageUrl(p.id)}
+updated: ${p.data.updated}
+---
+
+# ${p.data.title}
+
+${(p.body ?? "").trim()}
+`;
 }

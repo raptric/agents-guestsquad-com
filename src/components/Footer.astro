@@ -1,5 +1,6 @@
 ---
-import { MAIN_LINKS, TOPICS, SITE } from "../lib/site";
+import { MAIN_LINKS, TOPICS, SITE, getPages } from "../lib/site";
+const footerPages = (await getPages()).filter((p) => p.data.footer);
 const { mdHref } = Astro.props as { mdHref?: string };
 const year = new Date().getFullYear();
 ---
@@ -17,8 +18,7 @@ const year = new Date().getFullYear();
       <nav aria-label="About this site">
         <h2>About this site</h2>
         <ul>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/privacy/">Privacy</a></li>
+          {footerPages.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a></li>)}
         </ul>
       </nav>
       <nav aria-label="Feeds and AI access" id="feeds">

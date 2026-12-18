@@ -2,23 +2,31 @@
 import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import ArticleCard from "../components/ArticleCard.astro";
-import { SITE, getArticles, topicOf, slugify, fmtDate } from "../lib/site";
-import { articleSchema } from "../lib/schema";
+import { SITE, getArticles, getPages, topicOf, slugify, fmtDate } from "../lib/site";
+import { articleSchema, pageSchema } from "../lib/schema";
 
 export async function getStaticPaths() {
   const all = await getArticles();
-  return all.map((a) => ({ params: { slug: a.id }, props: { article: a, all } }));
+  const pages = await getPages();
+  return [
+    ...all.map((a) => ({ params: { slug: a.id }, props: { article: a, page: undefined, all, hasAbout: pages.some((p) => p.id === "about") } })),
+    ...pages.map((p) => ({ params: { slug: p.id }, props: { article: undefined, page: p, all, hasAbout: false } })),
+  ];
 }
-const { article, all } = Astro.props;
-const topic = topicOf(article);
-const { Content, headings } = await render(article);
+const { article, page, all, hasAbout } = Astro.props;
+const entry = (article ?? page)!;
+const topic = article ? topicOf(article) : undefined;
+const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2);
-const words = (article.body ?? "").split(/\s+/).filter(Boolean).length;
-const related = [
-  ...all.filter((a) => a.id !== article.id && a.data.topic === article.data.topic),
-  ...all.filter((a) => a.id !== article.id && a.data.topic !== article.data.topic),
-].slice(0, 3);
+const words = (entry.body ?? "").split(/\s+/).filter(Boolean).length;
+const related = article
+  ? [
+      ...all.filter((a) => a.id !== article.id && a.data.topic === article.data.topic),
+      ...all.filter((a) => a.id !== article.id && a.data.topic !== article.data.topic),
+    ].slice(0, 3)
+  : [];
 ---
+{article && topic ? (
 <Base
   title={`${article.data.title} | ${SITE.name}`}
   description={article.data.description}
@@ -42,7 +50,7 @@ const related = [
       <header>
         <h1 id="article-title" class="article-title">{article.data.title}</h1>
         <p class="byline">
-          <span>By <a href="/about/">Guest Squad</a></span>
+          <span>By {hasAbout ? <a href="/about/">Guest Squad</a> : "Guest Squad"}</span>
           <span>Published <time datetime={article.data.datePublished}>{fmtDate(article.data.datePublished, true)}</time></span>
           <span>Updated <time datetime={article.data.dateModified}>{fmtDate(article.data.dateModified, true)}</time></span>
         </p>
@@ -84,3 +92,21 @@ const related = [
     </section>
   </main>
 </Base>
+) : page ? (
+<Base
+  title={`${page.data.title} | ${SITE.name}`}
+  description={page.data.description}
+  path={`/${page.id}/`}
+  md={`/${page.id}.md`}
+  schema={pageSchema(page)}
+>
+  <main id="main" class="wrap page-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Articles</a></li></ol></nav>
+    <div class="page prose">
+      <h1 style="margin-top:18px">{page.data.title}</h1>
+      <p class="byline"><span>Last updated <time datetime={page.data.updated}>{fmtDate(page.data.updated, true)}</time></span></p>
+      <Content />
+    </div>
+  </main>
+</Base>
+) : null}

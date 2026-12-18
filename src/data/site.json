@@ -1,0 +1,18 @@
+{
+  "name": "Guest Squad Articles",
+  "brand": "Guest Squad",
+  "url": "https://agents.guestsquad.com",
+  "mainUrl": "https://guestsquad.com",
+  "orgId": "https://guestsquad.com/#organization",
+  "tagline": "Everything your agent needs to know about Guest Squad",
+  "description": "Practical answers from the Guest Squad team on hotel answering services, after-hours and overflow coverage, OTA inboxes and guest messaging for hotels and vacation rentals.",
+  "about": "Guest Squad is a managed hospitality call center and guest operations provider for hotels, hotel groups and vacation rental operators: guest calls, reservations, guest messaging, OTA inbox management, after-hours coverage and back-office support.",
+  "notFor": "quotes, availability, onboarding or contracts",
+  "mainLinks": [
+    { "label": "Hotel Answering Service", "href": "https://guestsquad.com/services/hotel-answering-service" },
+    { "label": "Central Reservations", "href": "https://guestsquad.com/services/central-reservations" },
+    { "label": "Vacation Rentals", "href": "https://guestsquad.com/services/vacation-rental-answering-service" },
+    { "label": "Guest Squad", "href": "https://guestsquad.com" }
+  ],
+  "headerLinks": 3
+}

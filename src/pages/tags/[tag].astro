@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 }
 const { tag } = Astro.props;
 const url = `${SITE.url}/tags/${tag.slug}/`;
-const description = `${tag.articles.length} ${tag.articles.length === 1 ? "article" : "articles"} tagged "${tag.name}" on ${SITE.name}.`;
+const description = tag.description ?? `${tag.articles.length} ${tag.articles.length === 1 ? "article" : "articles"} tagged "${tag.name}" on ${SITE.name}.`;
 ---
 <Base title={`${tag.name} | ${SITE.name}`} description={description} path={`/tags/${tag.slug}/`}
   schema={listSchema(tag.name, url, description, tag.articles)}>
