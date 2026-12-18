@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../lib/site";
+---
+<Base title={`Privacy | ${SITE.name}`} description="This site sets no cookies, runs no analytics scripts and has no forms." path="/privacy/">
+  <main id="main" class="wrap page-main">
+    <div class="page prose">
+      <h1>Privacy</h1>
+      <p class="lead">This site sets no cookies, runs no analytics scripts, loads no third-party resources and has no forms.</p>
+      <p>Pages are served as static files. Your hosting provider may keep standard server logs. Links to <a href={SITE.mainUrl}>guestsquad.com</a> leave this site and are covered by that site's own policies.</p>
+    </div>
+  </main>
+</Base>

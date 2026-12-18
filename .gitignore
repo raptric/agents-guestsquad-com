@@ -1,13 +1,7 @@
 node_modules
-.next
-out
-.env*
-*.local
+dist
+.astro
+.vercel
+.env
+.env*.local
 .DS_Store
-.vercel
-*.tsbuildinfo
-
-.vercel
-
-# AI Router logs
-.ai-router/

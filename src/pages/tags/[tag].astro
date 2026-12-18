@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { SITE, getTags } from "../../lib/site";
+import { listSchema } from "../../lib/schema";
+
+export async function getStaticPaths() {
+  return (await getTags()).map((t) => ({ params: { tag: t.slug }, props: { tag: t } }));
+}
+const { tag } = Astro.props;
+const url = `${SITE.url}/tags/${tag.slug}/`;
+const description = `${tag.articles.length} ${tag.articles.length === 1 ? "article" : "articles"} tagged "${tag.name}" on ${SITE.name}.`;
+---
+<Base title={`${tag.name} | ${SITE.name}`} description={description} path={`/tags/${tag.slug}/`}
+  schema={listSchema(tag.name, url, description, tag.articles)}>
+  <main id="main" class="wrap page-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Articles</a></li></ol></nav>
+    <div class="page"><h1 style="margin-top:18px">{tag.name}</h1><p class="lead">{description}</p></div>
+    <ul class="card-grid" style="margin-top:36px">
+      {tag.articles.map((a) => <li><ArticleCard article={a} /></li>)}
+    </ul>
+  </main>
+</Base>

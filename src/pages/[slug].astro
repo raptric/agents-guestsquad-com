@@ -1,0 +1,86 @@
+---
+import { render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import { SITE, getArticles, topicOf, slugify, fmtDate } from "../lib/site";
+import { articleSchema } from "../lib/schema";
+
+export async function getStaticPaths() {
+  const all = await getArticles();
+  return all.map((a) => ({ params: { slug: a.id }, props: { article: a, all } }));
+}
+const { article, all } = Astro.props;
+const topic = topicOf(article);
+const { Content, headings } = await render(article);
+const toc = headings.filter((h) => h.depth === 2);
+const words = (article.body ?? "").split(/\s+/).filter(Boolean).length;
+const related = [
+  ...all.filter((a) => a.id !== article.id && a.data.topic === article.data.topic),
+  ...all.filter((a) => a.id !== article.id && a.data.topic !== article.data.topic),
+].slice(0, 3);
+---
+<Base
+  title={`${article.data.title} | ${SITE.name}`}
+  description={article.data.description}
+  path={`/${article.id}/`}
+  md={`/${article.id}.md`}
+  type="article"
+  schema={articleSchema(article, words)}
+  published={article.data.datePublished}
+  modified={article.data.dateModified}
+  section={topic.name}
+  tags={article.data.tags}
+>
+  <main id="main" class="wrap article-main">
+    <article class="article" aria-labelledby="article-title">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Articles</a></li>
+          <li><a href={`/topics/${topic.slug}/`}>{topic.name}</a></li>
+        </ol>
+      </nav>
+      <header>
+        <h1 id="article-title" class="article-title">{article.data.title}</h1>
+        <p class="byline">
+          <span>By <a href="/about/">Guest Squad</a></span>
+          <span>Published <time datetime={article.data.datePublished}>{fmtDate(article.data.datePublished, true)}</time></span>
+          <span>Updated <time datetime={article.data.dateModified}>{fmtDate(article.data.dateModified, true)}</time></span>
+        </p>
+        <ul class="tag-list" aria-label="Tags">
+          {article.data.tags.map((t) => <li><a class="tag" href={`/tags/${slugify(t)}/`}>{t}</a></li>)}
+        </ul>
+      </header>
+      <p class="article-lead">{article.data.description}</p>
+      {toc.length > 1 && (
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">In this article</h2>
+          <ol>
+            {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+            {article.data.faqs.length > 0 && <li><a href="#faq">Common questions</a></li>}
+          </ol>
+        </nav>
+      )}
+      <div class="prose"><Content /></div>
+      {article.data.faqs.length > 0 && (
+        <section class="faq" aria-labelledby="faq">
+          <h2 id="faq">Common questions</h2>
+          {article.data.faqs.map((f) => (
+            <div class="faq-item">
+              <h3>{f.q}</h3>
+              <p set:html={f.a.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')} />
+            </div>
+          ))}
+        </section>
+      )}
+    </article>
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head">
+        <h2 id="related-title" class="section-title">Related articles</h2>
+        <a class="inline-link" href={`/topics/${topic.slug}/`}>All in {topic.name}</a>
+      </div>
+      <ul class="card-grid" aria-label="Related articles">
+        {related.map((r) => <li><ArticleCard article={r} /></li>)}
+      </ul>
+    </section>
+  </main>
+</Base>

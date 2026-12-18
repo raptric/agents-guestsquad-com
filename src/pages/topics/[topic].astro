@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { SITE, TOPICS, getArticles } from "../../lib/site";
+import { listSchema } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return TOPICS.map((t) => ({ params: { topic: t.slug }, props: { topic: t } }));
+}
+const { topic } = Astro.props;
+const articles = (await getArticles()).filter((a) => a.data.topic === topic.slug);
+const url = `${SITE.url}/topics/${topic.slug}/`;
+---
+<Base title={`${topic.name} | ${SITE.name}`} description={topic.description} path={`/topics/${topic.slug}/`}
+  schema={listSchema(topic.name, url, topic.description, articles)}>
+  <main id="main" class="wrap page-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Articles</a></li></ol></nav>
+    <div class="page"><h1 style="margin-top:18px">{topic.name}</h1><p class="lead">{topic.description}</p></div>
+    <ul class="card-grid" style="margin-top:36px">
+      {articles.map((a) => <li><ArticleCard article={a} /></li>)}
+    </ul>
+  </main>
+</Base>

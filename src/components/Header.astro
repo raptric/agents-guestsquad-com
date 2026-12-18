@@ -1,0 +1,28 @@
+---
+import { MAIN_LINKS, SITE } from "../lib/site";
+const links = MAIN_LINKS.slice(0, 3);
+---
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <img src="/brand-assets/guestsquad-logo-horizontal.svg" alt="" width="160" height="34" />
+      <span class="visually-hidden">Guest Squad</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-label">Articles</span>
+    </a>
+    <div class="topbar-right">
+      <nav class="topnav" aria-label="Guest Squad">
+        {links.map((l) => <a class="topnav-link" href={l.href}>{l.label}</a>)}
+      </nav>
+      <details class="menu">
+        <summary class="burger" aria-label="Menu"><span class="burger-line"></span><span class="burger-line"></span></summary>
+        <div class="menu-panel">
+          <nav class="menu-links" aria-label="Menu">
+            <a class="menu-link" href="/">Articles</a>
+            {MAIN_LINKS.map((l) => <a class="menu-link" href={l.href}>{l.label}</a>)}
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

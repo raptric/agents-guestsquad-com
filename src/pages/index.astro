@@ -1,0 +1,98 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE, TOPICS, getArticles, topicOf, fmtDate } from "../lib/site";
+import { homeSchema } from "../lib/schema";
+import { robotsTxt, llmsTxt, sitemapXml } from "../lib/files";
+
+const articles = await getArticles();
+const files = [
+  { id: "robots", name: "robots.txt", href: "/robots.txt", note: "Crawler rules", text: robotsTxt() },
+  { id: "llms", name: "llms.txt", href: "/llms.txt", note: "Site index for LLMs", text: await llmsTxt() },
+  { id: "sitemap", name: "sitemap.xml", href: "/sitemap.xml", note: "Every URL", text: await sitemapXml() },
+];
+const filterCss = TOPICS.map(
+  (t) => `.home-catalogue:has(#topic-${t.slug}:checked) .home-article:not([data-topic="${t.slug}"]){display:none}`,
+).join("\n");
+const title = `${SITE.name} | Guides to hotel answering, after-hours and guest messaging`;
+---
+<Base
+  title={title}
+  description={SITE.description}
+  path="/"
+  md="/index.md"
+  schema={homeSchema(articles)}
+  skipTarget="#article-index"
+  skipLabel="Skip to articles"
+>
+  <style is:inline set:html={filterCss}></style>
+  <main id="main">
+    <section class="wrap home-hero" aria-labelledby="page-title">
+      <div class="home-intro">
+        <span class="eyebrow">Guest Squad Articles</span>
+        <h1 id="page-title"><span>Everything your agent needs</span> <span>to know about Guest Squad</span></h1>
+        <p>{SITE.description} {SITE.about}</p>
+      </div>
+      <div class="home-files" role="group" aria-label="Agent resources">
+        {files.map((f) => (
+          <button class="home-file" type="button" popovertarget={`preview-${f.id}`}>
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            <span><b>{f.name}</b><small>{f.note}</small></span>
+            <span class="visually-hidden">Preview {f.name}</span>
+          </button>
+        ))}
+      </div>
+      {files.map((f) => (
+        <div class="home-preview" id={`preview-${f.id}`} popover="auto" role="dialog" aria-labelledby={`preview-title-${f.id}`}>
+          <div class="home-preview-panel">
+            <header>
+              <h2 id={`preview-title-${f.id}`}>{f.name}</h2>
+              <a href={f.href}>Open file</a>
+              <button type="button" popovertarget={`preview-${f.id}`} popovertargetaction="hide" aria-label="Close preview">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg>
+              </button>
+            </header>
+            <div class="home-preview-content" role="region" aria-label="File contents" tabindex="0"><pre>{f.text}</pre></div>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="wrap home-catalogue" id="article-index" tabindex="-1" aria-labelledby="article-index-title">
+      <h2 id="article-index-title">Article index</h2>
+      <fieldset class="home-filters">
+        <legend class="visually-hidden">Filter articles by topic</legend>
+        <div class="home-filter">
+          <input class="visually-hidden" type="radio" name="article-topic" id="topic-all" checked aria-controls="article-list" />
+          <label for="topic-all">All <span aria-hidden="true">{articles.length}</span><span class="visually-hidden">, {articles.length} articles</span></label>
+        </div>
+        {TOPICS.map((t) => {
+          const n = articles.filter((a) => a.data.topic === t.slug).length;
+          return (
+            <div class="home-filter">
+              <input class="visually-hidden" type="radio" name="article-topic" id={`topic-${t.slug}`} aria-controls="article-list" />
+              <label for={`topic-${t.slug}`}>{t.name} <span aria-hidden="true">{n}</span><span class="visually-hidden">, {n} articles</span></label>
+            </div>
+          );
+        })}
+      </fieldset>
+      <div class="home-articles" id="article-list">
+        {articles.map((a) => (
+          <article class="home-article" data-topic={a.data.topic}>
+            <a class="home-article-link" href={`/${a.id}/`} aria-label={a.data.title}>
+              <time class="home-article-date" datetime={a.data.dateModified}>{fmtDate(a.data.dateModified)}</time>
+              <div class="home-article-copy">
+                <h3>{a.data.title}</h3>
+                <p>{a.data.description}</p>
+                <ul class="tag-list" role="list" aria-label="Tags">
+                  <li><span class="tag">{topicOf(a).name}</span></li>
+                  {a.data.tags.map((t) => <li><span class="tag">{t}</span></li>)}
+                </ul>
+              </div>
+              <span class="home-article-view" aria-hidden="true">View →</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>

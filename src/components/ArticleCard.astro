@@ -1,0 +1,12 @@
+---
+import { topicOf, fmtDate, type Article } from "../lib/site";
+const { article } = Astro.props as { article: Article };
+---
+<article class="card">
+  <time class="card-date" datetime={article.data.dateModified}>{fmtDate(article.data.dateModified, true)}</time>
+  <h3 class="card-title"><a href={`/${article.id}/`}>{article.data.title}</a></h3>
+  <p class="card-desc">{article.data.description}</p>
+  <ul class="tag-list" aria-label={`Tags for ${article.data.title}`}>
+    <li><a class="tag" href={`/topics/${topicOf(article).slug}/`}>{topicOf(article).name}</a></li>
+  </ul>
+</article>
