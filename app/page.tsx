@@ -1,6 +1,3 @@
-// Force dynamic so Vercel edge middleware runs before CDN cache (required for AI router UA detection)
-export const dynamic = "force-dynamic";
-
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,9 +16,6 @@ export const metadata: Metadata = {
       "Managed hospitality call center and outsourcing services for hotels and vacation rentals. 24/7 guest support, reservations, messaging and back office operations.",
     path: "",
   }),
-  other: {
-    "business-profile-verification": "_NqK7AdymdqB-hRtWbUbkM-JWaGh1jNfTBIo6vGA8i8",
-  },
 };
 
 const HOME_FAQS = [
@@ -56,10 +50,10 @@ export default function HomePage() {
             path: "/",
             inLanguage: "en",
             dateModified: "2026-12-14",
-            primaryImageUrl: "https://guestsquad.com/brand-assets/og-image.jpg",
+            primaryImageUrl: "https://agents.guestsquad.com/brand-assets/og-image.jpg",
             primaryImageAlt: "Guest Squad — Hospitality Call Center & Guest Operations",
-            about: { "@id": "https://guestsquad.com/#organization" },
-            mainEntityId: "https://guestsquad.com/#organization",
+            about: { "@id": "https://agents.guestsquad.com/#organization" },
+            mainEntityId: "https://agents.guestsquad.com/#organization",
             mentions: [
               { "@type": "Organization", "name": "Booking.com", "sameAs": "https://en.wikipedia.org/wiki/Booking.com" },
               { "@type": "Organization", "name": "Expedia", "sameAs": "https://en.wikipedia.org/wiki/Expedia_Group" },
@@ -178,54 +172,33 @@ export default function HomePage() {
           <div className="flex flex-col rounded-lg border border-line bg-paper p-7">
             <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark">For independent hotels</p>
             <h3 className="mt-2 text-lg font-medium text-ink">
-              <Link href="/services/hotel-answering-service" className="hover:text-gold transition-colors">
-                Hotel Answering Service
-              </Link>
+              Hotel Answering Service
             </h3>
             <p className="mt-3 grow text-sm leading-relaxed text-ink-soft">
               Extend your front desk with live guest support, reservation assistance, after-hours coverage and overflow call handling.
             </p>
-            <div className="mt-5">
-              <Link href="/services/hotel-answering-service" className="text-sm font-medium text-gold-dark underline underline-offset-2 hover:text-gold">
-                Explore Hotel Answering Service →
-              </Link>
-            </div>
           </div>
 
           {/* For hotel groups */}
           <div className="flex flex-col rounded-lg border border-gold/40 bg-paper p-7 shadow-sm">
             <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark">For hotel groups &amp; portfolios</p>
             <h3 className="mt-2 text-lg font-medium text-ink">
-              <Link href="/services/central-reservations" className="hover:text-gold transition-colors">
-                Central Reservations Desk
-              </Link>
+              Central Reservations Desk
             </h3>
             <p className="mt-3 grow text-sm leading-relaxed text-ink-soft">
               Centralize reservation inquiries, direct bookings and guest communication across multiple properties through a managed reservations team.
             </p>
-            <div className="mt-5">
-              <Link href="/services/central-reservations" className="text-sm font-medium text-gold-dark underline underline-offset-2 hover:text-gold">
-                Explore Central Reservations →
-              </Link>
-            </div>
           </div>
 
           {/* For vacation rentals */}
           <div className="flex flex-col rounded-lg border border-line bg-paper p-7">
             <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark">For vacation rental operators</p>
             <h3 className="mt-2 text-lg font-medium text-ink">
-              <Link href="/services/vacation-rental-answering-service" className="hover:text-gold transition-colors">
-                Vacation Rental Answering Service
-              </Link>
+              Vacation Rental Answering Service
             </h3>
             <p className="mt-3 grow text-sm leading-relaxed text-ink-soft">
               Manage guest communication, booking inquiries, check-in assistance and operational escalations across your short-term rental portfolio.
             </p>
-            <div className="mt-5">
-              <Link href="/services/vacation-rental-answering-service" className="text-sm font-medium text-gold-dark underline underline-offset-2 hover:text-gold">
-                Explore Vacation Rental Answering Service →
-              </Link>
-            </div>
           </div>
 
         </div>
@@ -248,54 +221,37 @@ export default function HomePage() {
               icon: <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" /></svg>,
               title: "Reservation Support",
               desc: "Handle booking inquiries, approved reservation changes and guest confirmations.",
-              href: "/services/reservation-support",
-              cta: "Explore Reservation Support",
             },
             {
               icon: <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" /></svg>,
               title: "Guest Messaging",
               desc: "Respond to guest inquiries across email, SMS, WhatsApp and supported messaging platforms.",
-              href: "/services/guest-messaging",
-              cta: "Explore Guest Messaging",
             },
             {
               icon: <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253M3.284 14.253A8.962 8.962 0 0 1 3 12c0-1.272.263-2.483.738-3.582" /></svg>,
               title: "OTA Inbox Management",
               desc: "Manage guest communication across Booking.com, Expedia, Airbnb and supported OTA channels.",
-              href: "/services/ota-inbox-management",
-              cta: "Explore OTA Inbox Management",
             },
             {
               icon: <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg>,
               title: "After-Hours Support",
               desc: "Maintain guest support outside normal operating hours, including urgent escalation handling.",
-              href: "/services/after-hours-support",
-              cta: "Explore After-Hours Support",
             },
             {
               icon: <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>,
               title: "Airbnb Guest Support",
               desc: "Assist with Airbnb guest messages, check-in questions and approved operational workflows.",
-              href: "/services/airbnb-guest-support",
-              cta: "Explore Airbnb Guest Support",
             },
             {
               icon: <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5" /></svg>,
               title: "Back Office Operations",
               desc: "Support remote night audits, reconciliation, billing administration and exception reporting.",
-              href: "/services/back-office-operations",
-              cta: "Explore Back Office Operations",
             },
           ].map((item) => (
             <div key={item.title} className="flex flex-col rounded-lg border border-line bg-paper p-6">
               <div className="mb-3 text-gold-dark">{item.icon}</div>
               <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
               <p className="mt-2 grow text-sm leading-relaxed text-ink-soft">{item.desc}</p>
-              <div className="mt-4">
-                <Link href={item.href} className="text-xs font-medium text-gold-dark underline underline-offset-2 hover:text-gold">
-                  {item.cta} →
-                </Link>
-              </div>
             </div>
           ))}
         </div>
@@ -328,18 +284,12 @@ export default function HomePage() {
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               Build an assigned remote team trained around your property operations, systems and service requirements.
             </p>
-            <Link href="/services/dedicated-staffing" className="mt-4 inline-block text-sm font-medium text-gold-dark underline underline-offset-2 hover:text-gold">
-              Explore Dedicated Staffing →
-            </Link>
           </div>
           <div className="rounded-lg border border-line bg-paper p-6">
             <h3 className="text-sm font-semibold text-ink">AI Human Escalation Desk</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               Connect your existing AI-powered guest communication workflows with trained human agents who can handle approved exceptions and complex guest requests.
             </p>
-            <Link href="/services/ai-human-escalation" className="mt-4 inline-block text-sm font-medium text-gold-dark underline underline-offset-2 hover:text-gold">
-              Explore AI Human Escalation →
-            </Link>
           </div>
         </div>
         <p className="mt-5 text-center text-xs text-ink-muted">
@@ -448,15 +398,7 @@ export default function HomePage() {
             </div>
             {/* Text */}
             <p className="text-sm text-ink-soft">
-              Trusted by independent hotel operators —{" "}
-              <a
-                href="https://www.trustpilot.com/review/guestsquad.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-ink underline underline-offset-2 hover:text-gold-dark"
-              >
-                see what they say on Trustpilot
-              </a>
+              Trusted by independent hotel operators
             </p>
           </div>
         </div>
@@ -522,21 +464,6 @@ export default function HomePage() {
             <CoverageReviewButton variant="gold" ctaLocation="homepage_guides_sticky" className="w-full justify-center">
               Get a Coverage Quote
             </CoverageReviewButton>
-            <div className="mt-6 border-t border-line pt-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Guides</p>
-              <div className="flex flex-col divide-y divide-line">
-                {[
-                  { label: "Answering service cost", detail: "What coverage costs and what drives the price.", href: "/resources/hotel-answering-service-cost" },
-                  { label: "Human vs AI answering", detail: "Where each one fits.", href: "/resources/hotel-answering-service-vs-ai-voice" },
-                  { label: "Hotel missed call revenue calculator", detail: "Estimate what unanswered calls cost you.", href: "/resources/missed-booking-calculator" },
-                ].map((guide) => (
-                  <Link key={guide.href} href={guide.href} className="flex flex-col py-3 hover:opacity-80 transition-opacity">
-                    <p className="text-sm text-gold-dark underline underline-offset-2">{guide.label}</p>
-                    <p className="mt-0.5 text-xs text-ink-soft">{guide.detail}</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </Section>
