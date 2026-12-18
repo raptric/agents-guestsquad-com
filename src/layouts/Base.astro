@@ -45,6 +45,7 @@ const og = `${SITE.url}/brand-assets/og-image.jpg`;
     {md && <link rel="alternate" type="text/markdown" href={md} title="This page as Markdown" />}
     <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={`${SITE.name} RSS feed`} />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="ard" type="application/json" href="/.well-known/ard.json" />
     <link rel="help" type="text/markdown" href="/agents.md" title="Instructions for AI agents" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content="en_US" />
@@ -65,6 +66,7 @@ const og = `${SITE.url}/brand-assets/og-image.jpg`;
     <meta name="twitter:image" content={og} />
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema())} />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script src="/webmcp.js" defer></script>
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href={skipTarget}>{skipLabel}</a>

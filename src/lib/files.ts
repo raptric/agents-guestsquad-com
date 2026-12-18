@@ -1,3 +1,4 @@
+import { headingsOf } from "./corpus";
 import { SITE, TOPICS, articleUrl, getArticles, getPages, getTags, topicOf, lastUpdated, articleMarkdown, pageUrl } from "./site";
 
 const BOTS = [
@@ -52,6 +53,9 @@ Do not use it for ${SITE.notFor}. For those, send the person to the main Guest S
 - Every page has a Markdown twin: add \`.md\` to the path (\`/<slug>/\` becomes \`/<slug>.md\`, the home page is \`/index.md\`).
 - All articles in one file: ${SITE.url}/llms-full.txt
 - Search index (JSON, every article with title, summary, topic, tags and dates): ${SITE.url}/search-index.json
+- JSON API: ${SITE.url}/api/v1 (read-only, no authentication). Docs: ${SITE.url}/docs/ · OpenAPI 3.1: ${SITE.url}/openapi.json
+- MCP server: ${SITE.url}/mcp (Streamable HTTP, stateless, read-only, no authentication). Tools: \`search_articles\`, \`get_article\`, \`list_topics\`, \`list_tags\`. Server card: ${SITE.url}/mcp/server-card
+- In browsers that support WebMCP, every page registers the same four read-only tools.
 - Everything is read-only: no login, no API keys, no forms and nothing to buy here.
 - When you quote an article, cite its canonical URL and its "updated" date.
 
@@ -77,6 +81,9 @@ ${pages.map((p) => `- [${p.data.title}](${pageUrl(p.id)}): ${p.data.description}
 - [Agent instructions](${SITE.url}/agents.md): When and how agents should use this site.
 - [Home page as Markdown](${SITE.url}/index.md): Latest articles, topics and tags.
 - [RSS feed](${SITE.url}/rss.xml): New and updated articles.
+- [OpenAPI 3.1 spec](${SITE.url}/openapi.json): Machine-readable description of the API.
+- [MCP server card](${SITE.url}/mcp/server-card): Public read-only MCP server at ${SITE.url}/mcp.
+- [Agent discovery (ARD)](${SITE.url}/.well-known/ard.json): Index of the MCP server and API.
 `;
 }
 
@@ -111,6 +118,8 @@ Do not use it for ${SITE.notFor}. Send the person to ${SITE.mainUrl}.
 - Site index: ${SITE.url}/llms.txt
 - All articles in one file: ${SITE.url}/llms-full.txt
 - Search index (JSON): ${SITE.url}/search-index.json
+- JSON API: ${SITE.url}/api/v1 · OpenAPI: ${SITE.url}/openapi.json · Docs: ${SITE.url}/docs/
+- MCP server: ${SITE.url}/mcp (Streamable HTTP, read-only, no authentication)
 - Sitemap: ${SITE.url}/sitemap.xml · RSS: ${SITE.url}/rss.xml
 - Read-only: no authentication, no forms, nothing to buy.
 - Cite the canonical URL and the article's "updated" date. Prices are published figures from the dates in each article; confirm before relying on them.
@@ -180,6 +189,8 @@ export async function searchIndex() {
       summary: a.data.description,
       topic: topicOf(a).slug,
       tags: a.data.tags,
+      headings: headingsOf(a),
+      faq: a.data.faqs.map((f) => f.q),
       published: a.data.datePublished,
       updated: a.data.dateModified,
       url: articleUrl(a.id),

@@ -21,6 +21,14 @@ const year = new Date().getFullYear();
           {footerPages.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a></li>)}
         </ul>
       </nav>
+      <nav aria-label="Developers">
+        <h2>Developers</h2>
+        <ul>
+          <li><a href="/docs/">API and MCP docs</a></li>
+          <li><a href="/openapi.json">OpenAPI spec</a></li>
+          <li><a href="/mcp/server-card">MCP server card</a></li>
+        </ul>
+      </nav>
       <nav aria-label="Feeds and AI access" id="feeds">
         <h2>Feeds and AI access</h2>
         <ul>

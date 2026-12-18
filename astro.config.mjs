@@ -1,8 +1,11 @@
 import { defineConfig } from "astro/config";
+import vercel from "@astrojs/vercel";
 
+// Pages are prerendered (static). Only /mcp and /api/v1/* run as serverless functions.
 export default defineConfig({
   site: "https://agents.guestsquad.com",
   output: "static",
-  trailingSlash: "always",
+  adapter: vercel(),
+  trailingSlash: "ignore",
   build: { format: "directory" },
 });

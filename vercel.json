@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/", "has": [{ "type": "header", "key": "accept", "value": "(?i).*text/markdown.*" }], "destination": "/index.md" },
+    { "source": "/:slug", "has": [{ "type": "header", "key": "accept", "value": "(?i).*text/markdown.*" }], "destination": "/:slug.md" },
+    { "source": "/:slug/", "has": [{ "type": "header", "key": "accept", "value": "(?i).*text/markdown.*" }], "destination": "/:slug.md" }
+  ],
+  "headers": [
+    { "source": "/webmcp.js", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
+  ]
+}
