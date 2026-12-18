@@ -1,18 +1,72 @@
 ---
-import { SITE, getPages } from "../lib/site";
+import { MAIN_LINKS, TOPICS, SITE, getPages } from "../lib/site";
 const footerPages = (await getPages()).filter((p) => p.data.footer);
-const { mdHref } = Astro.props as { mdHref?: string };
+const { mdHref, slim = false } = Astro.props as { mdHref?: string; slim?: boolean };
+const year = new Date().getFullYear();
 ---
-<footer class="site-footer">
+{slim ? (
+<footer class="site-footer-slim">
   <div class="wrap footer-slim">
     <a class="footer-visit" href={SITE.mainUrl}>Visit {SITE.brand} <span aria-hidden="true">↗</span></a>
     <nav class="footer-links" aria-label="Site resources">
       {footerPages.map((p) => <a href={`/${p.id}/`}>{p.data.title}</a>)}
       <a href="/rss.xml">RSS feed</a>
-      <a href={mdHref ?? "/index.md"}>Markdown</a>
+      <a href="/index.md">Markdown</a>
       <a href="/docs/">API</a>
       <a href="/mcp/server-card">MCP server</a>
       <a href="/llms.txt">llms.txt</a>
     </nav>
   </div>
 </footer>
+) : (
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-cols">
+      <nav aria-label="Topics">
+        <h2>Topics</h2>
+        <ul>{TOPICS.map((t) => <li><a href={`/topics/${t.slug}/`}>{t.name}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Guest Squad website">
+        <h2>Guest Squad</h2>
+        <ul>{MAIN_LINKS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="About this site">
+        <h2>About this site</h2>
+        <ul>
+          {footerPages.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-label="Developers">
+        <h2>Developers</h2>
+        <ul>
+          <li><a href="/docs/">API and MCP docs</a></li>
+          <li><a href="/openapi.json">OpenAPI spec</a></li>
+          <li><a href="/mcp/server-card">MCP server card</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Feeds and AI access" id="feeds">
+        <h2>Feeds and AI access</h2>
+        <ul>
+          <li><a href="/rss.xml">RSS feed</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+          <li><a href="/llms-full.txt">All articles as Markdown</a></li>
+          <li><a href="/agents.md">Agent instructions</a></li>
+          <li><a href="/search-index.json">Search index (JSON)</a></li>
+          {mdHref && <li><a href={mdHref}>This page as Markdown</a></li>}
+        </ul>
+      </nav>
+    </div>
+    <hr class="footer-rule" />
+    <a class="footer-brand" href="/">
+      <img src="/brand-assets/guestsquad-logo-horizontal.svg" alt="" width="160" height="28" />
+      <span class="visually-hidden">Guest Squad Articles home</span>
+    </a>
+    <p class="footer-legal">
+      <span>© {year} Guest Squad</span>
+      <a href={SITE.mainUrl}>Visit guestsquad.com ↗</a>
+    </p>
+  </div>
+</footer>
+
+)}

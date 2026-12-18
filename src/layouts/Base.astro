@@ -72,6 +72,6 @@ const og = `${SITE.url}/brand-assets/og-image.jpg`;
     <a class="skip-link" href={skipTarget}>{skipLabel}</a>
     <Header />
     <slot />
-    <Footer mdHref={md} />
+    <Footer mdHref={md} slim={path === "/"} />
   </body>
 </html>
