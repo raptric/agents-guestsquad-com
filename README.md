@@ -41,6 +41,8 @@ Everything else is generated: the page, the `.md` twin, `llms.txt`, `llms-full.t
 | Add an **article** | New file in `src/content/articles/` | Article page, `.md` twin, topic and tag pages, llms files, sitemap, RSS, search index |
 | Add a **tag** | Just use it in an article's `tags` | Tag page, counts, sitemap, search index |
 | Tag description or display name (optional) | `src/data/tags.json` | Tag page and meta description |
+| Topic "Start here" article and main-site link | `startHere` and `mainPage` in `src/data/topics.json` | Topic page panel and "about" schema (newest article if `startHere` is missing) |
+| Key takeaways box | `takeaways: ["...", "..."]` in an article's front matter | Box above the table of contents, plus the API |
 | Add a **page** (About, Privacy, ...) | New file in `src/content/pages/` (`footer: true` adds it to the footer) | Page, `.md` twin, sitemap, llms.txt |
 
 An article whose `topic` is not in `topics.json` fails the build with a clear error, so typos never go live.

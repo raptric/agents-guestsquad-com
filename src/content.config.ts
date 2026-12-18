@@ -15,6 +15,7 @@ const articles = defineCollection({
     tags: z.array(z.string()).default([]),
     datePublished: z.string(),
     dateModified: z.string(),
+    takeaways: z.array(z.string()).default([]),
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   }),
 });

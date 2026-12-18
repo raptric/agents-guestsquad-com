@@ -1,23 +1,62 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
-import { SITE, TOPICS, getArticles } from "../../lib/site";
+import { SITE, TOPICS, getArticles, tagsInTopic, startHereOf, topicUrl } from "../../lib/site";
 import { listSchema } from "../../lib/schema";
 
 export function getStaticPaths() {
   return TOPICS.map((t) => ({ params: { topic: t.slug }, props: { topic: t } }));
 }
 const { topic } = Astro.props;
-const articles = (await getArticles()).filter((a) => a.data.topic === topic.slug);
-const url = `${SITE.url}/topics/${topic.slug}/`;
+const all = await getArticles();
+const articles = all.filter((a) => a.data.topic === topic.slug);
+const start = startHereOf(topic, articles);
+const rest = articles.filter((a) => a !== start);
+const tags = tagsInTopic(articles);
+const url = topicUrl(topic.slug);
+const main = (topic as any).mainPage as { label: string; href: string } | undefined;
+const n = articles.length;
 ---
-<Base title={`${topic.name} | ${SITE.name}`} description={topic.description} path={`/topics/${topic.slug}/`}
-  schema={listSchema(topic.name, url, topic.description, articles)}>
+<Base title={`${topic.name}: articles from ${SITE.brand} | ${SITE.name}`} description={topic.description}
+  path={`/topics/${topic.slug}/`} md={`/topics/${topic.slug}.md`}
+  schema={listSchema(`${topic.name}: articles from ${SITE.brand}`, url, topic.description, articles, main ? { about: { name: topic.name, url: main.href } } : {})}>
   <main id="main" class="wrap page-main">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Articles</a></li></ol></nav>
-    <div class="page"><h1 style="margin-top:18px">{topic.name}</h1><p class="lead">{topic.description}</p></div>
-    <ul class="card-grid" style="margin-top:36px">
-      {articles.map((a) => <li><ArticleCard article={a} /></li>)}
-    </ul>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Articles</a></li><li><span aria-current="page">{topic.name}</span></li></ol></nav>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title" class="display">{topic.name}</h1>
+      <p class="lede">{topic.description}</p>
+      <p class="meta">{n} {n === 1 ? "article" : "articles"}{main && <> · <a href={main.href}>{main.label} on guestsquad.com</a></>}</p>
+    </section>
+    <nav aria-label="Topics">
+      <ul class="pill-row">
+        <li><a class="pill" href="/">All <span>{all.length}</span></a></li>
+        {TOPICS.map((t) => (
+          <li><a class="pill" href={`/topics/${t.slug}/`} aria-current={t.slug === topic.slug ? "page" : undefined}>{t.name} <span>{all.filter((a) => a.data.topic === t.slug).length}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+    {start && (
+      <section class="panel-dark" aria-labelledby="start-here">
+        <div class="panel-text">
+          <p class="eyebrow" id="start-here">Start here</p>
+          <h2><a href={`/${start.id}/`}>{start.data.title}</a></h2>
+          <p>{start.data.description}</p>
+        </div>
+        <a class="btn btn-gold" href={`/${start.id}/`} aria-label={`Read the guide: ${start.data.title}`}>Read the guide</a>
+      </section>
+    )}
+    {tags.length > 0 && (
+      <section class="tags-in-topic" aria-labelledby="tags-title">
+        <h2 id="tags-title">Tags in this topic</h2>
+        <ul class="tag-list">
+          {tags.map((t) => <li><a class="tag tag-lg" href={`/tags/${t.slug}/`}>{t.name} <span aria-label={`${t.count} ${t.count === 1 ? "article" : "articles"}`}>{t.count}</span></a></li>)}
+        </ul>
+      </section>
+    )}
+    {rest.length > 0 && (
+      <ul class="card-grid" aria-label={`More articles in ${topic.name}`}>
+        {rest.map((a) => <li><ArticleCard article={a} /></li>)}
+      </ul>
+    )}
   </main>
 </Base>

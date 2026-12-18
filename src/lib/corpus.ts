@@ -29,6 +29,7 @@ export function articleSummary(a: Article) {
 export function articleFull(a: Article) {
   return {
     ...articleSummary(a),
+    takeaways: a.data.takeaways,
     faqs: a.data.faqs,
     markdown: (a.body ?? "").trim(),
   };

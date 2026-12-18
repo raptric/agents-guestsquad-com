@@ -1,22 +1,34 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
-import { SITE, getTags } from "../../lib/site";
+import { SITE, getArticles, getTags, tagDescription, tagUrl } from "../../lib/site";
 import { listSchema } from "../../lib/schema";
 
 export async function getStaticPaths() {
-  return (await getTags()).map((t) => ({ params: { tag: t.slug }, props: { tag: t } }));
+  const tags = await getTags();
+  return tags.map((t) => ({ params: { tag: t.slug }, props: { tag: t, tags } }));
 }
-const { tag } = Astro.props;
-const url = `${SITE.url}/tags/${tag.slug}/`;
-const description = tag.description ?? `${tag.articles.length} ${tag.articles.length === 1 ? "article" : "articles"} tagged "${tag.name}" on ${SITE.name}.`;
+const { tag, tags } = Astro.props;
+const total = (await getArticles()).length;
+const description = tagDescription(tag);
+const title = `Articles tagged “${tag.name}”`;
+const n = tag.articles.length;
 ---
-<Base title={`${tag.name} | ${SITE.name}`} description={description} path={`/tags/${tag.slug}/`}
-  schema={listSchema(tag.name, url, description, tag.articles)}>
+<Base title={`${title} | ${SITE.name}`} description={description} path={`/tags/${tag.slug}/`} md={`/tags/${tag.slug}.md`}
+  schema={listSchema(title, tagUrl(tag.slug), description, tag.articles, { crumb: `Tag: ${tag.name}` })}>
   <main id="main" class="wrap page-main">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Articles</a></li></ol></nav>
-    <div class="page"><h1 style="margin-top:18px">{tag.name}</h1><p class="lead">{description}</p></div>
-    <ul class="card-grid" style="margin-top:36px">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Articles</a></li><li><span aria-current="page">Tag: {tag.name}</span></li></ol></nav>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title" class="display">{tag.name}</h1>
+      <p class="lede">{description}</p>
+    </section>
+    <nav aria-label="Tags">
+      <ul class="pill-row">
+        <li><a class="pill" href="/">All <span>{total}</span></a></li>
+        {tags.map((t) => <li><a class="pill" href={`/tags/${t.slug}/`} aria-current={t.slug === tag.slug ? "page" : undefined}>{t.name} <span>{t.articles.length}</span></a></li>)}
+      </ul>
+    </nav>
+    <ul class="card-grid" aria-label={`Articles tagged ${tag.name}`}>
       {tag.articles.map((a) => <li><ArticleCard article={a} /></li>)}
     </ul>
   </main>

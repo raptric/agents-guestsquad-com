@@ -59,6 +59,12 @@ const related = article
         </ul>
       </header>
       <p class="article-lead">{article.data.description}</p>
+      {article.data.takeaways.length > 0 && (
+        <section class="takeaways" aria-labelledby="takeaways-title">
+          <h2 id="takeaways-title">Key takeaways</h2>
+          <ul>{article.data.takeaways.map((t) => <li>{t}</li>)}</ul>
+        </section>
+      )}
       {toc.length > 1 && (
         <nav class="toc" aria-labelledby="toc-title">
           <h2 id="toc-title">In this article</h2>

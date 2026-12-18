@@ -65,11 +65,11 @@ ${byTopic}
 
 ## Topics
 
-${TOPICS.map((t) => `- [${t.name}](${SITE.url}/topics/${t.slug}/): ${t.description} (${articles.filter((a) => a.data.topic === t.slug).length} articles)`).join("\n")}
+${TOPICS.map((t) => `- [${t.name}](${SITE.url}/topics/${t.slug}.md): ${t.description} (${articles.filter((a) => a.data.topic === t.slug).length} articles)`).join("\n")}
 
 ## Tags
 
-${tags.map((t) => `- [${t.name}](${SITE.url}/tags/${t.slug}/): ${t.articles.length} ${t.articles.length === 1 ? "article" : "articles"}`).join("\n")}
+${tags.map((t) => `- [${t.name}](${SITE.url}/tags/${t.slug}.md): ${t.articles.length} ${t.articles.length === 1 ? "article" : "articles"}`).join("\n")}
 
 ## About this site
 

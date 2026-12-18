@@ -87,16 +87,17 @@ export const articleSchema = (a: Article, words: number) => {
   return { "@context": "https://schema.org", "@graph": graph };
 };
 
-export const listSchema = (name: string, url: string, description: string, articles: Article[]) => ({
+export const listSchema = (name: string, url: string, description: string, articles: Article[], opts: { about?: { name: string; url: string }; crumb?: string } = {}) => ({
   "@context": "https://schema.org",
   "@graph": [
     websiteNode(),
     {
       "@type": "CollectionPage", "@id": `${url}#webpage`, url, name, description, inLanguage: "en",
       isPartOf: { "@id": `${SITE.url}/#website` }, publisher: { "@id": SITE.orgId },
+      ...(opts.about ? { about: { "@type": "Thing", name: opts.about.name, url: opts.about.url } } : {}),
       mainEntity: { "@type": "ItemList", itemListElement: articles.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: articleUrl(a.id), name: a.data.title })) },
     },
-    breadcrumbNode([{ name: "Articles", url: `${SITE.url}/` }, { name, url }]),
+    breadcrumbNode([{ name: "Articles", url: `${SITE.url}/` }, { name: opts.crumb ?? name, url }]),
   ],
 });
 
