@@ -1,4 +1,4 @@
-import { SITE, TOPICS, articleUrl, pageUrl, topicOf, topicUrl, industryOf, industryUrl, type Article, type Page } from "./site";
+import { AUTHOR, PUBLISHER, SITE, TOPICS, articleUrl, pageUrl, topicOf, topicUrl, industryOf, industryUrl, type Article, type Page } from "./site";
 
 export const organizationSchema = () => ({
   "@context": "https://schema.org",
@@ -15,6 +15,8 @@ export const organizationSchema = () => ({
     "https://www.crunchbase.com/organization/guest-squad",
   ],
 });
+
+const organizationRef = (o: typeof AUTHOR) => ({ "@type": o.type, "@id": o.id, name: o.name, url: `${o.url}/` });
 
 export const websiteNode = () => ({
   "@type": "WebSite",
@@ -65,10 +67,8 @@ export const articleSchema = (a: Article, words: number) => {
       "@type": "BlogPosting", "@id": `${url}#article`, headline: a.data.title, description: a.data.description, url,
       mainEntityOfPage: { "@id": `${url}#webpage` }, isPartOf: { "@id": `${SITE.url}/#website` },
       datePublished: a.data.datePublished, dateModified: a.data.dateModified,
-      author: a.data.author === SITE.brand
-        ? { "@type": "Organization", "@id": SITE.orgId, name: SITE.brand, url: `${SITE.mainUrl}/` }
-        : { "@type": "Person", name: a.data.author },
-      publisher: { "@id": SITE.orgId }, articleSection: topic.name, keywords: a.data.tags.join(", "),
+      author: organizationRef(AUTHOR),
+      publisher: organizationRef(PUBLISHER), articleSection: topic.name, keywords: a.data.tags.join(", "),
       wordCount: words, inLanguage: "en", about: { "@id": SITE.orgId },
     },
     breadcrumbNode([

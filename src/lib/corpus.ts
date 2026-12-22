@@ -1,4 +1,4 @@
-import { SITE, TOPICS, ACTIVE_INDUSTRIES, industrySlugOf, industryOf, industryUrl, articleUrl, getArticles, getTags, slugOf, slugify, topicOf, topicUrl, type Article } from "./site";
+import { AUTHOR, PUBLISHER, SITE, TOPICS, ACTIVE_INDUSTRIES, industrySlugOf, industryOf, industryUrl, articleUrl, getArticles, getTags, slugOf, slugify, topicOf, topicUrl, type Article } from "./site";
 
 /** Everything the API, MCP server and search index expose. Built from the same content collection as the pages,
  *  so a published article is included automatically on the next deploy. */
@@ -19,6 +19,8 @@ export function articleSummary(a: Article) {
     topic: topic.slug,
     topic_name: topic.name,
     tags: a.data.tags,
+    author: AUTHOR,
+    publisher: PUBLISHER,
     published: a.data.datePublished,
     updated: a.data.dateModified,
     word_count: wc(a.body ?? ""),

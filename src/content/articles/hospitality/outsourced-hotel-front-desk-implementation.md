@@ -1,7 +1,6 @@
 ---
 uid: "HOSP-A10"
 status: "published"
-author: "Guest Squad"
 datePublished: "2026-12-23"
 dateModified: "2026-12-23"
 title: "How to Implement an Outsourced Hotel Front Desk: From Coverage Scope to Go-Live"

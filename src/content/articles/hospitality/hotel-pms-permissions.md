@@ -1,7 +1,6 @@
 ---
 uid: "HOSP-A19"
 status: "published"
-author: "Guest Squad"
 datePublished: "2026-12-23"
 dateModified: "2026-12-23"
 title: "PMS Permissions for Outsourced Hotel Teams: Access vs. Decision Authority"

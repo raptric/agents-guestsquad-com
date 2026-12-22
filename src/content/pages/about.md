@@ -10,7 +10,7 @@ Guest Squad Articles is the read-only articles site of Guest Squad, written for 
 
 ## Who writes these articles
 
-The Guest Squad team. Guest Squad is a managed hospitality call center and guest operations provider for hotels, hotel groups and vacation rental operators: guest calls, reservations, guest messaging, OTA inbox management, after-hours coverage and back-office support.
+Articles are researched and prepared by the Guest Squad team, and published under the Guest Squad organization. Guest Squad is a managed hospitality call center and guest operations provider for hotels, hotel groups and vacation rental operators: guest calls, reservations, guest messaging, OTA inbox management, after-hours coverage and back-office support.
 
 ## How this site relates to guestsquad.com
 

@@ -30,7 +30,7 @@
 
   function brief(a) {
     return { slug: a.slug, title: a.title, summary: a.summary, industry: a.industry, topic: a.topic, tags: a.tags,
-             published: a.published, updated: a.updated, url: a.url, markdown_url: a.markdown };
+             author: a.author, publisher: a.publisher, published: a.published, updated: a.updated, url: a.url, markdown_url: a.markdown };
   }
 
   function register(tool) {

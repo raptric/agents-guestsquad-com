@@ -1,5 +1,5 @@
 import { headingsOf } from "./corpus";
-import { SITE, TOPICS, articleUrl, getArticles, getPages, getTags, topicOf, lastUpdated, articleMarkdown, pageUrl, slugOf, topicPath, topicUrl, industryUrl, ACTIVE_INDUSTRIES, industrySlugOf } from "./site";
+import { AUTHOR, PUBLISHER, SITE, TOPICS, articleUrl, getArticles, getPages, getTags, topicOf, lastUpdated, articleMarkdown, pageUrl, slugOf, topicPath, topicUrl, industryUrl, ACTIVE_INDUSTRIES, industrySlugOf } from "./site";
 
 const BOTS = [
   "OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User", "ClaudeBot",
@@ -164,12 +164,13 @@ export async function rssXml() {
   const articles = await getArticles();
   const updated = await lastUpdated();
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
 <title>${esc(SITE.name)}</title>
 <link>${SITE.url}/</link>
 <description>${esc(SITE.description)}</description>
 <language>en</language>
+<dc:publisher>${esc(PUBLISHER.name)}</dc:publisher>
 <lastBuildDate>${new Date(updated).toUTCString()}</lastBuildDate>
 <atom:link href="${SITE.url}/rss.xml" rel="self" type="application/rss+xml"/>
 ${articles.map((a) => `<item>
@@ -178,6 +179,7 @@ ${articles.map((a) => `<item>
 <guid isPermaLink="true">${articleUrl(a.id)}</guid>
 <pubDate>${new Date(a.data.dateModified).toUTCString()}</pubDate>
 <category>${esc(topicOf(a).name)}</category>
+<dc:creator>${esc(AUTHOR.name)}</dc:creator>
 <description>${esc(a.data.description)}</description>
 </item>`).join("\n")}
 </channel>
@@ -200,6 +202,8 @@ export async function searchIndex() {
       tags: a.data.tags,
       headings: headingsOf(a),
       faq: a.data.faqs.map((f) => f.q),
+      author: AUTHOR,
+      publisher: PUBLISHER,
       published: a.data.datePublished,
       updated: a.data.dateModified,
       url: articleUrl(a.id),

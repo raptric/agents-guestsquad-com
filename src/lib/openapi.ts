@@ -54,7 +54,9 @@ export const openapi = () => ({
         type: "object",
         properties: {
           slug: { type: "string" }, industry: { type: "string" }, industry_name: { type: "string" }, title: { type: "string" }, description: { type: "string" }, topic: { type: "string" }, topic_name: { type: "string" },
-          tags: { type: "array", items: { type: "string" } }, published: { type: "string", format: "date" }, updated: { type: "string", format: "date" },
+          tags: { type: "array", items: { type: "string" } }, author: { type: "object", properties: { type: { type: "string" }, name: { type: "string" }, url: { type: "string", format: "uri" }, id: { type: "string", format: "uri" } } },
+          publisher: { type: "object", properties: { type: { type: "string" }, name: { type: "string" }, url: { type: "string", format: "uri" }, id: { type: "string", format: "uri" } } },
+          published: { type: "string", format: "date" }, updated: { type: "string", format: "date" },
           word_count: { type: "integer" }, url: { type: "string", format: "uri" }, markdown_url: { type: "string", format: "uri" }, api_url: { type: "string", format: "uri" },
         },
       },

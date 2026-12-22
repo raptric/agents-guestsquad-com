@@ -12,7 +12,6 @@ Create `src/content/articles/<industry>/<slug>.md`, for example `src/content/art
 ---
 uid: "HOSP-008"
 status: "draft"
-author: "Guest Squad"
 title: "The question the article answers"
 description: "One or two sentences that answer it directly."
 topic: "guest-operations"
@@ -34,7 +33,6 @@ Text.
 | --- | --- | --- |
 | `uid` | yes | A unique ID that never changes. Use the next free number. |
 | `status` | yes | `draft`, `review`, `published` or `retired`. Only `published` appears on the site. |
-| `author` | yes | `Guest Squad`, or a person's name. |
 | `title`, `description` | yes | Page title and the direct answer under it. |
 | `topic` | yes | A topic slug from `src/data/topics.json`, from the same industry. |
 | `datePublished`, `dateModified` | yes | `YYYY-MM-DD`. |
@@ -55,11 +53,13 @@ Run this on your computer, then open the article's address on the local server:
 $env:PREVIEW_DRAFTS="1"; npm run dev
 ```
 
-It also shows planned topics. It never applies to a build or the live site. Until a draft has an author and dates, the preview shows `Guest Squad` and today.
+It also shows planned topics. It never applies to a build or the live site. Until a draft has dates, the preview shows today.
+
+Author and publisher are not set per article: every article is by the Guest Squad organization (`authorship` in `src/data/site.json`).
 
 ## Publish it
 
-Add `author`, `datePublished` and `dateModified`, set the topic to `active` if it is planned, then:
+Add `datePublished` and `dateModified`, set the topic to `active` if it is planned, then:
 
 Change `status` to `"published"`. Drafts are left out of the pages, search, API, MCP, sitemap, feeds and `llms.txt`.
 
@@ -121,7 +121,7 @@ Each error line names the file.
 | `is missing` | Add that field to the active industry. |
 | `put the file in a folder` | Move the file into `articles/<industry>/`. |
 
-An error about a field's type or a missing `uid`, `status` or `author` comes from the article's front matter. Compare it with the template above.
+An error about a field's type or a missing `uid`, or `status` comes from the article's front matter. Compare it with the template above.
 
 ## Test results (local, `dev` branch)
 

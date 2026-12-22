@@ -74,5 +74,5 @@ They all read the same `src/content/articles/<industry>/` files as the pages. Pu
 - Topics: each entry in `src/data/topics.json` has an `industry` and a `status` (`active` or `planned`).
 - Wording per industry (article card, header and footer links, home and agent text): the industry's entry in `industries.json`. Copy the Hospitality entry when activating a new one.
 - Tags: only tags listed in `src/data/tags.json` (by key, name or alias) are accepted.
-- Articles: `src/content/articles/<industry>/<slug>.md`, with `uid`, `status` (`draft`, `review`, `published`, `retired`) and `author`. Only `published` articles appear anywhere. Optional: `reviewer`, `sources`, `relatedArticles`, `relatedServices`, `relatedIndustries`.
+- Articles: `src/content/articles/<industry>/<slug>.md`, with `uid`, `status` (`draft`, `review`, `published`, `retired`). Author and publisher are the Guest Squad organization for every article (`authorship` in `src/data/site.json`). Only `published` articles appear anywhere. Optional: `reviewer`, `sources`, `relatedArticles`, `relatedServices`, `relatedIndustries`.
 - Old links: `src/data/redirects.json`. Add an entry when a slug changes.

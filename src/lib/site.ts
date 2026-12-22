@@ -18,6 +18,10 @@ export type Industry = {
   keywords?: string[]; queries?: string[]; links?: Link[];
   articleCta?: Cta; footerCta?: { heading: string; primary: Link; secondary: Link };
 };
+/** Every article, in every industry, is authored and published by the organization. Set in site.json. */
+export const AUTHOR = { ...siteData.authorship, id: siteData.orgId };
+export const PUBLISHER = AUTHOR;
+
 export const INDUSTRIES = industriesData as Industry[];
 export const ACTIVE_INDUSTRIES = INDUSTRIES.filter((i) => i.active);
 
@@ -48,7 +52,7 @@ const TAG_META = tagsData as unknown as Record<string, TagMeta>;
 
 type Entry = CollectionEntry<"articles">;
 /** A published (or previewed) article, so author and dates are always set. */
-export type Article = Entry & { data: { author: string; datePublished: string; dateModified: string } };
+export type Article = Entry & { data: { datePublished: string; dateModified: string } };
 export type Page = CollectionEntry<"pages">;
 
 export const slugify = (s: string) =>
@@ -86,7 +90,7 @@ function validate(all: Entry[], pages: Page[]) {
     for (const t of a.data.tags) if (!TAG_LOOKUP.has(slugify(t))) errors.push(`${at}: unknown tag "${t}". Add it to src/data/tags.json`);
     for (const i of a.data.relatedIndustries) if (!INDUSTRIES.some((x) => x.slug === i)) errors.push(`${at}: unknown related industry "${i}"`);
     if (a.data.status !== "published") continue;
-    for (const key of ["author", "datePublished", "dateModified"] as const) if (!a.data[key]) errors.push(`${at}: published, but "${key}" is missing`);
+    for (const key of ["datePublished", "dateModified"] as const) if (!a.data[key]) errors.push(`${at}: published, but "${key}" is missing`);
     if (industry && !industry.active) errors.push(`${at}: published, but the ${industry.slug} industry is not active`);
     if (topic.status !== "active") errors.push(`${at}: published, but topic "${topic.slug}" is not active`);
     for (const r of a.data.relatedArticles) if (!published.has(r)) errors.push(`${at}: related article "${r}" does not exist or is not published`);
@@ -120,7 +124,7 @@ export async function getArticles(): Promise<Article[]> {
   return all
     .filter((a) => a.data.status === "published" || (PREVIEW && a.data.status !== "retired"))
     // The defaults only ever fill in for previewed drafts: validate() rejects a published article without them.
-    .map((a) => ({ ...a, data: { ...a.data, author: a.data.author ?? SITE.brand, datePublished: a.data.datePublished ?? today, dateModified: a.data.dateModified ?? today, tags: [...new Set(a.data.tags.map((t) => TAG_META[TAG_LOOKUP.get(slugify(t))!].name))] } }))
+    .map((a) => ({ ...a, data: { ...a.data, datePublished: a.data.datePublished ?? today, dateModified: a.data.dateModified ?? today, tags: [...new Set(a.data.tags.map((t) => TAG_META[TAG_LOOKUP.get(slugify(t))!].name))] } }))
     .sort((a, b) => b.data.dateModified.localeCompare(a.data.dateModified) || a.data.title.localeCompare(b.data.title));
 }
 
@@ -228,6 +232,10 @@ title: ${JSON.stringify(a.data.title)}
 description: ${JSON.stringify(a.data.description)}
 canonical: ${articleUrl(a.id)}
 topic: ${JSON.stringify(topicOf(a).name)}
+author: ${JSON.stringify(AUTHOR.name)}
+author_type: ${AUTHOR.type}
+publisher: ${JSON.stringify(PUBLISHER.name)}
+publisher_url: ${PUBLISHER.url}
 published: ${a.data.datePublished}
 updated: ${a.data.dateModified}
 ---

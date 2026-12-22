@@ -17,7 +17,6 @@ const articles = defineCollection({
     dateModified: z.string().optional(), // required to publish
     uid: z.string(),
     status: z.enum(["draft", "review", "published", "retired"]),
-    author: z.string().optional(), // required to publish
     seoTitle: z.string().optional(),
     reviewer: z.string().optional(),
     sources: z.array(z.object({ title: z.string(), url: z.url() })).default([]),

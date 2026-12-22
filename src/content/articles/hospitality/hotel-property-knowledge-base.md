@@ -1,7 +1,6 @@
 ---
 uid: "HOSP-A20"
 status: "published"
-author: "Guest Squad"
 datePublished: "2026-12-23"
 dateModified: "2026-12-23"
 title: "How to Build a Property Knowledge Base for Remote Hotel Teams"

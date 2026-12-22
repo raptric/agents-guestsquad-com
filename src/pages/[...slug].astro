@@ -2,7 +2,7 @@
 import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import ArticleCard from "../components/ArticleCard.astro";
-import { SITE, getArticles, getPages, topicOf, slugify, slugOf, industryOf, topicPath, fmtDate } from "../lib/site";
+import { AUTHOR, SITE, getArticles, getPages, topicOf, slugify, slugOf, industryOf, topicPath, fmtDate } from "../lib/site";
 import { articleSchema, pageSchema } from "../lib/schema";
 
 export async function getStaticPaths() {
@@ -54,7 +54,7 @@ const related = article
       <header>
         <h1 id="article-title" class="article-title">{article.data.title}</h1>
         <p class="byline">
-          <span>By {hasAbout && article.data.author === SITE.brand ? <a href="/about/">{article.data.author}</a> : article.data.author}</span>
+          <span>By {hasAbout ? <a href="/about/">{AUTHOR.name}</a> : AUTHOR.name}</span>
           {article.data.reviewer && <span>Reviewed by {article.data.reviewer}</span>}
           <span>Published <time datetime={article.data.datePublished}>{fmtDate(article.data.datePublished, true)}</time></span>
           <span>Updated <time datetime={article.data.dateModified}>{fmtDate(article.data.dateModified, true)}</time></span>

@@ -1,7 +1,6 @@
 ---
 uid: "HOSP-A07-A08"
 status: "published"
-author: "Guest Squad"
 datePublished: "2026-12-23"
 dateModified: "2026-12-23"
 title: "Managing Late Arrivals and Check-In Exceptions at Hotels Without Reception"

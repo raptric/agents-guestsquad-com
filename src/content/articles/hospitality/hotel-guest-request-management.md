@@ -1,7 +1,6 @@
 ---
 uid: "HOSP-A16"
 status: "published"
-author: "Guest Squad"
 datePublished: "2026-12-23"
 dateModified: "2026-12-23"
 title: "Hotel Guest Request Management: From First Contact to Verified Resolution"
