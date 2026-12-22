@@ -10,11 +10,7 @@ description: "Learn how to implement outsourced hotel front desk support, from P
 topic: "remote-front-desk-implementation"
 tags: ["outsourcing", "onboarding", "front-desk", "pms", "escalation", "operational-readiness"]
 relatedServices: ["https://guestsquad.com/services/after-hours-support", "https://guestsquad.com/services/hotel-answering-service"]
-# Related articles to add to relatedArticles once published (file names, not IDs):
-#   HOSP-A20 Property Knowledge Base
-#   HOSP-A19 PMS Permissions and Decision Authority
-#   HOSP-A07-A08 Arrival Exceptions
-#   HOSP-A16 Guest Request Management
+relatedArticles: ["hotel-property-knowledge-base", "hotel-pms-permissions", "receptionless-hotel-arrival-exceptions"]
 ---
 
 Implementing an outsourced hotel front desk involves defining service responsibilities, preparing property knowledge, configuring system permissions, training agents and validating operational readiness before live coverage begins.
@@ -93,6 +89,8 @@ Configure system privileges to match the agreed responsibilities.
 
 For example, Cloudbeds provides configurable role privileges for different PMS activities. See its [role privileges and permissions documentation](https://myfrontdesk.cloudbeds.com/hc/en-us/articles/19300997644443-Role-privileges-and-permissions-in-Cloudbeds-PMS).
 
+For detail on system access, see [PMS permissions and operational decision authority](/hospitality/hotel-pms-permissions/).
+
 ## 3. Prepare and approve property knowledge
 
 Agents need more than a list of frequently asked questions.
@@ -113,6 +111,8 @@ For example, a late-checkout procedure should specify availability checks, appli
 Assign a property-side knowledge owner who approves instructions and resolves conflicting information.
 
 Communicate approved changes before they take effect.
+
+Our guide to [building a property knowledge base for remote hotel teams](/hospitality/hotel-property-knowledge-base/) covers this stage in detail.
 
 ## 4. Configure systems and communication channels
 
@@ -169,6 +169,8 @@ Use synthetic guest records or approved testing environments. Do not create unne
 Simulate emergency scenarios rather than placing unauthorized test calls to emergency services.
 
 For US properties, [911.gov emergency guidance](https://www.911.gov/calling-911/frequently-asked-questions/) explains the location and incident information responders require. Remote teams must establish appropriate emergency contact methods for the property's actual jurisdiction.
+
+Arrival scenarios are covered in [managing late arrivals and check-in exceptions](/hospitality/receptionless-hotel-arrival-exceptions/).
 
 ## 6. Approve operational readiness
 

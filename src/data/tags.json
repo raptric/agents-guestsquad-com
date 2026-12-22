@@ -112,5 +112,40 @@
     "name": "operational readiness",
     "group": "operations",
     "aliases": []
+  },
+  "knowledge-management": {
+    "name": "knowledge management",
+    "group": "operations",
+    "aliases": []
+  },
+  "hotel-policies": {
+    "name": "hotel policies",
+    "group": "operations",
+    "aliases": []
+  },
+  "access-control": {
+    "name": "access control",
+    "group": "technology",
+    "aliases": []
+  },
+  "contactless-check-in": {
+    "name": "contactless check-in",
+    "group": "operations",
+    "aliases": []
+  },
+  "late-arrivals": {
+    "name": "late arrivals",
+    "group": "operations",
+    "aliases": []
+  },
+  "guest-access": {
+    "name": "guest access",
+    "group": "operations",
+    "aliases": []
+  },
+  "guest-operations": {
+    "name": "guest operations",
+    "group": "operations",
+    "aliases": []
   }
 }
