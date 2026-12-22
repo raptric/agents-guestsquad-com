@@ -10,7 +10,7 @@ description: "Learn how to implement outsourced hotel front desk support, from P
 topic: "remote-front-desk-implementation"
 tags: ["outsourcing", "onboarding", "front-desk", "pms", "escalation", "operational-readiness"]
 relatedServices: ["https://guestsquad.com/services/after-hours-support", "https://guestsquad.com/services/hotel-answering-service"]
-relatedArticles: ["hotel-property-knowledge-base", "hotel-pms-permissions", "receptionless-hotel-arrival-exceptions"]
+relatedArticles: ["hotel-property-knowledge-base", "hotel-pms-permissions", "receptionless-hotel-arrival-exceptions", "hotel-guest-request-management"]
 ---
 
 Implementing an outsourced hotel front desk involves defining service responsibilities, preparing property knowledge, configuring system permissions, training agents and validating operational readiness before live coverage begins.
@@ -235,6 +235,8 @@ These are suggested review windows, not guaranteed implementation timelines.
 Agree on metric definitions and measurement periods before assessing performance.
 
 Distinguish outcomes controlled by remote agents from those dependent on hotel approval or local intervention.
+
+For day-to-day follow-up, see [hotel guest request management](/hospitality/hotel-guest-request-management/).
 
 ## Example implementation: Independent hotel with overnight coverage
 

@@ -10,7 +10,7 @@ description: "Build a hotel property knowledge base with approved policies, proc
 topic: "remote-front-desk-implementation"
 tags: ["knowledge-management", "onboarding", "front-desk", "hotel-policies", "sop", "operational-readiness"]
 relatedServices: ["https://guestsquad.com/services/hotel-answering-service", "https://guestsquad.com/services/guest-messaging"]
-relatedArticles: ["outsourced-hotel-front-desk-implementation", "hotel-pms-permissions", "receptionless-hotel-arrival-exceptions"]
+relatedArticles: ["outsourced-hotel-front-desk-implementation", "hotel-pms-permissions", "receptionless-hotel-arrival-exceptions", "hotel-guest-request-management"]
 ---
 
 A hotel property knowledge base is a structured collection of approved property information, policies, procedures, frequently asked questions and operational rules used by staff and external support teams to assist guests accurately.
@@ -221,6 +221,8 @@ Do not resolve uncertainty by guessing or relying on another property's instruct
 Guesty's [property-specific contact documentation](https://help.guesty.com/hc/en-gb/articles/9371505369501-Assigning-a-contact-to-a-listing-for-Guest-Communication-Services) illustrates the importance of identifying a contact who can answer questions and provide required approvals.
 
 After clarification, record recurring knowledge gaps for review. Only approved changes should become governing instructions.
+
+Open items can be tracked through [hotel guest request management](/hospitality/hotel-guest-request-management/).
 
 ## 8. Test property knowledge before activating remote coverage
 

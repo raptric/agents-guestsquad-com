@@ -10,7 +10,7 @@ description: "Learn how to manage late arrivals, incomplete registration, missin
 topic: "guest-operations"
 tags: ["contactless-check-in", "late-arrivals", "guest-access", "after-hours", "escalation", "guest-operations"]
 relatedServices: ["https://guestsquad.com/services/after-hours-support", "https://guestsquad.com/services/hotel-answering-service", "https://guestsquad.com/services/guest-messaging"]
-relatedArticles: ["outsourced-hotel-front-desk-implementation", "hotel-property-knowledge-base", "hotel-pms-permissions"]
+relatedArticles: ["outsourced-hotel-front-desk-implementation", "hotel-property-knowledge-base", "hotel-pms-permissions", "hotel-guest-request-management"]
 ---
 
 Hotels operating without staffed reception during some or all hours need more than digital check-in instructions. They also need an operating process for situations where guests cannot complete registration, receive arrival instructions or access their accommodation.
@@ -273,6 +273,8 @@ A transferred request must not be counted automatically as resolved.
 Where appropriate, confirm that the guest has accessed the correct accommodation or received an approved alternative arrangement.
 
 Record unresolved issues for the next shift, including the current owner and expected follow-up time.
+
+The same ownership principles apply across [hotel guest request management](/hospitality/hotel-guest-request-management/).
 
 ## 10. Test the arrival exception process before deployment
 

@@ -147,5 +147,20 @@
     "name": "guest operations",
     "group": "operations",
     "aliases": []
+  },
+  "task-management": {
+    "name": "task management",
+    "group": "operations",
+    "aliases": []
+  },
+  "shift-handover": {
+    "name": "shift handover",
+    "group": "operations",
+    "aliases": []
+  },
+  "guest-request-resolution": {
+    "name": "guest request resolution",
+    "group": "operations",
+    "aliases": []
   }
 }

@@ -10,7 +10,7 @@ description: "Learn how to configure hotel PMS permissions for outsourced teams,
 topic: "remote-front-desk-implementation"
 tags: ["pms", "access-control", "front-desk", "outsourcing", "onboarding", "operational-readiness"]
 relatedServices: ["https://guestsquad.com/services/hotel-answering-service", "https://guestsquad.com/services/reservation-support", "https://guestsquad.com/services/central-reservations"]
-relatedArticles: ["outsourced-hotel-front-desk-implementation", "hotel-property-knowledge-base", "receptionless-hotel-arrival-exceptions"]
+relatedArticles: ["outsourced-hotel-front-desk-implementation", "hotel-property-knowledge-base", "receptionless-hotel-arrival-exceptions", "hotel-guest-request-management"]
 ---
 
 When a hotel outsources front desk or reservation support, its remote agents may need access to the property management system (PMS) to check availability, review reservations, create bookings and assist existing guests.
@@ -270,6 +270,8 @@ The agent should not promise the waiver while approval remains outstanding.
 Where approval cannot be obtained, communicate an appropriate next update to the guest and transfer responsibility according to the approved handover procedure.
 
 For guest access problems on arrival, see [managing check-in exceptions at hotels without reception](/hospitality/receptionless-hotel-arrival-exceptions/).
+
+To keep unresolved approvals visible, see [managing guest requests through to verified resolution](/hospitality/hotel-guest-request-management/).
 
 ## 9. Test permissions before activating outsourced coverage
 
