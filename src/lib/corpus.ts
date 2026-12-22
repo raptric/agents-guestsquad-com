@@ -1,4 +1,4 @@
-import { SITE, TOPICS, articleUrl, getArticles, getTags, slugify, topicOf, type Article } from "./site";
+import { SITE, TOPICS, ACTIVE_INDUSTRIES, industrySlugOf, industryOf, industryUrl, articleUrl, getArticles, getTags, slugOf, slugify, topicOf, topicUrl, type Article } from "./site";
 
 /** Everything the API, MCP server and search index expose. Built from the same content collection as the pages,
  *  so a published article is included automatically on the next deploy. */
@@ -11,9 +11,11 @@ const strip = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/
 export function articleSummary(a: Article) {
   const topic = topicOf(a);
   return {
-    slug: a.id,
+    slug: slugOf(a),
     title: a.data.title,
     description: a.data.description,
+    industry: industrySlugOf(a),
+    industry_name: industryOf(a).name,
     topic: topic.slug,
     topic_name: topic.name,
     tags: a.data.tags,
@@ -22,7 +24,7 @@ export function articleSummary(a: Article) {
     word_count: wc(a.body ?? ""),
     url: articleUrl(a.id),
     markdown_url: mdUrl(a.id),
-    api_url: apiUrl(a.id),
+    api_url: apiUrl(slugOf(a)),
   };
 }
 
@@ -38,13 +40,14 @@ export function articleFull(a: Article) {
 const tokens = (s: string) =>
   s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter((w) => w.length > 1);
 
-export interface SearchOpts { topic?: string; tag?: string; limit?: number; offset?: number }
+export interface SearchOpts { industry?: string; topic?: string; tag?: string; limit?: number; offset?: number }
 
 export async function searchArticles(query: string, opts: SearchOpts = {}) {
   const all = await getArticles();
   const q = tokens(query);
   const filtered = all.filter(
     (a) =>
+      (!opts.industry || industrySlugOf(a) === opts.industry) &&
       (!opts.topic || a.data.topic === opts.topic) &&
       (!opts.tag || a.data.tags.some((t) => slugify(t) === opts.tag)),
   );
@@ -70,14 +73,26 @@ export async function searchArticles(query: string, opts: SearchOpts = {}) {
   return { total: scored.length, results: scored.slice(offset, offset + limit).map((r) => articleSummary(r.a)), limit, offset };
 }
 
-export async function listTopics() {
+export async function listIndustries() {
   const all = await getArticles();
-  return TOPICS.map((t) => ({
+  return ACTIVE_INDUSTRIES.map((i) => ({
+    slug: i.slug,
+    name: i.name,
+    description: i.description,
+    article_count: all.filter((a) => industrySlugOf(a) === i.slug).length,
+    url: industryUrl(i.slug),
+  }));
+}
+
+export async function listTopics(industry?: string) {
+  const all = await getArticles();
+  return TOPICS.filter((t) => !industry || t.industry === industry).map((t) => ({
     slug: t.slug,
+    industry: t.industry,
     name: t.name,
     description: t.description,
     article_count: all.filter((a) => a.data.topic === t.slug).length,
-    url: `${SITE.url}/topics/${t.slug}/`,
+    url: topicUrl(t),
     api_url: `${SITE.url}/api/v1/topics/${t.slug}`,
   }));
 }
@@ -93,7 +108,7 @@ export async function listTags() {
 }
 
 export async function getArticleBySlug(slug: string) {
-  return (await getArticles()).find((a) => a.id === slug);
+  return (await getArticles()).find((a) => slugOf(a) === slug);
 }
 
 export function headingsOf(a: Article): string[] {

@@ -1,4 +1,7 @@
 ---
+uid: "HOSP-002"
+status: "published"
+author: "Guest Squad"
 title: "Booking.com and Expedia Message Support: An OTA Inbox Checklist"
 description: "A practical checklist for managing Booking.com and Expedia guest messages, including response-time targets and common message types."
 topic: "guest-messaging"

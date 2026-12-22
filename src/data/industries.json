@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "hospitality",
+    "name": "Hospitality",
+    "description": "Practical guides for hotel and vacation rental operators on guest calls, after-hours coverage, reservations and guest messaging.",
+    "active": true,
+    "summary": "Practical answers from the Guest Squad team on hotel answering services, after-hours and overflow coverage, OTA inboxes and guest messaging for hotels and vacation rentals.",
+    "about": "Guest Squad is a managed hospitality call center and guest operations provider for hotels, hotel groups and vacation rental operators: guest calls, reservations, guest messaging, OTA inbox management, after-hours coverage and back-office support.",
+    "coverage": "practical guides on hotel answering services, after-hours and overflow coverage, OTA inboxes and guest messaging for hotels.",
+    "focus": "hotel answering services, after-hours and overflow coverage, OTA inboxes and guest messaging",
+    "homeTitle": "Guides to hotel answering, after-hours and guest messaging",
+    "keywords": [
+      "hospitality",
+      "hotels",
+      "answering-service"
+    ],
+    "queries": [
+      "search Guest Squad articles about hotel answering service cost",
+      "read the guide to after-hours hotel front desk support"
+    ],
+    "links": [
+      {
+        "label": "Hotel Answering Service",
+        "href": "https://guestsquad.com/services/hotel-answering-service"
+      },
+      {
+        "label": "Central Reservations",
+        "href": "https://guestsquad.com/services/central-reservations"
+      },
+      {
+        "label": "Vacation Rentals",
+        "href": "https://guestsquad.com/services/vacation-rental-answering-service"
+      }
+    ],
+    "articleCta": {
+      "heading": "Want this handled for your property?",
+      "text": "Tell the Guest Squad team about your hotel or rental portfolio and get a quote.",
+      "buttons": [
+        {
+          "label": "Talk to Guest Squad",
+          "href": "https://guestsquad.com/contact",
+          "primary": true
+        },
+        {
+          "label": "Hotel answering service",
+          "href": "https://guestsquad.com/services/hotel-answering-service"
+        }
+      ]
+    },
+    "footerCta": {
+      "heading": "Learn what Guest Squad can take off your front desk",
+      "primary": {
+        "label": "Talk to Guest Squad",
+        "href": "https://guestsquad.com/contact"
+      },
+      "secondary": {
+        "label": "Visit guestsquad.com",
+        "href": "https://guestsquad.com"
+      }
+    }
+  },
+  {
+    "slug": "restaurants",
+    "name": "Restaurants",
+    "description": "Knowledge for restaurant operators.",
+    "active": false
+  },
+  {
+    "slug": "luggage-storage",
+    "name": "Luggage Storage",
+    "description": "Knowledge for luggage storage operators.",
+    "active": false
+  },
+  {
+    "slug": "travel",
+    "name": "Travel",
+    "description": "Knowledge for travel businesses.",
+    "active": false
+  }
+]

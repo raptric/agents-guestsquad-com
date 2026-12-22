@@ -1,4 +1,4 @@
-import { SITE, TOPICS, articleUrl, pageUrl, topicOf, type Article, type Page } from "./site";
+import { SITE, TOPICS, articleUrl, pageUrl, topicOf, topicUrl, industryOf, industryUrl, type Article, type Page } from "./site";
 
 export const organizationSchema = () => ({
   "@context": "https://schema.org",
@@ -65,13 +65,16 @@ export const articleSchema = (a: Article, words: number) => {
       "@type": "BlogPosting", "@id": `${url}#article`, headline: a.data.title, description: a.data.description, url,
       mainEntityOfPage: { "@id": `${url}#webpage` }, isPartOf: { "@id": `${SITE.url}/#website` },
       datePublished: a.data.datePublished, dateModified: a.data.dateModified,
-      author: { "@type": "Organization", "@id": SITE.orgId, name: SITE.brand, url: `${SITE.mainUrl}/` },
+      author: a.data.author === SITE.brand
+        ? { "@type": "Organization", "@id": SITE.orgId, name: SITE.brand, url: `${SITE.mainUrl}/` }
+        : { "@type": "Person", name: a.data.author },
       publisher: { "@id": SITE.orgId }, articleSection: topic.name, keywords: a.data.tags.join(", "),
       wordCount: words, inLanguage: "en", about: { "@id": SITE.orgId },
     },
     breadcrumbNode([
       { name: "Articles", url: `${SITE.url}/` },
-      { name: topic.name, url: `${SITE.url}/topics/${topic.slug}/` },
+      { name: industryOf(a).name, url: industryUrl(industryOf(a).slug) },
+      { name: topic.name, url: topicUrl(topic) },
       { name: a.data.title, url },
     ]),
   ];
@@ -87,7 +90,7 @@ export const articleSchema = (a: Article, words: number) => {
   return { "@context": "https://schema.org", "@graph": graph };
 };
 
-export const listSchema = (name: string, url: string, description: string, articles: Article[], opts: { about?: { name: string; url: string }; crumb?: string } = {}) => ({
+export const listSchema = (name: string, url: string, description: string, articles: Article[], opts: { about?: { name: string; url: string }; crumb?: string; parent?: { name: string; url: string } } = {}) => ({
   "@context": "https://schema.org",
   "@graph": [
     websiteNode(),
@@ -97,7 +100,7 @@ export const listSchema = (name: string, url: string, description: string, artic
       ...(opts.about ? { about: { "@type": "Thing", name: opts.about.name, url: opts.about.url } } : {}),
       mainEntity: { "@type": "ItemList", itemListElement: articles.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: articleUrl(a.id), name: a.data.title })) },
     },
-    breadcrumbNode([{ name: "Articles", url: `${SITE.url}/` }, { name: opts.crumb ?? name, url }]),
+    breadcrumbNode([{ name: "Articles", url: `${SITE.url}/` }, ...(opts.parent ? [opts.parent] : []), { name: opts.crumb ?? name, url }]),
   ],
 });
 

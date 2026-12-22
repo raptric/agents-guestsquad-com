@@ -1,27 +1,29 @@
 ---
-import Base from "../../layouts/Base.astro";
-import ArticleCard from "../../components/ArticleCard.astro";
-import { SITE, TOPICS, getArticles, tagsInTopic, startHereOf, topicUrl } from "../../lib/site";
-import { listSchema } from "../../lib/schema";
+import Base from "../../../layouts/Base.astro";
+import ArticleCard from "../../../components/ArticleCard.astro";
+import { SITE, TOPICS, getArticles, tagsInTopic, startHereOf, topicUrl, topicPath, industryUrl, industrySlugOf, INDUSTRIES, slugOf } from "../../../lib/site";
+import { listSchema } from "../../../lib/schema";
 
 export function getStaticPaths() {
-  return TOPICS.map((t) => ({ params: { topic: t.slug }, props: { topic: t } }));
+  return TOPICS.map((t) => ({ params: { industry: t.industry, topic: t.slug }, props: { topic: t } }));
 }
 const { topic } = Astro.props;
-const all = await getArticles();
+const industry = INDUSTRIES.find((i) => i.slug === topic.industry)!;
+const all = (await getArticles()).filter((a) => industrySlugOf(a) === topic.industry);
+const siblings = TOPICS.filter((t) => t.industry === topic.industry);
 const articles = all.filter((a) => a.data.topic === topic.slug);
 const start = startHereOf(topic, articles);
 const rest = articles.filter((a) => a !== start);
 const tags = tagsInTopic(articles);
-const url = topicUrl(topic.slug);
+const url = topicUrl(topic);
 const main = (topic as any).mainPage as { label: string; href: string } | undefined;
 const n = articles.length;
 ---
-<Base title={`${topic.name}: articles from ${SITE.brand} | ${SITE.name}`} description={topic.description}
-  path={`/topics/${topic.slug}/`} md={`/topics/${topic.slug}.md`}
-  schema={listSchema(`${topic.name}: articles from ${SITE.brand}`, url, topic.description, articles, main ? { about: { name: topic.name, url: main.href } } : {})}>
+<Base industry={industry.slug} title={`${topic.name}: articles from ${SITE.brand} | ${SITE.name}`} description={topic.description}
+  path={`${topicPath(topic)}/`} md={`${topicPath(topic)}.md`}
+  schema={listSchema(`${topic.name}: articles from ${SITE.brand}`, url, topic.description, articles, { parent: { name: industry.name, url: industryUrl(industry.slug) }, ...(main ? { about: { name: topic.name, url: main.href } } : {}) })}>
   <main id="main" class="wrap page-main">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Articles</a></li><li><span aria-current="page">{topic.name}</span></li></ol></nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Articles</a></li><li><a href={`/${industry.slug}/`}>{industry.name}</a></li><li><span aria-current="page">{topic.name}</span></li></ol></nav>
     <section class="intro" aria-labelledby="page-title">
       <h1 id="page-title" class="display">{topic.name}</h1>
       <p class="lede">{topic.description}</p>
@@ -29,9 +31,9 @@ const n = articles.length;
     </section>
     <nav aria-label="Topics">
       <ul class="pill-row">
-        <li><a class="pill" href="/">All <span>{all.length}</span></a></li>
-        {TOPICS.map((t) => (
-          <li><a class="pill" href={`/topics/${t.slug}/`} aria-current={t.slug === topic.slug ? "page" : undefined}>{t.name} <span>{all.filter((a) => a.data.topic === t.slug).length}</span></a></li>
+        <li><a class="pill" href={`/${industry.slug}/`}>All <span>{all.length}</span></a></li>
+        {siblings.map((t) => (
+          <li><a class="pill" href={`${topicPath(t)}/`} aria-current={t.slug === topic.slug ? "page" : undefined}>{t.name} <span>{all.filter((a) => a.data.topic === t.slug).length}</span></a></li>
         ))}
       </ul>
     </nav>

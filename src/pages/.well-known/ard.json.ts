@@ -1,4 +1,4 @@
-import { SITE, lastUpdated } from "../../lib/site";
+import { SITE, ACTIVE_INDUSTRIES, lastUpdated } from "../../lib/site";
 
 export const GET = async () => {
   const updated = `${await lastUpdated()}T00:00:00Z`;
@@ -12,9 +12,9 @@ export const GET = async () => {
         type: "application/mcp-server-card+json",
         url: `${SITE.url}/mcp/server-card`,
         description: "Public, read-only MCP server (Streamable HTTP) for searching and reading Guest Squad articles. No authentication.",
-        capabilities: ["search_articles", "get_article", "list_topics", "list_tags"],
-        representativeQueries: ["search Guest Squad articles about hotel answering service cost", "read the guide to after-hours hotel front desk support", "what topics does Guest Squad write about"],
-        tags: ["mcp", "hospitality", "hotels", "answering-service"],
+        capabilities: ["search_articles", "get_article", "list_industries", "list_topics", "list_tags"],
+        representativeQueries: [...ACTIVE_INDUSTRIES.flatMap((i) => i.queries ?? []), "what topics does Guest Squad write about"],
+        tags: ["mcp", ...ACTIVE_INDUSTRIES.flatMap((i) => i.keywords ?? [])],
         updatedAt: updated,
         trustManifest: trust,
       },
@@ -25,7 +25,7 @@ export const GET = async () => {
         url: `${SITE.url}/openapi.json`,
         description: "OpenAPI 3.1 description of the public, read-only JSON API (/api/v1) for articles, topics and tags. No authentication.",
         capabilities: ["listArticles", "getArticle", "searchArticles", "listTopics", "getTopic", "listTags", "getTag"],
-        tags: ["openapi", "hospitality", "hotels"],
+        tags: ["openapi", ...ACTIVE_INDUSTRIES.flatMap((i) => (i.keywords ?? []).slice(0, 2))],
         updatedAt: updated,
         trustManifest: trust,
       },

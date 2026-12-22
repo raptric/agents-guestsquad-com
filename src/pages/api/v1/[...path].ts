@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { SITE } from "../../../lib/site";
 import { CORS, json, apiError } from "../../../lib/http";
 import {
-  articleFull, articleSummary, getArticleBySlug, listTags, listTopics, searchArticles,
+  articleFull, articleSummary, getArticleBySlug, listIndustries, listTags, listTopics, searchArticles,
 } from "../../../lib/corpus";
 
 export const prerender = false;
@@ -32,6 +32,7 @@ export const GET: APIRoute = async ({ params, url }) => {
         articles: `${SITE.url}/api/v1/articles`,
         article: `${SITE.url}/api/v1/articles/{slug}`,
         search: `${SITE.url}/api/v1/search?q={query}`,
+        industries: `${SITE.url}/api/v1/industries`,
         topics: `${SITE.url}/api/v1/topics`,
         topic: `${SITE.url}/api/v1/topics/{slug}`,
         tags: `${SITE.url}/api/v1/tags`,
@@ -42,6 +43,7 @@ export const GET: APIRoute = async ({ params, url }) => {
 
   if (resource === "articles" && !id) {
     const r = await searchArticles(q.get("q") ?? "", {
+      industry: q.get("industry") ?? undefined,
       topic: q.get("topic") ?? undefined,
       tag: q.get("tag") ?? undefined,
       limit: int(q.get("limit"), 20),
@@ -61,11 +63,12 @@ export const GET: APIRoute = async ({ params, url }) => {
   if (resource === "search") {
     const query = q.get("q")?.trim();
     if (!query) return apiError(400, "missing_query", "Provide a search query with ?q=.");
-    const r = await searchArticles(query, { topic: q.get("topic") ?? undefined, tag: q.get("tag") ?? undefined, limit: int(q.get("limit"), 10) });
+    const r = await searchArticles(query, { industry: q.get("industry") ?? undefined, topic: q.get("topic") ?? undefined, tag: q.get("tag") ?? undefined, limit: int(q.get("limit"), 10) });
     return json({ query, total: r.total, data: r.results });
   }
 
-  if (resource === "topics" && !id) return json({ data: await listTopics() });
+  if (resource === "industries" && !id) return json({ data: await listIndustries() });
+  if (resource === "topics" && !id) return json({ data: await listTopics(q.get("industry") ?? undefined) });
   if (resource === "topics" && id) {
     const t = (await listTopics()).find((x) => x.slug === id);
     if (!t) return apiError(404, "not_found", `No topic with slug "${id}".`);

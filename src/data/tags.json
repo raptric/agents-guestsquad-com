@@ -1,4 +1,96 @@
 {
-  "_readme": "Optional. Tags are created automatically from article front matter. Add an entry here only to give a tag a custom display name or description. Key = the tag slug (lowercase, hyphens).",
-  "pricing": { "description": "What hotel answering and guest support services cost, with published price ranges and the fees to ask about." }
+  "after-hours": {
+    "name": "after-hours",
+    "group": "coverage",
+    "aliases": [
+      "overnight",
+      "after-hours-support"
+    ]
+  },
+  "ai-voice": {
+    "name": "AI voice",
+    "group": "technology",
+    "aliases": []
+  },
+  "booking-com": {
+    "name": "Booking.com",
+    "group": "technology",
+    "aliases": []
+  },
+  "buying-guide": {
+    "name": "buying guide",
+    "group": "resource",
+    "aliases": []
+  },
+  "call-center": {
+    "name": "call center",
+    "group": "delivery-model",
+    "aliases": []
+  },
+  "checklist": {
+    "name": "checklist",
+    "group": "resource",
+    "aliases": []
+  },
+  "comparison": {
+    "name": "comparison",
+    "group": "resource",
+    "aliases": []
+  },
+  "expedia": {
+    "name": "Expedia",
+    "group": "technology",
+    "aliases": []
+  },
+  "front-desk": {
+    "name": "front desk",
+    "group": "operations",
+    "aliases": []
+  },
+  "guest-messaging": {
+    "name": "guest messaging",
+    "group": "communication",
+    "aliases": []
+  },
+  "hotel-answering-service": {
+    "name": "hotel answering service",
+    "group": "delivery-model",
+    "aliases": []
+  },
+  "night-audit": {
+    "name": "night audit",
+    "group": "operations",
+    "aliases": []
+  },
+  "ota-inbox": {
+    "name": "OTA inbox",
+    "group": "communication",
+    "aliases": []
+  },
+  "outsourcing": {
+    "name": "outsourcing",
+    "group": "delivery-model",
+    "aliases": []
+  },
+  "overflow": {
+    "name": "overflow",
+    "group": "coverage",
+    "aliases": []
+  },
+  "pricing": {
+    "name": "pricing",
+    "group": "resource",
+    "aliases": [],
+    "description": "What hotel answering and guest support services cost, with published price ranges and the fees to ask about."
+  },
+  "sop": {
+    "name": "SOP",
+    "group": "operations",
+    "aliases": []
+  },
+  "template": {
+    "name": "template",
+    "group": "resource",
+    "aliases": []
+  }
 }

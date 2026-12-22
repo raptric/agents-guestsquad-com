@@ -1,5 +1,5 @@
 import { headingsOf } from "./corpus";
-import { SITE, TOPICS, articleUrl, getArticles, getPages, getTags, topicOf, lastUpdated, articleMarkdown, pageUrl } from "./site";
+import { SITE, TOPICS, articleUrl, getArticles, getPages, getTags, topicOf, lastUpdated, articleMarkdown, pageUrl, slugOf, topicPath, topicUrl, industryUrl, ACTIVE_INDUSTRIES, industrySlugOf } from "./site";
 
 const BOTS = [
   "OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User", "ClaudeBot",
@@ -28,11 +28,14 @@ export async function llmsTxt() {
   const tags = await getTags();
   const updated = await lastUpdated();
   const pages = await getPages();
-  const byTopic = TOPICS.map((t) => {
-    const items = articles.filter((a) => a.data.topic === t.slug);
-    return `### ${t.name}\n\n${items
-      .map((a) => `- [${a.data.title}](${articleUrl(a.id).replace(/\/$/, "")}.md): ${a.data.description}`)
-      .join("\n")}`;
+  const byIndustry = ACTIVE_INDUSTRIES.map((i) => {
+    const groups = TOPICS.filter((t) => t.industry === i.slug).map((t) => {
+      const items = articles.filter((a) => a.data.topic === t.slug);
+      return `#### ${t.name}\n\n${items
+        .map((a) => `- [${a.data.title}](${articleUrl(a.id).replace(/\/$/, "")}.md): ${a.data.description}`)
+        .join("\n")}`;
+    });
+    return `### ${i.name}\n\n${i.description} [Overview](${SITE.url}/${i.slug}.md)\n\n${groups.join("\n\n")}`;
   }).join("\n\n");
   return `# ${SITE.name}
 
@@ -54,18 +57,18 @@ Do not use it for ${SITE.notFor}. For those, send the person to the main Guest S
 - All articles in one file: ${SITE.url}/llms-full.txt
 - Search index (JSON, every article with title, summary, topic, tags and dates): ${SITE.url}/search-index.json
 - JSON API: ${SITE.url}/api/v1 (read-only, no authentication). Docs: ${SITE.url}/docs/ · OpenAPI 3.1: ${SITE.url}/openapi.json
-- MCP server: ${SITE.url}/mcp (Streamable HTTP, stateless, read-only, no authentication). Tools: \`search_articles\`, \`get_article\`, \`list_topics\`, \`list_tags\`. Server card: ${SITE.url}/mcp/server-card
-- In browsers that support WebMCP, every page registers the same four read-only tools.
+- MCP server: ${SITE.url}/mcp (Streamable HTTP, stateless, read-only, no authentication). Tools: \`search_articles\`, \`get_article\`, \`list_industries\`, \`list_topics\`, \`list_tags\`. Search accepts an optional \`industry\`. Server card: ${SITE.url}/mcp/server-card
+- In browsers that support WebMCP, every page registers the same five read-only tools.
 - Everything is read-only: no login, no API keys, no forms and nothing to buy here.
 - When you quote an article, cite its canonical URL and its "updated" date.
 
 ## Articles
 
-${byTopic}
+${byIndustry}
 
 ## Topics
 
-${TOPICS.map((t) => `- [${t.name}](${SITE.url}/topics/${t.slug}.md): ${t.description} (${articles.filter((a) => a.data.topic === t.slug).length} articles)`).join("\n")}
+${TOPICS.map((t) => `- [${t.name}](${SITE.url}${topicPath(t)}.md): ${t.description} (${articles.filter((a) => a.data.topic === t.slug).length} articles)`).join("\n")}
 
 ## Tags
 
@@ -141,8 +144,9 @@ export async function sitemapXml() {
 ${[
   url(`${SITE.url}/`, updated),
   ...articles.map((a) => url(articleUrl(a.id), a.data.dateModified)),
+  ...ACTIVE_INDUSTRIES.map((i) => url(industryUrl(i.slug), updated)),
   ...TOPICS.map((t) =>
-    url(`${SITE.url}/topics/${t.slug}/`, articles.filter((a) => a.data.topic === t.slug).map((a) => a.data.dateModified).sort().at(-1) ?? updated)),
+    url(topicUrl(t), articles.filter((a) => a.data.topic === t.slug).map((a) => a.data.dateModified).sort().at(-1) ?? updated)),
   ...tags.map((t) => url(`${SITE.url}/tags/${t.slug}/`, t.articles.map((a) => a.data.dateModified).sort().at(-1)!)),
   ...pages.map((p) => url(pageUrl(p.id), p.data.updated)),
 ].join("\n")}
@@ -184,9 +188,10 @@ export async function searchIndex() {
     site: SITE.url,
     updated: await lastUpdated(),
     articles: articles.map((a) => ({
-      slug: a.id,
+      slug: slugOf(a),
       title: a.data.title,
       summary: a.data.description,
+      industry: industrySlugOf(a),
       topic: topicOf(a).slug,
       tags: a.data.tags,
       headings: headingsOf(a),
@@ -196,7 +201,8 @@ export async function searchIndex() {
       url: articleUrl(a.id),
       markdown: articleUrl(a.id).replace(/\/$/, "") + ".md",
     })),
-    topics: TOPICS.map((t) => ({ ...t, count: articles.filter((a) => a.data.topic === t.slug).length, url: `${SITE.url}/topics/${t.slug}/` })),
+    industries: ACTIVE_INDUSTRIES.map((i) => ({ slug: i.slug, name: i.name, description: i.description, count: articles.filter((a) => industrySlugOf(a) === i.slug).length, url: industryUrl(i.slug) })),
+    topics: TOPICS.map((t) => ({ ...t, count: articles.filter((a) => a.data.topic === t.slug).length, url: topicUrl(t) })),
     tags: tags.map((t) => ({ name: t.name, slug: t.slug, count: t.articles.length, url: `${SITE.url}/tags/${t.slug}/` })),
   };
 }

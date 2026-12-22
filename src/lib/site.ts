@@ -3,12 +3,45 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import siteData from "../data/site.json";
 import topicsData from "../data/topics.json";
 import tagsData from "../data/tags.json";
+import industriesData from "../data/industries.json";
+import { siteErrors } from "./checks";
 
-export const SITE = siteData;
-export const MAIN_LINKS = siteData.mainLinks;
-export const TOPICS = topicsData;
+type Link = { label: string; href: string };
+type Cta = { heading: string; text: string; buttons: (Link & { primary?: boolean })[] };
+/** An industry's own wording and links. Required once the industry is active. */
+export type Industry = {
+  slug: string; name: string; description: string; active: boolean;
+  summary?: string; about?: string; coverage?: string; focus?: string; homeTitle?: string;
+  keywords?: string[]; queries?: string[]; links?: Link[];
+  articleCta?: Cta; footerCta?: { heading: string; primary: Link; secondary: Link };
+};
+export const INDUSTRIES = industriesData as Industry[];
+export const ACTIVE_INDUSTRIES = INDUSTRIES.filter((i) => i.active);
 
-type TagMeta = { name?: string; description?: string };
+const joined = (key: "summary" | "about" | "coverage" | "focus") => ACTIVE_INDUSTRIES.map((i) => i[key]).join(" ");
+
+/** Site-wide wording is built from the active industries. */
+export const SITE = {
+  ...siteData,
+  description: joined("summary"),
+  about: joined("about"),
+  coverage: joined("coverage"),
+  focus: joined("focus"),
+  homeTitle: ACTIVE_INDUSTRIES.length === 1 ? ACTIVE_INDUSTRIES[0].homeTitle! : `Guides for ${ACTIVE_INDUSTRIES.map((i) => i.name).join(", ")}`,
+};
+
+/** The industry a page belongs to. Shared pages use it too while only one industry is live. */
+export const scopeOf = (slug?: string) =>
+  INDUSTRIES.find((i) => i.slug === slug) ?? (ACTIVE_INDUSTRIES.length === 1 ? ACTIVE_INDUSTRIES[0] : undefined);
+/** Header, menu and footer links: the industry's services, then the main site. */
+export const linksFor = (slug?: string): Link[] => [
+  ...(scopeOf(slug)?.links ?? ACTIVE_INDUSTRIES.flatMap((i) => i.links ?? [])),
+  ...siteData.mainLinks,
+];
+/** Topics with public pages. Planned topics stay in topics.json and get no page. */
+export const TOPICS = topicsData.filter((t) => t.status === "active");
+
+type TagMeta = { name: string; group?: string; aliases?: string[]; description?: string };
 const TAG_META = tagsData as unknown as Record<string, TagMeta>;
 
 export type Article = CollectionEntry<"articles">;
@@ -17,13 +50,71 @@ export type Page = CollectionEntry<"pages">;
 export const slugify = (s: string) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
+// Article ids are "<industry>/<slug>", taken from the folder the file is in.
+export const slugOf = (a: Article) => a.id.split("/").pop()!;
+export const industrySlugOf = (a: Article) => a.id.split("/")[0];
+export const industryOf = (a: Article) => INDUSTRIES.find((i) => i.slug === industrySlugOf(a))!;
+
+/** Tag slug for any accepted spelling: the key, the display name or an alias. */
+const TAG_LOOKUP = new Map<string, string>(
+  Object.entries(TAG_META).flatMap(([slug, m]) => [slug, m.name, ...(m.aliases ?? [])].map((s) => [slugify(s), slug] as [string, string])),
+);
+
+/** Checks every article file. Any problem stops the build. */
+function validate(all: Article[], pages: Page[]) {
+  const errors: string[] = [];
+  for (const i of ACTIVE_INDUSTRIES)
+    for (const key of ["summary", "about", "coverage", "focus", "homeTitle", "keywords", "queries", "links", "articleCta", "footerCta"] as const)
+      if (!i[key]) errors.push(`src/data/industries.json: active industry "${i.slug}" is missing "${key}"`);
+  const uids = new Set<string>();
+  const slugs = new Set<string>();
+  const published = new Set(all.filter((a) => a.data.status === "published").map(slugOf));
+  for (const a of all) {
+    const at = `src/content/articles/${a.id}.md`;
+    const industry = a.id.split("/").length === 2 ? industryOf(a) : undefined;
+    if (!industry) errors.push(`${at}: put the file in a folder named after an industry in industries.json`);
+    const topic = topicsData.find((t) => t.slug === a.data.topic)!;
+    if (industry && topic.industry !== industry.slug) errors.push(`${at}: topic "${topic.slug}" belongs to ${topic.industry}, not ${industry.slug}`);
+    if (uids.has(a.data.uid)) errors.push(`${at}: uid "${a.data.uid}" is already used`);
+    if (slugs.has(slugOf(a))) errors.push(`${at}: slug "${slugOf(a)}" is already used`);
+    uids.add(a.data.uid);
+    slugs.add(slugOf(a));
+    for (const t of a.data.tags) if (!TAG_LOOKUP.has(slugify(t))) errors.push(`${at}: unknown tag "${t}". Add it to src/data/tags.json`);
+    for (const i of a.data.relatedIndustries) if (!INDUSTRIES.some((x) => x.slug === i)) errors.push(`${at}: unknown related industry "${i}"`);
+    if (a.data.status !== "published") continue;
+    if (industry && !industry.active) errors.push(`${at}: published, but the ${industry.slug} industry is not active`);
+    if (topic.status !== "active") errors.push(`${at}: published, but topic "${topic.slug}" is not active`);
+    for (const r of a.data.relatedArticles) if (!published.has(r)) errors.push(`${at}: related article "${r}" does not exist or is not published`);
+  }
+  const live = all.filter((a) => a.data.status === "published");
+  errors.push(
+    ...siteErrors({
+      articles: live.map((a) => a.id),
+      pages: pages.map((p) => p.id),
+      industries: ACTIVE_INDUSTRIES.map((i) => i.slug),
+      allIndustries: INDUSTRIES.map((i) => i.slug),
+      topicPaths: topicsData.filter((t) => t.status === "active").map((t) => `/${t.industry}/topics/${t.slug}`),
+      tagSlugs: live.flatMap((a) => a.data.tags.map((t) => TAG_LOOKUP.get(slugify(t))!)).filter(Boolean).map((k) => slugify(TAG_META[k].name)),
+      texts: [
+        ...live.map((a) => ({
+          file: `src/content/articles/${a.id}.md`,
+          text: [a.body ?? "", ...a.data.takeaways, ...a.data.faqs.map((f) => f.a)].join("\n"),
+        })),
+        ...pages.map((p) => ({ file: `src/content/pages/${p.id}.md`, text: p.body ?? "" })),
+      ],
+    }),
+  );
+  if (errors.length) throw new Error("Content errors:\n" + errors.join("\n"));
+}
+
+/** Published articles only, so drafts never reach a page, feed, index or API. */
 export async function getArticles(): Promise<Article[]> {
   const all = await getCollection("articles");
-  return all.sort(
-    (a, b) =>
-      b.data.dateModified.localeCompare(a.data.dateModified) ||
-      a.data.title.localeCompare(b.data.title),
-  );
+  validate(all, await getCollection("pages"));
+  return all
+    .filter((a) => a.data.status === "published")
+    .map((a) => ({ ...a, data: { ...a.data, tags: [...new Set(a.data.tags.map((t) => TAG_META[TAG_LOOKUP.get(slugify(t))!].name))] } }))
+    .sort((a, b) => b.data.dateModified.localeCompare(a.data.dateModified) || a.data.title.localeCompare(b.data.title));
 }
 
 export const topicOf = (a: Article) => TOPICS.find((t) => t.slug === a.data.topic)!;
@@ -42,7 +133,9 @@ export async function getTags() {
   return [...map.values()].sort((a, b) => b.articles.length - a.articles.length || a.name.localeCompare(b.name));
 }
 
-export const topicUrl = (slug: string) => `${SITE.url}/topics/${slug}/`;
+export const topicPath = (t: { slug: string; industry: string }) => `/${t.industry}/topics/${t.slug}`;
+export const topicUrl = (t: { slug: string; industry: string }) => `${SITE.url}${topicPath(t)}/`;
+export const industryUrl = (slug: string) => `${SITE.url}/${slug}/`;
 export const tagUrl = (slug: string) => `${SITE.url}/tags/${slug}/`;
 
 /** Tags used by the articles of one topic, with counts inside that topic. */
@@ -57,7 +150,7 @@ export function tagsInTopic(articles: Article[]) {
 }
 
 export const startHereOf = (topic: (typeof TOPICS)[number], articles: Article[]) =>
-  articles.find((a) => a.id === (topic as any).startHere) ?? articles[0];
+  articles.find((a) => slugOf(a) === (topic as any).startHere) ?? articles[0];
 
 const listMd = (articles: Article[]) =>
   articles.map((a) => `- [${a.data.title}](${SITE.url}/${a.id}.md): ${a.data.description}`).join("\n");
@@ -68,7 +161,7 @@ export function topicMarkdown(topic: (typeof TOPICS)[number], articles: Article[
   return `---
 title: ${JSON.stringify(`${topic.name}: articles from ${SITE.brand}`)}
 description: ${JSON.stringify(topic.description)}
-canonical: ${topicUrl(topic.slug)}
+canonical: ${topicUrl(topic)}
 articles: ${articles.length}
 ---
 
@@ -135,6 +228,29 @@ updated: ${a.data.dateModified}
 # ${a.data.title}
 
 ${(a.body ?? "").trim()}${faq}
+`;
+}
+
+export function industryMarkdown(industry: (typeof INDUSTRIES)[number], articles: Article[]): string {
+  const topics = TOPICS.filter((t) => t.industry === industry.slug);
+  return `---
+title: ${JSON.stringify(industry.name)}
+description: ${JSON.stringify(industry.description)}
+canonical: ${industryUrl(industry.slug)}
+articles: ${articles.length}
+---
+
+# ${industry.name}
+
+${industry.description}
+
+## Topics
+
+${topics.map((t) => `- [${t.name}](${SITE.url}${topicPath(t)}.md): ${t.description}`).join("\n")}
+
+## Articles
+
+${listMd(articles)}
 `;
 }
 

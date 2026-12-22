@@ -1,4 +1,7 @@
 ---
+uid: "HOSP-001"
+status: "published"
+author: "Guest Squad"
 title: "After-Hours Hotel Front Desk Support: A Practical Checklist"
 description: "A practical checklist for after-hours hotel front desk and night audit phone coverage, including escalation rules and morning handoff."
 topic: "after-hours-and-overflow"

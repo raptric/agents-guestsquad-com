@@ -15,9 +15,10 @@ Base URL: `https://agents.guestsquad.com/api/v1`
 | Endpoint | Returns |
 | --- | --- |
 | `GET /api/v1` | List of endpoints |
-| `GET /api/v1/articles` | Articles. Optional `q`, `topic`, `tag`, `limit` (1 to 50), `offset` |
+| `GET /api/v1/articles` | Articles. Optional `q`, `industry`, `topic`, `tag`, `limit` (1 to 50), `offset` |
 | `GET /api/v1/articles/{slug}` | One article with its Markdown body and FAQs |
 | `GET /api/v1/search?q=...` | Search results |
+| `GET /api/v1/industries` | Industries covered. Search and topics also accept `industry` |
 | `GET /api/v1/topics` and `/topics/{slug}` | Topics, and a topic with its articles |
 | `GET /api/v1/tags` and `/tags/{slug}` | Tags, and a tag with its articles |
 
@@ -27,7 +28,7 @@ Errors are JSON: `{"error": {"code": "not_found", "message": "..."}}`. The machi
 
 Endpoint: `https://agents.guestsquad.com/mcp`, Streamable HTTP, stateless, read-only.
 
-- Tools: `search_articles`, `get_article`, `list_topics`, `list_tags`.
+- Tools: `search_articles`, `get_article`, `list_industries`, `list_topics`, `list_tags`.
 - Resources: every article and page, as Markdown.
 - Server card: [/mcp/server-card](/mcp/server-card). Discovery file: [/.well-known/ard.json](/.well-known/ard.json).
 
@@ -41,7 +42,7 @@ curl -s https://agents.guestsquad.com/mcp \
 
 ## WebMCP
 
-In browsers that support WebMCP, every page registers the same four read-only tools, so an agent in the browser can search and read articles without scraping. The script is `/webmcp.js` and only reads this site's own files.
+In browsers that support WebMCP, every page registers the same five read-only tools, so an agent in the browser can search and read articles without scraping. The script is `/webmcp.js` and only reads this site's own files.
 
 ## Other files
 

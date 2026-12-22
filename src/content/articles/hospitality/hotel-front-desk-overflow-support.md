@@ -1,4 +1,7 @@
 ---
+uid: "HOSP-006"
+status: "published"
+author: "Guest Squad"
 title: "Hotel Front Desk Overflow: When to Outsource and What to Keep In-House"
 description: "When to add overflow phone support at your hotel, how it works in practice, and how to set it up alongside your existing front desk team."
 topic: "after-hours-and-overflow"

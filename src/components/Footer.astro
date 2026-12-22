@@ -1,7 +1,10 @@
 ---
-import { MAIN_LINKS, TOPICS, SITE, getPages } from "../lib/site";
+import { linksFor, scopeOf, TOPICS, topicPath, SITE, getPages } from "../lib/site";
 const footerPages = (await getPages()).filter((p) => p.data.footer);
-const { mdHref, slim = false } = Astro.props as { mdHref?: string; slim?: boolean };
+const { mdHref, slim = false, industry } = Astro.props as { mdHref?: string; slim?: boolean; industry?: string };
+const scope = scopeOf(industry);
+const cta = scope?.footerCta ?? SITE.footerCta;
+const topics = TOPICS.filter((t) => !scope || t.industry === scope.slug);
 const year = new Date().getFullYear();
 ---
 {slim ? (
@@ -22,21 +25,21 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-cta">
-      <p>{SITE.footerCta.heading}</p>
+      <p>{cta.heading}</p>
       <div class="btn-row">
-        <a class="btn btn-gold" href={SITE.footerCta.primary.href}>{SITE.footerCta.primary.label}</a>
-        <a class="btn btn-ghost" href={SITE.footerCta.secondary.href}>{SITE.footerCta.secondary.label}</a>
+        <a class="btn btn-gold" href={cta.primary.href}>{cta.primary.label}</a>
+        <a class="btn btn-ghost" href={cta.secondary.href}>{cta.secondary.label}</a>
       </div>
     </div>
     <hr class="footer-rule" />
     <div class="footer-cols">
       <nav aria-label="Topics">
         <h2>Topics</h2>
-        <ul>{TOPICS.map((t) => <li><a href={`/topics/${t.slug}/`}>{t.name}</a></li>)}</ul>
+        <ul>{topics.map((t) => <li><a href={`${topicPath(t)}/`}>{t.name}</a></li>)}</ul>
       </nav>
       <nav aria-label="Guest Squad website">
         <h2>Guest Squad</h2>
-        <ul>{MAIN_LINKS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        <ul>{linksFor(industry).map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
       </nav>
       <nav aria-label="About this site">
         <h2>About this site</h2>

@@ -1,7 +1,7 @@
 /*
  * WebMCP tools for Guest Squad Articles (https://agents.guestsquad.com).
  *
- * Registers four read-only tools with the browser's model context so an AI agent in a WebMCP-capable
+ * Registers five read-only tools with the browser's model context so an AI agent in a WebMCP-capable
  * browser can search and read articles without scraping the page. Every tool reads same-origin static
  * files: /search-index.json and the Markdown twins (*.md). Nothing is written, sent or stored.
  * Articles published later appear automatically, because the index is rebuilt on every deploy.
@@ -29,7 +29,7 @@
   }
 
   function brief(a) {
-    return { slug: a.slug, title: a.title, summary: a.summary, topic: a.topic, tags: a.tags,
+    return { slug: a.slug, title: a.title, summary: a.summary, industry: a.industry, topic: a.topic, tags: a.tags,
              published: a.published, updated: a.updated, url: a.url, markdown_url: a.markdown };
   }
 
@@ -45,11 +45,12 @@
   register({
     name: "search_articles",
     title: "Search Guest Squad articles",
-    description: "Search Guest Squad Articles (hotel answering services, after-hours and overflow coverage, OTA inboxes and guest messaging) by keywords. Returns title, summary, topic, tags, dates and URLs.",
+    description: "Search Guest Squad Articles by keywords. Returns title, summary, topic, tags, dates and URLs.",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", minLength: 1, maxLength: 200, description: 'Keywords, for example "answering service cost".' },
+        industry: { type: "string", description: "Optional industry slug from list_industries." },
         topic: { type: "string", description: "Optional topic slug from list_topics." },
         tag: { type: "string", description: "Optional tag slug from list_tags." },
         limit: { type: "integer", minimum: 1, maximum: 20, description: "Maximum results (1 to 20). Defaults to 5." }
@@ -60,13 +61,14 @@
     annotations: RO,
     execute: function (input) {
       var q = words(input && input.query);
+      var industry = (input && input.industry) || "";
       var topic = (input && input.topic) || "";
       var tag = (input && input.tag) || "";
       var limit = Math.min(Math.max(parseInt(input && input.limit, 10) || 5, 1), 20);
       return loadIndex().then(function (idx) {
         var tagInfo = tag ? idx.tags.filter(function (t) { return t.slug === tag; })[0] : null;
         var res = idx.articles
-          .filter(function (a) { return (!topic || a.topic === topic) && (!tag || (tagInfo && a.tags.indexOf(tagInfo.name) !== -1)); })
+          .filter(function (a) { return (!industry || a.industry === industry) && (!topic || a.topic === topic) && (!tag || (tagInfo && a.tags.indexOf(tagInfo.name) !== -1)); })
           .map(function (a) {
             var title = words(a.title).join(" ");
             var meta = words([a.summary, a.topic, a.tags.join(" ")].join(" ")).join(" ");
@@ -104,12 +106,21 @@
       return loadIndex().then(function (idx) {
         var a = idx.articles.filter(function (x) { return x.slug === slug; })[0];
         if (!a) return { error: "not_found", message: 'No article with slug "' + slug + '". Use search_articles to find one.' };
-        return fetch("/" + a.slug + ".md", { headers: { Accept: "text/markdown" } }).then(function (r) {
+        return fetch(new URL(a.markdown).pathname, { headers: { Accept: "text/markdown" } }).then(function (r) {
           if (!r.ok) throw new Error("Could not load the article (HTTP " + r.status + ").");
           return r.text();
         }).then(function (md) { var out = brief(a); out.content = md; return out; });
       });
     }
+  });
+
+  register({
+    name: "list_industries",
+    title: "List Guest Squad industries",
+    description: "List the industries this site covers, with article counts.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: RO,
+    execute: function () { return loadIndex().then(function (idx) { return { industries: idx.industries }; }); }
   });
 
   register({

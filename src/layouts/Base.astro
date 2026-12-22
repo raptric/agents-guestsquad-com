@@ -20,10 +20,11 @@ interface Props {
   bodyClass?: string;
   skipTarget?: string;
   skipLabel?: string;
+  industry?: string;
 }
 const {
   title, description, path, md, type = "website", schema, published, modified, section, tags = [],
-  bodyClass, skipTarget = "#main", skipLabel = "Skip to content",
+  bodyClass, skipTarget = "#main", skipLabel = "Skip to content", industry,
 } = Astro.props;
 const canonical = `${SITE.url}${path}`;
 const og = `${SITE.url}/brand-assets/og-image.jpg`;
@@ -70,8 +71,8 @@ const og = `${SITE.url}/brand-assets/og-image.jpg`;
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href={skipTarget}>{skipLabel}</a>
-    <Header />
+    <Header industry={industry} />
     <slot />
-    <Footer mdHref={md} slim={path === "/"} />
+    <Footer mdHref={md} slim={path === "/"} industry={industry} />
   </body>
 </html>

@@ -1,7 +1,9 @@
 import { SITE } from "./site";
 
 const slugParam = (what: string) => ({ name: "slug", in: "path", required: true, schema: { type: "string" }, description: `${what} slug.` });
+const industryParam = { name: "industry", in: "query", schema: { type: "string" }, description: "Industry slug. Omit for every industry." };
 const filterParams = [
+  industryParam,
   { name: "topic", in: "query", schema: { type: "string" }, description: "Topic slug." },
   { name: "tag", in: "query", schema: { type: "string" }, description: "Tag slug." },
 ];
@@ -39,7 +41,8 @@ export const openapi = () => ({
         responses: { "200": ok("ArticleList"), "400": notFound },
       },
     },
-    "/api/v1/topics": { get: { operationId: "listTopics", summary: "List topics", responses: { "200": { description: "Topics" } } } },
+    "/api/v1/industries": { get: { operationId: "listIndustries", summary: "List industries", responses: { "200": { description: "Industries" } } } },
+    "/api/v1/topics": { get: { operationId: "listTopics", summary: "List topics", parameters: [industryParam], responses: { "200": { description: "Topics" } } } },
     "/api/v1/topics/{slug}": { get: { operationId: "getTopic", summary: "Get a topic and its articles", parameters: [slugParam("Topic")], responses: { "200": { description: "Topic" }, "404": notFound } } },
     "/api/v1/tags": { get: { operationId: "listTags", summary: "List tags", responses: { "200": { description: "Tags" } } } },
     "/api/v1/tags/{slug}": { get: { operationId: "getTag", summary: "Get a tag and its articles", parameters: [slugParam("Tag")], responses: { "200": { description: "Tag" }, "404": notFound } } },
@@ -50,7 +53,7 @@ export const openapi = () => ({
       ArticleSummary: {
         type: "object",
         properties: {
-          slug: { type: "string" }, title: { type: "string" }, description: { type: "string" }, topic: { type: "string" }, topic_name: { type: "string" },
+          slug: { type: "string" }, industry: { type: "string" }, industry_name: { type: "string" }, title: { type: "string" }, description: { type: "string" }, topic: { type: "string" }, topic_name: { type: "string" },
           tags: { type: "array", items: { type: "string" } }, published: { type: "string", format: "date" }, updated: { type: "string", format: "date" },
           word_count: { type: "integer" }, url: { type: "string", format: "uri" }, markdown_url: { type: "string", format: "uri" }, api_url: { type: "string", format: "uri" },
         },

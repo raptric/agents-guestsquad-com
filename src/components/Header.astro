@@ -1,6 +1,8 @@
 ---
-import { MAIN_LINKS, SITE } from "../lib/site";
-const links = MAIN_LINKS.slice(0, SITE.headerLinks);
+import { SITE, linksFor } from "../lib/site";
+const { industry } = Astro.props as { industry?: string };
+const all = linksFor(industry);
+const links = all.slice(0, -1); // the main-site link stays in the menu and footer
 ---
 <header class="topbar">
   <div class="topbar-inner">
@@ -20,7 +22,7 @@ const links = MAIN_LINKS.slice(0, SITE.headerLinks);
         <div class="menu-panel">
           <nav class="menu-links" aria-label="Menu">
             <a class="menu-link" href="/">Articles</a>
-            {MAIN_LINKS.map((l) => <a class="menu-link" href={l.href}>{l.label}</a>)}
+            {all.map((l) => <a class="menu-link" href={l.href}>{l.label}</a>)}
           </nav>
           <div class="menu-foot"><a class="pill-btn" href={SITE.cta.href}>{SITE.cta.label}<span class="pill-chip" aria-hidden="true">→</span></a></div>
         </div>

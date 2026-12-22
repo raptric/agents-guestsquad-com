@@ -2,7 +2,7 @@
 import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import ArticleCard from "../components/ArticleCard.astro";
-import { SITE, getArticles, getPages, topicOf, slugify, fmtDate } from "../lib/site";
+import { SITE, getArticles, getPages, topicOf, slugify, slugOf, industryOf, topicPath, fmtDate } from "../lib/site";
 import { articleSchema, pageSchema } from "../lib/schema";
 
 export async function getStaticPaths() {
@@ -16,23 +16,26 @@ export async function getStaticPaths() {
 const { article, page, all, hasAbout } = Astro.props;
 const entry = (article ?? page)!;
 const topic = article ? topicOf(article) : undefined;
+const industry = article ? industryOf(article) : undefined;
 const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2);
 const words = (entry.body ?? "").split(/\s+/).filter(Boolean).length;
+// Hand-picked related articles first, then same topic, then the rest.
+const picked = article ? article.data.relatedArticles : [];
+const rank = (a: (typeof all)[number]) =>
+  picked.includes(slugOf(a)) ? 0 : article && a.data.topic === article.data.topic ? 1 : 2;
 const related = article
-  ? [
-      ...all.filter((a) => a.id !== article.id && a.data.topic === article.data.topic),
-      ...all.filter((a) => a.id !== article.id && a.data.topic !== article.data.topic),
-    ].slice(0, 3)
+  ? all.filter((a) => a.id !== article.id).sort((a, b) => rank(a) - rank(b)).slice(0, 3)
   : [];
 ---
-{article && topic ? (
+{article && topic && industry ? (
 <Base
   title={`${article.data.title} | ${SITE.name}`}
   description={article.data.description}
   path={`/${article.id}/`}
   md={`/${article.id}.md`}
   type="article"
+  industry={industry.slug}
   schema={articleSchema(article, words)}
   published={article.data.datePublished}
   modified={article.data.dateModified}
@@ -44,13 +47,15 @@ const related = article
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol>
           <li><a href="/">Articles</a></li>
-          <li><a href={`/topics/${topic.slug}/`}>{topic.name}</a></li>
+          <li><a href={`/${industry.slug}/`}>{industry.name}</a></li>
+          <li><a href={`${topicPath(topic)}/`}>{topic.name}</a></li>
         </ol>
       </nav>
       <header>
         <h1 id="article-title" class="article-title">{article.data.title}</h1>
         <p class="byline">
-          <span>By {hasAbout ? <a href="/about/">Guest Squad</a> : "Guest Squad"}</span>
+          <span>By {hasAbout && article.data.author === SITE.brand ? <a href="/about/">{article.data.author}</a> : article.data.author}</span>
+          {article.data.reviewer && <span>Reviewed by {article.data.reviewer}</span>}
           <span>Published <time datetime={article.data.datePublished}>{fmtDate(article.data.datePublished, true)}</time></span>
           <span>Updated <time datetime={article.data.dateModified}>{fmtDate(article.data.dateModified, true)}</time></span>
         </p>
@@ -75,10 +80,16 @@ const related = article
         </nav>
       )}
       <div class="prose"><Content /></div>
+      {article.data.sources.length > 0 && (
+        <section class="sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Sources</h2>
+          <ul>{article.data.sources.map((s) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
+        </section>
+      )}
       <aside class="cta-card" aria-labelledby="cta-title">
-        <div class="cta-text"><h2 id="cta-title">{SITE.articleCta.heading}</h2><p>{SITE.articleCta.text}</p></div>
+        <div class="cta-text"><h2 id="cta-title">{industry.articleCta!.heading}</h2><p>{industry.articleCta!.text}</p></div>
         <div class="btn-row">
-          {SITE.articleCta.buttons.map((b) => <a class={b.primary ? "btn btn-gold" : "btn btn-ghost"} href={b.href}>{b.label}</a>)}
+          {industry.articleCta!.buttons.map((b) => <a class={b.primary ? "btn btn-gold" : "btn btn-ghost"} href={b.href}>{b.label}</a>)}
         </div>
       </aside>
       {article.data.faqs.length > 0 && (
@@ -96,7 +107,7 @@ const related = article
     <section class="related" aria-labelledby="related-title">
       <div class="related-head">
         <h2 id="related-title" class="section-title">Related articles</h2>
-        <a class="inline-link" href={`/topics/${topic.slug}/`}>All in {topic.name}</a>
+        <a class="inline-link" href={`${topicPath(topic)}/`}>All in {topic.name}</a>
       </div>
       <ul class="card-grid" aria-label="Related articles">
         {related.map((r) => <li><ArticleCard article={r} /></li>)}

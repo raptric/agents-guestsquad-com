@@ -1,0 +1,34 @@
+---
+import Base from "../../layouts/Base.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { SITE, TOPICS, ACTIVE_INDUSTRIES, getArticles, industrySlugOf, industryUrl, topicPath } from "../../lib/site";
+import { listSchema } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return ACTIVE_INDUSTRIES.map((i) => ({ params: { industry: i.slug }, props: { industry: i } }));
+}
+const { industry } = Astro.props;
+const articles = (await getArticles()).filter((a) => industrySlugOf(a) === industry.slug);
+const topics = TOPICS.filter((t) => t.industry === industry.slug);
+const n = articles.length;
+---
+<Base industry={industry.slug} title={`${industry.name} | ${SITE.name}`} description={industry.description}
+  path={`/${industry.slug}/`} md={`/${industry.slug}.md`}
+  schema={listSchema(industry.name, industryUrl(industry.slug), industry.description, articles)}>
+  <main id="main" class="wrap page-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Articles</a></li><li><span aria-current="page">{industry.name}</span></li></ol></nav>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title" class="display">{industry.name}</h1>
+      <p class="lede">{industry.description}</p>
+      <p class="meta">{n} {n === 1 ? "article" : "articles"}</p>
+    </section>
+    <nav aria-label="Topics">
+      <ul class="pill-row">
+        {topics.map((t) => <li><a class="pill" href={`${topicPath(t)}/`}>{t.name} <span>{articles.filter((a) => a.data.topic === t.slug).length}</span></a></li>)}
+      </ul>
+    </nav>
+    <ul class="card-grid" aria-label={`${industry.name} articles`}>
+      {articles.map((a) => <li><ArticleCard article={a} /></li>)}
+    </ul>
+  </main>
+</Base>

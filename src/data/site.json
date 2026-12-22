@@ -5,30 +5,15 @@
   "mainUrl": "https://guestsquad.com",
   "orgId": "https://guestsquad.com/#organization",
   "tagline": "Everything your agent needs to know about Guest Squad",
-  "description": "Practical answers from the Guest Squad team on hotel answering services, after-hours and overflow coverage, OTA inboxes and guest messaging for hotels and vacation rentals.",
-  "about": "Guest Squad is a managed hospitality call center and guest operations provider for hotels, hotel groups and vacation rental operators: guest calls, reservations, guest messaging, OTA inbox management, after-hours coverage and back-office support.",
   "notFor": "quotes, availability, onboarding or contracts",
   "mainLinks": [
-    {
-      "label": "Hotel Answering Service",
-      "href": "https://guestsquad.com/services/hotel-answering-service"
-    },
-    {
-      "label": "Central Reservations",
-      "href": "https://guestsquad.com/services/central-reservations"
-    },
-    {
-      "label": "Vacation Rentals",
-      "href": "https://guestsquad.com/services/vacation-rental-answering-service"
-    },
     {
       "label": "Guest Squad",
       "href": "https://guestsquad.com"
     }
   ],
-  "headerLinks": 3,
   "footerCta": {
-    "heading": "Learn what Guest Squad can take off your front desk",
+    "heading": "Learn what Guest Squad can take off your team's plate",
     "primary": {
       "label": "Talk to Guest Squad",
       "href": "https://guestsquad.com/contact"
@@ -41,21 +26,5 @@
   "cta": {
     "label": "Talk to Guest Squad",
     "href": "https://guestsquad.com/contact"
-  },
-  "articleCta": {
-    "heading": "Want this handled for your property?",
-    "text": "Tell the Guest Squad team about your hotel or rental portfolio and get a quote.",
-    "buttons": [
-      {
-        "label": "Talk to Guest Squad",
-        "href": "https://guestsquad.com/contact",
-        "primary": true
-      },
-      {
-        "label": "Hotel answering service",
-        "href": "https://guestsquad.com/services/hotel-answering-service"
-      }
-    ]
-  },
-  "coverage": "practical guides on hotel answering services, after-hours and overflow coverage, OTA inboxes and guest messaging for hotels."
+  }
 }

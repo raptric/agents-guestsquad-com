@@ -2,6 +2,8 @@
   {
     "slug": "hotel-answering-service",
     "name": "Hotel answering service",
+    "industry": "hospitality",
+    "status": "active",
     "description": "How hotel answering services work, what they cost and how they compare with AI voice agents and generic call centers.",
     "whenToUse": "Hotel answering services: what they do, what they cost and how they compare with AI voice agents and generic call centers.",
     "startHere": "hotel-answering-service-cost",
@@ -13,6 +15,8 @@
   {
     "slug": "after-hours-and-overflow",
     "name": "After-hours and overflow",
+    "industry": "hospitality",
+    "status": "active",
     "description": "Overnight, weekend and peak-time coverage for the front desk: what to cover, what to keep in-house and how to set it up.",
     "whenToUse": "After-hours front desk support and overflow coverage: what to cover, what to keep in-house and how to set it up.",
     "startHere": "after-hours-hotel-support-checklist",
@@ -24,6 +28,8 @@
   {
     "slug": "guest-messaging",
     "name": "Guest messaging and OTA inboxes",
+    "industry": "hospitality",
+    "status": "active",
     "description": "Keeping Booking.com, Expedia and direct guest messages answered quickly, with checklists and an SOP template.",
     "whenToUse": "OTA inbox management and guest messaging: response times on Booking.com and Expedia, and how to write a messaging SOP.",
     "startHere": "booking-com-message-support",
@@ -31,5 +37,53 @@
       "label": "Guest Messaging",
       "href": "https://guestsquad.com/services/guest-messaging"
     }
+  },
+  {
+    "slug": "remote-front-desk-implementation",
+    "name": "Remote Front Desk Implementation",
+    "industry": "hospitality",
+    "status": "planned",
+    "description": "Setting up remote front desk coverage.",
+    "whenToUse": "Setting up remote front desk coverage."
+  },
+  {
+    "slug": "guest-operations",
+    "name": "Guest Operations",
+    "industry": "hospitality",
+    "status": "planned",
+    "description": "Day to day guest requests and communication.",
+    "whenToUse": "Day to day guest requests and communication."
+  },
+  {
+    "slug": "reservations-revenue",
+    "name": "Reservations & Revenue",
+    "industry": "hospitality",
+    "status": "planned",
+    "description": "Reservation handling and direct bookings.",
+    "whenToUse": "Reservation handling and direct bookings."
+  },
+  {
+    "slug": "vacation-rental-operations",
+    "name": "Vacation Rental Operations",
+    "industry": "hospitality",
+    "status": "planned",
+    "description": "Guest support across vacation rental portfolios.",
+    "whenToUse": "Guest support across vacation rental portfolios."
+  },
+  {
+    "slug": "ai-human-escalation",
+    "name": "AI & Human Escalation",
+    "industry": "hospitality",
+    "status": "planned",
+    "description": "When automation hands over to a person.",
+    "whenToUse": "When automation hands over to a person."
+  },
+  {
+    "slug": "back-office-operations",
+    "name": "Back Office Operations",
+    "industry": "hospitality",
+    "status": "planned",
+    "description": "Back office work behind guest services.",
+    "whenToUse": "Back office work behind guest services."
   }
 ]

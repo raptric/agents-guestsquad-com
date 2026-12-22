@@ -13,7 +13,7 @@ const files = [
 const filterCss = TOPICS.map(
   (t) => `.home-catalogue:has(#topic-${t.slug}:checked) .home-article:not([data-topic="${t.slug}"]){display:none}`,
 ).join("\n");
-const title = `${SITE.name} | Guides to hotel answering, after-hours and guest messaging`;
+const title = `${SITE.name} | ${SITE.homeTitle}`;
 ---
 <Base
   title={title}

@@ -1,6 +1,6 @@
-import { SITE, articleMarkdown, articleUrl, getArticles, getPages, pageMarkdown, pageUrl } from "./site";
+import { SITE, articleMarkdown, articleUrl, getArticles, getPages, pageMarkdown, pageUrl, slugOf } from "./site";
 import { llmsTxt } from "./files";
-import { articleFull, getArticleBySlug, listTags, listTopics, searchArticles } from "./corpus";
+import { articleFull, getArticleBySlug, listIndustries, listTags, listTopics, searchArticles } from "./corpus";
 
 const SUPPORTED = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const VERSION = "1.0.0";
@@ -17,6 +17,7 @@ export const TOOLS = [
       type: "object",
       properties: {
         query: { type: "string", minLength: 1, maxLength: 200, description: 'Keywords, for example "answering service cost" or "OTA inbox checklist".' },
+        industry: { type: "string", description: "Optional industry slug from list_industries. Omit to search every industry." },
         topic: { type: "string", description: "Optional topic slug from list_topics." },
         tag: { type: "string", description: "Optional tag slug from list_tags." },
         limit: { type: "integer", minimum: 1, maximum: 20, description: "Maximum results (1 to 20). Defaults to 5." },
@@ -39,10 +40,17 @@ export const TOOLS = [
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
+    name: "list_industries",
+    title: "List industries",
+    description: "List the industries this site covers, with article counts.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
     name: "list_topics",
     title: "List topics",
-    description: "List every topic with its description and article count.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    description: "List topics with their description and article count.",
+    inputSchema: { type: "object", properties: { industry: { type: "string", description: "Optional industry slug from list_industries." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
@@ -59,7 +67,7 @@ async function callTool(name: string, args: any) {
     case "search_articles": {
       const query = String(args?.query ?? "").trim();
       if (!query) return text("Provide a non-empty query.", true);
-      const r = await searchArticles(query, { topic: args?.topic, tag: args?.tag, limit: Math.min(Math.max(parseInt(args?.limit) || 5, 1), 20) });
+      const r = await searchArticles(query, { industry: args?.industry, topic: args?.topic, tag: args?.tag, limit: Math.min(Math.max(parseInt(args?.limit) || 5, 1), 20) });
       return asJson({ query, count: r.results.length, total: r.total, results: r.results });
     }
     case "get_article": {
@@ -67,7 +75,8 @@ async function callTool(name: string, args: any) {
       if (!a) return text(`No article with slug "${args?.slug}". Use search_articles to find one.`, true);
       return { ...text(articleMarkdown(a)), structuredContent: articleFull(a) };
     }
-    case "list_topics": return asJson({ topics: await listTopics() });
+    case "list_industries": return asJson({ industries: await listIndustries() });
+    case "list_topics": return asJson({ topics: await listTopics(args?.industry) });
     case "list_tags": return asJson({ tags: await listTags() });
     default: return null;
   }
@@ -77,7 +86,7 @@ async function listResources() {
   const articles = await getArticles();
   const pages = await getPages();
   return [
-    ...articles.map((a) => ({ uri: articleUrl(a.id), name: a.id, title: a.data.title, description: a.data.description, mimeType: "text/markdown" })),
+    ...articles.map((a) => ({ uri: articleUrl(a.id), name: slugOf(a), title: a.data.title, description: a.data.description, mimeType: "text/markdown" })),
     ...pages.map((p) => ({ uri: pageUrl(p.id), name: p.id, title: p.data.title, description: p.data.description, mimeType: "text/markdown" })),
     { uri: `${SITE.url}/llms.txt`, name: "llms.txt", title: "Site index for LLMs", mimeType: "text/plain" },
   ];

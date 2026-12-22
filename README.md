@@ -14,7 +14,7 @@ npm run build    # static output in dist/
 
 ## Add an article
 
-Create `src/content/articles/<slug>.md`:
+Create `src/content/articles/<industry>/<slug>.md`:
 
 ```md
 ---
@@ -38,7 +38,7 @@ Everything else is generated: the page, the `.md` twin, `llms.txt`, `llms-full.t
 | --- | --- | --- |
 | Site name, tagline, description, "what we are", main-site links, header link count | `src/data/site.json` | Header, footer, home, meta tags, llms.txt, agents.md, schema |
 | Add or rename a **topic** | `src/data/topics.json` (slug, name, description, whenToUse) | Home filter chips, topic page, footer, llms.txt, agents.md, sitemap, search index |
-| Add an **article** | New file in `src/content/articles/` | Article page, `.md` twin, topic and tag pages, llms files, sitemap, RSS, search index |
+| Add an **article** | New file in `src/content/articles/<industry>/` | Article page, `.md` twin, topic and tag pages, llms files, sitemap, RSS, search index |
 | Add a **tag** | Just use it in an article's `tags` | Tag page, counts, sitemap, search index |
 | Tag description or display name (optional) | `src/data/tags.json` | Tag page and meta description |
 | Topic "Start here" article and main-site link | `startHere` and `mainPage` in `src/data/topics.json` | Topic page panel and "about" schema (newest article if `startHere` is missing) |
@@ -66,4 +66,13 @@ No cookies, no analytics, no forms, no environment variables.
 
 ## How new articles reach the API, MCP server and WebMCP
 
-They all read the same `src/content/articles/` files as the pages. Push a new article to `main`; Vercel rebuilds and redeploys; the pages, `search-index.json`, `llms.txt`, the API, the MCP server and WebMCP all include it. Nothing else to update. Vercel clears its cache on every deploy, so there is no stale data.
+They all read the same `src/content/articles/<industry>/` files as the pages. Push a new article to `main`; Vercel rebuilds and redeploys; the pages, `search-index.json`, `llms.txt`, the API, the MCP server and WebMCP all include it. Nothing else to update. Vercel clears its cache on every deploy, so there is no stale data.
+
+## Industries (dev branch)
+
+- Industries: `src/data/industries.json`. Set `active` to `true` to give one public pages.
+- Topics: each entry in `src/data/topics.json` has an `industry` and a `status` (`active` or `planned`).
+- Wording per industry (article card, header and footer links, home and agent text): the industry's entry in `industries.json`. Copy the Hospitality entry when activating a new one.
+- Tags: only tags listed in `src/data/tags.json` (by key, name or alias) are accepted.
+- Articles: `src/content/articles/<industry>/<slug>.md`, with `uid`, `status` (`draft`, `review`, `published`, `retired`) and `author`. Only `published` articles appear anywhere. Optional: `reviewer`, `sources`, `relatedArticles`, `relatedServices`, `relatedIndustries`.
+- Old links: `src/data/redirects.json`. Add an entry when a slug changes.
