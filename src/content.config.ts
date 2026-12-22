@@ -13,11 +13,12 @@ const articles = defineCollection({
     description: z.string(),
     topic: z.enum(topicSlugs),
     tags: z.array(z.string()).default([]),
-    datePublished: z.string(),
-    dateModified: z.string(),
+    datePublished: z.string().optional(), // required to publish
+    dateModified: z.string().optional(), // required to publish
     uid: z.string(),
     status: z.enum(["draft", "review", "published", "retired"]),
-    author: z.string(),
+    author: z.string().optional(), // required to publish
+    seoTitle: z.string().optional(),
     reviewer: z.string().optional(),
     sources: z.array(z.object({ title: z.string(), url: z.url() })).default([]),
     relatedArticles: z.array(z.string()).default([]),

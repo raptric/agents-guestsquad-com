@@ -30,7 +30,7 @@ const related = article
 ---
 {article && topic && industry ? (
 <Base
-  title={`${article.data.title} | ${SITE.name}`}
+  title={`${article.data.seoTitle ?? article.data.title} | ${SITE.name}`}
   description={article.data.description}
   path={`/${article.id}/`}
   md={`/${article.id}.md`}
@@ -73,7 +73,7 @@ const related = article
       {toc.length > 1 && (
         <nav class="toc" aria-labelledby="toc-title">
           <h2 id="toc-title">In this article</h2>
-          <ol>
+          <ol class={toc.some((h) => /^\d+\./.test(h.text)) ? "toc-unnumbered" : undefined}>
             {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
             {article.data.faqs.length > 0 && <li><a href="#faq">Common questions</a></li>}
           </ol>

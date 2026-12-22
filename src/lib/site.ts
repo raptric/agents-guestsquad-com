@@ -6,6 +6,9 @@ import tagsData from "../data/tags.json";
 import industriesData from "../data/industries.json";
 import { siteErrors } from "./checks";
 
+/** Local review only: `PREVIEW_DRAFTS=1 npm run dev` shows drafts. Never applies to a build. */
+const PREVIEW = import.meta.env.DEV && process.env.PREVIEW_DRAFTS === "1";
+
 type Link = { label: string; href: string };
 type Cta = { heading: string; text: string; buttons: (Link & { primary?: boolean })[] };
 /** An industry's own wording and links. Required once the industry is active. */
@@ -39,21 +42,23 @@ export const linksFor = (slug?: string): Link[] => [
   ...siteData.mainLinks,
 ];
 /** Topics with public pages. Planned topics stay in topics.json and get no page. */
-export const TOPICS = topicsData.filter((t) => t.status === "active");
+export const TOPICS = topicsData.filter((t) => t.status === "active" || PREVIEW);
 
 type TagMeta = { name: string; group?: string; aliases?: string[]; description?: string };
 const TAG_META = tagsData as unknown as Record<string, TagMeta>;
 
-export type Article = CollectionEntry<"articles">;
+type Entry = CollectionEntry<"articles">;
+/** A published (or previewed) article, so author and dates are always set. */
+export type Article = Entry & { data: { author: string; datePublished: string; dateModified: string } };
 export type Page = CollectionEntry<"pages">;
 
 export const slugify = (s: string) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
 // Article ids are "<industry>/<slug>", taken from the folder the file is in.
-export const slugOf = (a: Article) => a.id.split("/").pop()!;
-export const industrySlugOf = (a: Article) => a.id.split("/")[0];
-export const industryOf = (a: Article) => INDUSTRIES.find((i) => i.slug === industrySlugOf(a))!;
+export const slugOf = (a: Entry) => a.id.split("/").pop()!;
+export const industrySlugOf = (a: Entry) => a.id.split("/")[0];
+export const industryOf = (a: Entry) => INDUSTRIES.find((i) => i.slug === industrySlugOf(a))!;
 
 /** Tag slug for any accepted spelling: the key, the display name or an alias. */
 const TAG_LOOKUP = new Map<string, string>(
@@ -61,7 +66,7 @@ const TAG_LOOKUP = new Map<string, string>(
 );
 
 /** Checks every article file. Any problem stops the build. */
-function validate(all: Article[], pages: Page[]) {
+function validate(all: Entry[], pages: Page[]) {
   const errors: string[] = [];
   for (const i of ACTIVE_INDUSTRIES)
     for (const key of ["summary", "about", "coverage", "focus", "homeTitle", "keywords", "queries", "links", "articleCta", "footerCta"] as const)
@@ -82,6 +87,7 @@ function validate(all: Article[], pages: Page[]) {
     for (const t of a.data.tags) if (!TAG_LOOKUP.has(slugify(t))) errors.push(`${at}: unknown tag "${t}". Add it to src/data/tags.json`);
     for (const i of a.data.relatedIndustries) if (!INDUSTRIES.some((x) => x.slug === i)) errors.push(`${at}: unknown related industry "${i}"`);
     if (a.data.status !== "published") continue;
+    for (const key of ["author", "datePublished", "dateModified"] as const) if (!a.data[key]) errors.push(`${at}: published, but "${key}" is missing`);
     if (industry && !industry.active) errors.push(`${at}: published, but the ${industry.slug} industry is not active`);
     if (topic.status !== "active") errors.push(`${at}: published, but topic "${topic.slug}" is not active`);
     for (const r of a.data.relatedArticles) if (!published.has(r)) errors.push(`${at}: related article "${r}" does not exist or is not published`);
@@ -111,9 +117,11 @@ function validate(all: Article[], pages: Page[]) {
 export async function getArticles(): Promise<Article[]> {
   const all = await getCollection("articles");
   validate(all, await getCollection("pages"));
+  const today = new Date().toISOString().slice(0, 10);
   return all
-    .filter((a) => a.data.status === "published")
-    .map((a) => ({ ...a, data: { ...a.data, tags: [...new Set(a.data.tags.map((t) => TAG_META[TAG_LOOKUP.get(slugify(t))!].name))] } }))
+    .filter((a) => a.data.status === "published" || (PREVIEW && a.data.status !== "retired"))
+    // The defaults only ever fill in for previewed drafts: validate() rejects a published article without them.
+    .map((a) => ({ ...a, data: { ...a.data, author: a.data.author ?? SITE.brand, datePublished: a.data.datePublished ?? today, dateModified: a.data.dateModified ?? today, tags: [...new Set(a.data.tags.map((t) => TAG_META[TAG_LOOKUP.get(slugify(t))!].name))] } }))
     .sort((a, b) => b.data.dateModified.localeCompare(a.data.dateModified) || a.data.title.localeCompare(b.data.title));
 }
 

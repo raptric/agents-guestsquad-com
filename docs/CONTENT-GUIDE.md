@@ -47,7 +47,19 @@ Text.
 
 File names must be unique across all industries.
 
+## Preview a draft
+
+Run this on your computer, then open the article's address on the local server:
+
+```powershell
+$env:PREVIEW_DRAFTS="1"; npm run dev
+```
+
+It also shows planned topics. It never applies to a build or the live site. Until a draft has an author and dates, the preview shows `Guest Squad` and today.
+
 ## Publish it
+
+Add `author`, `datePublished` and `dateModified`, set the topic to `active` if it is planned, then:
 
 Change `status` to `"published"`. Drafts are left out of the pages, search, API, MCP, sitemap, feeds and `llms.txt`.
 

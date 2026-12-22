@@ -215,4 +215,8 @@ a.tag:hover{border-color:var(--gold);color:var(--ink)}
 .sources{margin:32px 0}
 .sources h2{font-size:18px;margin-bottom:10px}
 .sources ul{padding-left:20px;display:grid;gap:6px}
+.prose .contains-task-list{list-style:none;padding-left:0}
+.prose .task-list-item input{display:none}
+.prose .task-list-item::before{content:"\2610";margin-right:10px}
+.toc ol.toc-unnumbered{list-style:none;padding-left:0}
 @media print{.topbar,.site-footer,.site-footer-slim,.home-files{display:none}}

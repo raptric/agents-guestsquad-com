@@ -92,5 +92,25 @@
     "name": "template",
     "group": "resource",
     "aliases": []
+  },
+  "onboarding": {
+    "name": "onboarding",
+    "group": "operations",
+    "aliases": []
+  },
+  "pms": {
+    "name": "PMS",
+    "group": "technology",
+    "aliases": []
+  },
+  "escalation": {
+    "name": "escalation",
+    "group": "operations",
+    "aliases": []
+  },
+  "operational-readiness": {
+    "name": "operational readiness",
+    "group": "operations",
+    "aliases": []
   }
 }
