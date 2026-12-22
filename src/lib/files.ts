@@ -198,7 +198,7 @@ ${tagCounts(own)}
 
 ## Retrieval
 
-Each article is available as Markdown at its `.md` URL. ${NEGOTIATION}
+Each article is available as Markdown at its \`.md\` URL. ${NEGOTIATION}
 
 - Industry page: ${industryUrl(slug)} (Markdown: ${SITE.url}/${slug}.md)
 - All ${i.name} articles in one file: ${SITE.url}/${slug}/llms-full.txt
@@ -232,7 +232,7 @@ ${own.map(entry).join("\n")}
 
 ## Retrieval
 
-Each article is available as Markdown at its `.md` URL. ${NEGOTIATION}
+Each article is available as Markdown at its \`.md\` URL. ${NEGOTIATION}
 
 ## Related indexes
 
