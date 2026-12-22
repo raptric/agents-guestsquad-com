@@ -29,8 +29,9 @@
   }
 
   function brief(a) {
-    return { slug: a.slug, title: a.title, summary: a.summary, industry: a.industry, topic: a.topic, tags: a.tags,
-             author: a.author, publisher: a.publisher, published: a.published, updated: a.updated, url: a.url, markdown_url: a.markdown };
+    return { id: a.id, slug: a.slug, title: a.title, summary: a.summary, industry: a.industry, topic: a.topic, tags: a.tags,
+             author: a.author, publisher: a.publisher, published: a.published, updated: a.updated, url: a.url, markdown_url: a.markdown, api_url: a.api_url,
+             takeaways: a.takeaways, faqs: a.faqs };
   }
 
   function register(tool) {
@@ -72,7 +73,7 @@
           .map(function (a) {
             var title = words(a.title).join(" ");
             var meta = words([a.summary, a.topic, a.tags.join(" ")].join(" ")).join(" ");
-            var body = words((a.headings || []).concat(a.faq || []).join(" ")).join(" ");
+            var body = words((a.headings || []).concat((a.faqs || []).map(function (f) { return f.q; })).join(" ")).join(" ");
             var score = 0;
             q.forEach(function (w) {
               if (title.indexOf(w) !== -1) score += 5;
@@ -127,9 +128,12 @@
     name: "list_topics",
     title: "List Guest Squad topics",
     description: "List every topic with its description and article count.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    inputSchema: { type: "object", properties: { industry: { type: "string", description: "Optional industry slug from list_industries." } }, additionalProperties: false },
     annotations: RO,
-    execute: function () { return loadIndex().then(function (idx) { return { topics: idx.topics }; }); }
+    execute: function (input) {
+      var industry = (input && input.industry) || "";
+      return loadIndex().then(function (idx) { return { topics: idx.topics.filter(function (t) { return !industry || t.industry === industry; }) }; });
+    }
   });
 
   register({

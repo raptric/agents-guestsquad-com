@@ -64,18 +64,11 @@ const related = article
         </ul>
       </header>
       <p class="article-lead">{article.data.description}</p>
-      {article.data.takeaways.length > 0 && (
-        <section class="takeaways" aria-labelledby="takeaways-title">
-          <h2 id="takeaways-title">Key takeaways</h2>
-          <ul>{article.data.takeaways.map((t) => <li>{t}</li>)}</ul>
-        </section>
-      )}
       {toc.length > 1 && (
         <nav class="toc" aria-labelledby="toc-title">
           <h2 id="toc-title">In this article</h2>
           <ol class={toc.some((h) => /^\d+\./.test(h.text)) ? "toc-unnumbered" : undefined}>
             {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
-            {article.data.faqs.length > 0 && <li><a href="#faq">Common questions</a></li>}
           </ol>
         </nav>
       )}
@@ -92,17 +85,6 @@ const related = article
           {industry.articleCta!.buttons.map((b) => <a class={b.primary ? "btn btn-gold" : "btn btn-ghost"} href={b.href}>{b.label}</a>)}
         </div>
       </aside>
-      {article.data.faqs.length > 0 && (
-        <section class="faq" aria-labelledby="faq">
-          <h2 id="faq">Common questions</h2>
-          {article.data.faqs.map((f) => (
-            <div class="faq-item">
-              <h3>{f.q}</h3>
-              <p set:html={f.a.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')} />
-            </div>
-          ))}
-        </section>
-      )}
     </article>
     <section class="related" aria-labelledby="related-title">
       <div class="related-head">

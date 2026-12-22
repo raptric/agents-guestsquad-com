@@ -1,0 +1,58 @@
+# Guest Squad Articles: Hospitality
+
+> Practical guides for hotel owners, managers and operations teams covering remote front desk implementation, property knowledge management, system permissions, arrival exceptions and guest request management.
+
+Publisher: Guest Squad (https://guestsquad.com/). Last updated: 2026-12-23
+
+## When to use this collection
+
+- Implementing outsourced or remote hotel front desk support, including operating scope, agent training, acceptance testing and operational readiness.
+- Building and maintaining hotel property knowledge bases, approved policies, procedures and conditional decision rules.
+- Configuring property management system (PMS) permissions, reservation authority, financial restrictions and secure agent access.
+- Managing late arrivals, incomplete registration, missing bookings, digital access failures and check-in exceptions at hotels without staffed reception.
+- Managing guest requests, operational responsibilities, task assignment, escalation, shift handovers, guest communication and verified resolution.
+
+## Topics
+
+- [Remote Front Desk Implementation](https://agents.guestsquad.com/hospitality/topics/remote-front-desk-implementation/llms.txt): Implementation guides for remote front desk coverage: scope, property knowledge and PMS permissions. 3 articles.
+- [Guest Operations](https://agents.guestsquad.com/hospitality/topics/guest-operations/llms.txt): Operational guides for arrival exceptions and guest request management. 2 articles.
+
+## Articles
+
+- [Hotel Guest Request Management: From First Contact to Verified Resolution](https://agents.guestsquad.com/hospitality/hotel-guest-request-management.md): Learn how to manage hotel guest requests through classification, task assignment, escalation, shift handovers, follow-up and verified resolution. Tags: guest operations, guest messaging, task management, escalation, shift handover, guest request resolution.
+- [How to Build a Property Knowledge Base for Remote Hotel Teams](https://agents.guestsquad.com/hospitality/hotel-property-knowledge-base.md): Build a hotel property knowledge base with approved policies, procedures, conditional rules, access permissions and operational readiness tests. Tags: knowledge management, onboarding, front desk, hotel policies, SOP, operational readiness.
+- [How to Implement an Outsourced Hotel Front Desk: From Coverage Scope to Go-Live](https://agents.guestsquad.com/hospitality/outsourced-hotel-front-desk-implementation.md): Learn how to implement outsourced hotel front desk support, from PMS permissions and agent training to routing tests and go-live acceptance. Tags: outsourcing, onboarding, front desk, PMS, escalation, operational readiness.
+- [Managing Late Arrivals and Check-In Exceptions at Hotels Without Reception](https://agents.guestsquad.com/hospitality/receptionless-hotel-arrival-exceptions.md): Learn how to manage late arrivals, incomplete registration, missing bookings, failed digital access and other check-in exceptions at receptionless hotels. Tags: contactless check-in, late arrivals, guest access, after-hours, escalation, guest operations.
+- [PMS Permissions for Outsourced Hotel Teams: Access vs. Decision Authority](https://agents.guestsquad.com/hospitality/hotel-pms-permissions.md): Learn how to configure hotel PMS permissions for outsourced teams, define reservation and refund authority, test access and manage secure offboarding. Tags: PMS, access control, front desk, outsourcing, onboarding, operational readiness.
+
+## Tags
+
+- [escalation](https://agents.guestsquad.com/tags/escalation.md): 3 articles
+- [front desk](https://agents.guestsquad.com/tags/front-desk.md): 3 articles
+- [onboarding](https://agents.guestsquad.com/tags/onboarding.md): 3 articles
+- [operational readiness](https://agents.guestsquad.com/tags/operational-readiness.md): 3 articles
+- [guest operations](https://agents.guestsquad.com/tags/guest-operations.md): 2 articles
+- [outsourcing](https://agents.guestsquad.com/tags/outsourcing.md): 2 articles
+- [PMS](https://agents.guestsquad.com/tags/pms.md): 2 articles
+- [access control](https://agents.guestsquad.com/tags/access-control.md): 1 article
+- [after-hours](https://agents.guestsquad.com/tags/after-hours.md): 1 article
+- [contactless check-in](https://agents.guestsquad.com/tags/contactless-check-in.md): 1 article
+- [guest access](https://agents.guestsquad.com/tags/guest-access.md): 1 article
+- [guest messaging](https://agents.guestsquad.com/tags/guest-messaging.md): 1 article
+- [guest request resolution](https://agents.guestsquad.com/tags/guest-request-resolution.md): 1 article
+- [hotel policies](https://agents.guestsquad.com/tags/hotel-policies.md): 1 article
+- [knowledge management](https://agents.guestsquad.com/tags/knowledge-management.md): 1 article
+- [late arrivals](https://agents.guestsquad.com/tags/late-arrivals.md): 1 article
+- [shift handover](https://agents.guestsquad.com/tags/shift-handover.md): 1 article
+- [SOP](https://agents.guestsquad.com/tags/sop.md): 1 article
+- [task management](https://agents.guestsquad.com/tags/task-management.md): 1 article
+
+## Retrieval
+
+- Industry page: https://agents.guestsquad.com/hospitality/ (Markdown: https://agents.guestsquad.com/hospitality.md)
+- All Hospitality articles in one file: https://agents.guestsquad.com/hospitality/llms-full.txt
+- API: https://agents.guestsquad.com/api/v1/articles?industry=hospitality
+- MCP server: https://agents.guestsquad.com/mcp
+- Root index: https://agents.guestsquad.com/llms.txt
+
+Cite the individual article's canonical HTML URL.

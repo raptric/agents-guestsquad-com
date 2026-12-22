@@ -16,7 +16,7 @@ export const organizationSchema = () => ({
   ],
 });
 
-const organizationRef = (o: typeof AUTHOR) => ({ "@type": o.type, "@id": o.id, name: o.name, url: `${o.url}/` });
+const organizationRef = (o: typeof AUTHOR) => ({ "@type": o.type, "@id": o.id, name: o.name, url: o.url });
 
 export const websiteNode = () => ({
   "@type": "WebSite",
@@ -65,7 +65,7 @@ export const articleSchema = (a: Article, words: number) => {
     },
     {
       "@type": "BlogPosting", "@id": `${url}#article`, headline: a.data.title, description: a.data.description, url,
-      mainEntityOfPage: { "@id": `${url}#webpage` }, isPartOf: { "@id": `${SITE.url}/#website` },
+      mainEntityOfPage: { "@id": `${url}#webpage` }, image: `${SITE.url}/brand-assets/og-image.jpg`, isPartOf: { "@id": `${SITE.url}/#website` },
       datePublished: a.data.datePublished, dateModified: a.data.dateModified,
       author: organizationRef(AUTHOR),
       publisher: organizationRef(PUBLISHER), articleSection: topic.name, keywords: a.data.tags.join(", "),
@@ -78,15 +78,6 @@ export const articleSchema = (a: Article, words: number) => {
       { name: a.data.title, url },
     ]),
   ];
-  if (a.data.faqs.length) {
-    graph.push({
-      "@type": "FAQPage", "@id": `${url}#faq`,
-      mainEntity: a.data.faqs.map((f) => ({
-        "@type": "Question", name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") },
-      })),
-    });
-  }
   return { "@context": "https://schema.org", "@graph": graph };
 };
 

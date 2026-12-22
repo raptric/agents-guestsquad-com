@@ -5,6 +5,7 @@ import topicsData from "../data/topics.json";
 import tagsData from "../data/tags.json";
 import industriesData from "../data/industries.json";
 import { siteErrors } from "./checks";
+import { absolutize } from "./portable";
 
 /** Local review only: `PREVIEW_DRAFTS=1 npm run dev` shows drafts. Never applies to a build. */
 const PREVIEW = import.meta.env.DEV && process.env.PREVIEW_DRAFTS === "1";
@@ -107,7 +108,7 @@ function validate(all: Entry[], pages: Page[]) {
       texts: [
         ...live.map((a) => ({
           file: `src/content/articles/${a.id}.md`,
-          text: [a.body ?? "", ...a.data.takeaways, ...a.data.faqs.map((f) => f.a)].join("\n"),
+          text: a.body ?? "",
         })),
         ...pages.map((p) => ({ file: `src/content/pages/${p.id}.md`, text: p.body ?? "" })),
       ],
@@ -147,6 +148,8 @@ export async function getTags() {
 export const topicPath = (t: { slug: string; industry: string }) => `/${t.industry}/topics/${t.slug}`;
 export const topicUrl = (t: { slug: string; industry: string }) => `${SITE.url}${topicPath(t)}/`;
 export const industryUrl = (slug: string) => `${SITE.url}/${slug}/`;
+export const industryLlmsUrl = (slug: string) => `${SITE.url}/${slug}/llms.txt`;
+export const topicLlmsUrl = (t: { slug: string; industry: string }) => `${SITE.url}${topicPath(t)}/llms.txt`;
 export const tagUrl = (slug: string) => `${SITE.url}/tags/${slug}/`;
 
 /** Tags used by the articles of one topic, with counts inside that topic. */
@@ -223,26 +226,39 @@ export const fmtDate = (iso: string, long = false) =>
     timeZone: "UTC",
   });
 
+/** "By Guest Squad. Published …" line followed by the whole body, with every link absolute. */
+export function articleText(a: Article): string {
+  const by = `By ${AUTHOR.name}. Published ${a.data.datePublished}, updated ${a.data.dateModified}. Industry: ${industryOf(a).name}. Topic: ${topicOf(a).name}. Tags: ${a.data.tags.join(", ")}.`;
+  return `# ${a.data.title}\n\n${by}\n\n${absolutize(a.body ?? "", articleUrl(a.id)).trim()}`;
+}
+
 export function articleMarkdown(a: Article): string {
-  const faq = a.data.faqs.length
-    ? "\n\n## Common questions\n\n" + a.data.faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")
-    : "";
+  const q = JSON.stringify; // a JSON string or array is also valid YAML
+  const meta = {
+    title: a.data.title, description: a.data.description, canonical: articleUrl(a.id),
+    published: a.data.datePublished, updated: a.data.dateModified, last_updated: a.data.dateModified,
+    author: AUTHOR.name, author_type: AUTHOR.type, publisher: PUBLISHER.name, publisher_url: PUBLISHER.url,
+    industry: industryOf(a).name, topic: topicOf(a).name, tags: a.data.tags, lang: "en",
+  };
   return `---
-title: ${JSON.stringify(a.data.title)}
-description: ${JSON.stringify(a.data.description)}
-canonical: ${articleUrl(a.id)}
-topic: ${JSON.stringify(topicOf(a).name)}
-author: ${JSON.stringify(AUTHOR.name)}
-author_type: ${AUTHOR.type}
-publisher: ${JSON.stringify(PUBLISHER.name)}
-publisher_url: ${PUBLISHER.url}
-published: ${a.data.datePublished}
-updated: ${a.data.dateModified}
+${Object.entries(meta).map(([k, v]) => `${k}: ${q(v)}`).join("\n")}
 ---
 
-# ${a.data.title}
+${articleText(a)}
 
-${(a.body ?? "").trim()}${faq}
+---
+
+HTML version: ${articleUrl(a.id)}
+
+Published by ${PUBLISHER.name}.
+
+Main website: ${SITE.mainUrl}/
+
+Contact: ${SITE.contact.url}
+
+Email: ${SITE.contact.email}
+
+Site index for agents: ${SITE.url}/llms.txt
 `;
 }
 
@@ -291,6 +307,6 @@ updated: ${p.data.updated}
 
 # ${p.data.title}
 
-${(p.body ?? "").trim()}
+${absolutize(p.body ?? "", pageUrl(p.id)).trim()}
 `;
 }

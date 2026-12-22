@@ -1,6 +1,6 @@
-import { SITE, articleMarkdown, articleUrl, getArticles, getPages, pageMarkdown, pageUrl, slugOf } from "./site";
-import { llmsTxt } from "./files";
-import { articleFull, getArticleBySlug, listIndustries, listTags, listTopics, searchArticles } from "./corpus";
+import { SITE, articleMarkdown, articleUrl, industryLlmsUrl, topicLlmsUrl, getArticles, getPages, pageMarkdown, pageUrl, slugOf } from "./site";
+import { industryLlmsTxt, liveCollections, llmsTxt, topicLlmsTxt } from "./files";
+import { articleFull, structured, getArticleBySlug, listIndustries, listTags, listTopics, searchArticles } from "./corpus";
 
 const SUPPORTED = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const VERSION = "1.0.0";
@@ -30,7 +30,7 @@ export const TOOLS = [
   {
     name: "get_article",
     title: "Read an article",
-    description: "Get the full text of one article as Markdown, with its title, dates, FAQs and canonical URL. Use a slug from search_articles.",
+    description: "Get the full text of one article as Markdown, with its metadata, key takeaways, FAQs and canonical URL. Use a slug from search_articles.",
     inputSchema: {
       type: "object",
       properties: { slug: { type: "string", pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$", maxLength: 120, description: 'Article slug, for example "hotel-pms-permissions".' } },
@@ -68,7 +68,8 @@ async function callTool(name: string, args: any) {
       const query = String(args?.query ?? "").trim();
       if (!query) return text("Provide a non-empty query.", true);
       const r = await searchArticles(query, { industry: args?.industry, topic: args?.topic, tag: args?.tag, limit: Math.min(Math.max(parseInt(args?.limit) || 5, 1), 20) });
-      return asJson({ query, count: r.results.length, total: r.total, results: r.results });
+      const results = await Promise.all(r.results.map(async (s) => ({ ...s, ...structured((await getArticleBySlug(s.slug))!) })));
+      return asJson({ query, count: results.length, total: r.total, results });
     }
     case "get_article": {
       const a = await getArticleBySlug(String(args?.slug ?? ""));
@@ -88,14 +89,23 @@ async function listResources() {
   return [
     ...articles.map((a) => ({ uri: articleUrl(a.id), name: slugOf(a), title: a.data.title, description: a.data.description, mimeType: "text/markdown" })),
     ...pages.map((p) => ({ uri: pageUrl(p.id), name: p.id, title: p.data.title, description: p.data.description, mimeType: "text/markdown" })),
-    { uri: `${SITE.url}/llms.txt`, name: "llms.txt", title: "Site index for LLMs", mimeType: "text/plain" },
+    ...(await discovery()).map(({ uri, name, title }) => ({ uri, name, title, mimeType: "text/plain" })),
+  ];
+}
+
+/** The root, industry and topic llms.txt files. */
+async function discovery() {
+  const { industries, topics } = await liveCollections();
+  return [
+    { uri: `${SITE.url}/llms.txt`, name: "llms.txt", title: "Site index for LLMs", text: llmsTxt },
+    ...industries.map((i) => ({ uri: industryLlmsUrl(i.slug), name: `${i.slug}/llms.txt`, title: `${i.name} index`, text: () => industryLlmsTxt(i.slug) })),
+    ...topics.map((t) => ({ uri: topicLlmsUrl(t), name: `${t.slug}/llms.txt`, title: `${t.name} index`, text: () => topicLlmsTxt(t.slug) })),
   ];
 }
 
 async function readResource(uri: string) {
-  if (uri === `${SITE.url}/llms.txt`) {
-    return { uri, mimeType: "text/plain", text: await llmsTxt() };
-  }
+  const index = (await discovery()).find((d) => d.uri === uri);
+  if (index) return { uri, mimeType: "text/plain", text: await index.text() };
   const articles = await getArticles();
   const a = articles.find((x) => articleUrl(x.id) === uri);
   if (a) return { uri, mimeType: "text/markdown", text: articleMarkdown(a) };

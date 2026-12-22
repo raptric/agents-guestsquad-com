@@ -10,6 +10,13 @@ const filterParams = [
 const ok = (ref: string, d = "OK") => ({ description: d, content: { "application/json": { schema: { $ref: `#/components/schemas/${ref}` } } } });
 const notFound = { description: "Not found", content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } };
 
+const str = { type: "string" };
+const int = { type: "integer" };
+const uri = { type: "string", format: "uri" };
+const obj = (properties: object) => ({ type: "object", properties });
+const list = (item: string) => obj({ data: { type: "array", items: { $ref: `#/components/schemas/${item}` } } });
+const withArticles = (item: string) => obj({ data: { allOf: [{ $ref: `#/components/schemas/${item}` }, obj({ articles: { type: "array", items: { $ref: "#/components/schemas/ArticleSummary" } } })] } });
+
 export const openapi = () => ({
   openapi: "3.1.0",
   info: {
@@ -38,22 +45,31 @@ export const openapi = () => ({
       get: {
         operationId: "searchArticles", summary: "Search articles",
         parameters: [{ name: "q", in: "query", required: true, schema: { type: "string" } }, ...filterParams, { name: "limit", in: "query", schema: { type: "integer", default: 10 } }],
-        responses: { "200": ok("ArticleList"), "400": notFound },
+        responses: { "200": ok("SearchResponse"), "400": { ...notFound, description: "Missing query" } },
       },
     },
-    "/api/v1/industries": { get: { operationId: "listIndustries", summary: "List industries", responses: { "200": { description: "Industries" } } } },
-    "/api/v1/topics": { get: { operationId: "listTopics", summary: "List topics", parameters: [industryParam], responses: { "200": { description: "Topics" } } } },
-    "/api/v1/topics/{slug}": { get: { operationId: "getTopic", summary: "Get a topic and its articles", parameters: [slugParam("Topic")], responses: { "200": { description: "Topic" }, "404": notFound } } },
-    "/api/v1/tags": { get: { operationId: "listTags", summary: "List tags", responses: { "200": { description: "Tags" } } } },
-    "/api/v1/tags/{slug}": { get: { operationId: "getTag", summary: "Get a tag and its articles", parameters: [slugParam("Tag")], responses: { "200": { description: "Tag" }, "404": notFound } } },
+    "/api/v1/industries": { get: { operationId: "listIndustries", summary: "List industries", responses: { "200": ok("IndustryList") } } },
+    "/api/v1/topics": { get: { operationId: "listTopics", summary: "List topics", parameters: [industryParam], responses: { "200": ok("TopicList") } } },
+    "/api/v1/topics/{slug}": { get: { operationId: "getTopic", summary: "Get a topic and its articles", parameters: [slugParam("Topic")], responses: { "200": ok("TopicResponse"), "404": notFound } } },
+    "/api/v1/tags": { get: { operationId: "listTags", summary: "List tags", responses: { "200": ok("TagList") } } },
+    "/api/v1/tags/{slug}": { get: { operationId: "getTag", summary: "Get a tag and its articles", parameters: [slugParam("Tag")], responses: { "200": ok("TagResponse"), "404": notFound } } },
   },
   components: {
     schemas: {
       Error: { type: "object", properties: { error: { type: "object", properties: { code: { type: "string" }, message: { type: "string" } } } } },
+      SearchResponse: { type: "object", properties: { query: { type: "string" }, total: { type: "integer" }, data: { type: "array", items: { $ref: "#/components/schemas/ArticleSummary" } } } },
+      Industry: obj({ slug: str, name: str, description: str, article_count: int, url: uri }),
+      IndustryList: list("Industry"),
+      Topic: obj({ slug: str, industry: str, name: str, description: str, article_count: int, url: uri, api_url: uri }),
+      TopicList: list("Topic"),
+      TopicResponse: withArticles("Topic"),
+      Tag: obj({ slug: str, name: str, description: { type: ["string", "null"] }, article_count: int, url: uri }),
+      TagList: list("Tag"),
+      TagResponse: withArticles("Tag"),
       ArticleSummary: {
         type: "object",
         properties: {
-          slug: { type: "string" }, industry: { type: "string" }, industry_name: { type: "string" }, title: { type: "string" }, description: { type: "string" }, topic: { type: "string" }, topic_name: { type: "string" },
+          id: { type: "string" }, slug: { type: "string" }, industry: { type: "string" }, industry_name: { type: "string" }, title: { type: "string" }, description: { type: "string" }, topic: { type: "string" }, topic_name: { type: "string" },
           tags: { type: "array", items: { type: "string" } }, author: { type: "object", properties: { type: { type: "string" }, name: { type: "string" }, url: { type: "string", format: "uri" }, id: { type: "string", format: "uri" } } },
           publisher: { type: "object", properties: { type: { type: "string" }, name: { type: "string" }, url: { type: "string", format: "uri" }, id: { type: "string", format: "uri" } } },
           published: { type: "string", format: "date" }, updated: { type: "string", format: "date" },
@@ -73,7 +89,7 @@ export const openapi = () => ({
           data: {
             allOf: [{ $ref: "#/components/schemas/ArticleSummary" }, {
               type: "object",
-              properties: { markdown: { type: "string" }, faqs: { type: "array", items: { type: "object", properties: { q: { type: "string" }, a: { type: "string" } } } } },
+              properties: { markdown: { type: "string", description: "Article body with absolute links." }, takeaways: { type: "array", items: { type: "string" } }, faqs: { type: "array", items: { type: "object", properties: { q: { type: "string" }, a: { type: "string" } } } } },
             }],
           },
         },

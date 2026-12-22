@@ -1,3 +1,4 @@
+import { absolutize, faqsOf, takeawaysOf } from "./portable";
 import { AUTHOR, PUBLISHER, SITE, TOPICS, ACTIVE_INDUSTRIES, industrySlugOf, industryOf, industryUrl, articleUrl, getArticles, getTags, slugOf, slugify, topicOf, topicUrl, type Article } from "./site";
 
 /** Everything the API, MCP server and search index expose. Built from the same content collection as the pages,
@@ -11,6 +12,7 @@ const strip = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/
 export function articleSummary(a: Article) {
   const topic = topicOf(a);
   return {
+    id: a.data.uid,
     slug: slugOf(a),
     title: a.data.title,
     description: a.data.description,
@@ -30,12 +32,20 @@ export function articleSummary(a: Article) {
   };
 }
 
+/** Takeaways and FAQs, read from the article body so there is only one copy of them. */
+export function structured(a: Article) {
+  const url = articleUrl(a.id);
+  return {
+    takeaways: takeawaysOf(a.body ?? "").map((t) => absolutize(t, url)),
+    faqs: faqsOf(a.body ?? "").map((f) => ({ q: f.q, a: absolutize(f.a, url) })),
+  };
+}
+
 export function articleFull(a: Article) {
   return {
     ...articleSummary(a),
-    takeaways: a.data.takeaways,
-    faqs: a.data.faqs,
-    markdown: (a.body ?? "").trim(),
+    ...structured(a),
+    markdown: absolutize(a.body ?? "", articleUrl(a.id)).trim(),
   };
 }
 
@@ -58,7 +68,7 @@ export async function searchArticles(query: string, opts: SearchOpts = {}) {
       if (!q.length) return { a, score: 1 };
       const title = tokens(a.data.title).join(" ");
       const meta = tokens([a.data.description, topicOf(a).name, a.data.tags.join(" ")].join(" ")).join(" ");
-      const body = tokens(strip((a.body ?? "") + " " + a.data.faqs.map((f) => f.q + " " + f.a).join(" "))).join(" ");
+      const body = tokens(strip(a.body ?? "")).join(" ");
       let score = 0;
       for (const w of q) {
         if (title.includes(w)) score += 5;

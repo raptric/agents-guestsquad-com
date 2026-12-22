@@ -41,7 +41,12 @@
     "industry": "hospitality",
     "status": "active",
     "description": "Implementation guides for remote front desk coverage: scope, property knowledge and PMS permissions.",
-    "whenToUse": "Setting up remote or outsourced hotel front desk coverage: implementation stages, property knowledge bases and PMS permissions."
+    "whenToUse": "Setting up remote or outsourced hotel front desk coverage: implementation stages, property knowledge bases and PMS permissions.",
+    "useCases": [
+      "Implementing outsourced or remote hotel front desk support, including operating scope, agent training, acceptance testing and operational readiness.",
+      "Building and maintaining hotel property knowledge bases, approved policies, procedures and conditional decision rules.",
+      "Configuring property management system (PMS) permissions, reservation authority, financial restrictions and secure agent access."
+    ]
   },
   {
     "slug": "guest-operations",
@@ -49,7 +54,11 @@
     "industry": "hospitality",
     "status": "active",
     "description": "Operational guides for arrival exceptions and guest request management.",
-    "whenToUse": "Day-to-day guest operations: late arrivals and check-in exceptions, and managing guest requests through to verified resolution."
+    "whenToUse": "Day-to-day guest operations: late arrivals and check-in exceptions, and managing guest requests through to verified resolution.",
+    "useCases": [
+      "Managing late arrivals, incomplete registration, missing bookings, digital access failures and check-in exceptions at hotels without staffed reception.",
+      "Managing guest requests, operational responsibilities, task assignment, escalation, shift handovers, guest communication and verified resolution."
+    ]
   },
   {
     "slug": "reservations-revenue",

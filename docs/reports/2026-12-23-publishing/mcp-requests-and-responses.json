@@ -1,0 +1,487 @@
+[
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "initialize",
+   "params": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": {},
+    "clientInfo": {
+     "name": "test",
+     "version": "1"
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "result": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": {
+     "tools": {
+      "listChanged": false
+     },
+     "resources": {
+      "listChanged": false,
+      "subscribe": false
+     }
+    },
+    "serverInfo": {
+     "name": "com.guestsquad.articles/mcp",
+     "title": "Guest Squad Articles",
+     "version": "1.0.0"
+    },
+    "instructions": "Read-only search and full text of Guest Squad Articles. Use search_articles, then get_article. Cite the canonical URL and the updated date. For quotes, availability or onboarding, send people to https://guestsquad.com."
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 2,
+   "method": "tools/list",
+   "params": {}
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 2,
+   "result": {
+    "tools": [
+     {
+      "name": "search_articles",
+      "title": "Search Guest Squad Articles",
+      "description": "Search Guest Squad Articles (Practical operational knowledge, implementation frameworks and structured guides for hospitality and guest operations professionals.) by keywords. Returns matching articles with title, summary, topic, tags, date… [251 characters]",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 200,
+         "description": "Keywords, for example \"PMS permissions\" or \"late arrivals\"."
+        },
+        "industry": {
+         "type": "string",
+         "description": "Optional industry slug from list_industries. Omit to search every industry."
+        },
+        "topic": {
+         "type": "string",
+         "description": "Optional topic slug from list_topics."
+        },
+        "tag": {
+         "type": "string",
+         "description": "Optional tag slug from list_tags."
+        },
+        "limit": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 20,
+         "description": "Maximum results (1 to 20). Defaults to 5."
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "additionalProperties": false
+      },
+      "annotations": {
+       "readOnlyHint": true,
+       "openWorldHint": false
+      }
+     },
+     {
+      "name": "get_article",
+      "title": "Read an article",
+      "description": "Get the full text of one article as Markdown, with its metadata, key takeaways, FAQs and canonical URL. Use a slug from search_articles.",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "slug": {
+         "type": "string",
+         "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+         "maxLength": 120,
+         "description": "Article slug, for example \"hotel-pms-permissions\"."
+        }
+       },
+       "required": [
+        "slug"
+       ],
+       "additionalProperties": false
+      },
+      "annotations": {
+       "readOnlyHint": true,
+       "openWorldHint": false
+      }
+     },
+     {
+      "name": "list_industries",
+      "title": "List industries",
+      "description": "List the industries this site covers, with article counts.",
+      "inputSchema": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      },
+      "annotations": {
+       "readOnlyHint": true,
+       "openWorldHint": false
+      }
+     },
+     {
+      "name": "list_topics",
+      "title": "List topics",
+      "description": "List topics with their description and article count.",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "industry": {
+         "type": "string",
+         "description": "Optional industry slug from list_industries."
+        }
+       },
+       "additionalProperties": false
+      },
+      "annotations": {
+       "readOnlyHint": true,
+       "openWorldHint": false
+      }
+     },
+     {
+      "name": "list_tags",
+      "title": "List tags",
+      "description": "List every tag with its article count.",
+      "inputSchema": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      },
+      "annotations": {
+       "readOnlyHint": true,
+       "openWorldHint": false
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 3,
+   "method": "tools/call",
+   "params": {
+    "name": "search_articles",
+    "arguments": {
+     "query": "permissions",
+     "limit": 1
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 3,
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"query\": \"permissions\",\n  \"count\": 1,\n  \"total\": 5,\n  \"results\": [\n    {\n      \"id\": \"HOSP-A19\",\n      \"slug\": \"hotel-pms-permissions\",\n      \"title\": \"PMS Permissions for Outsourced Hotel Teams: Access vs. Decision Authority\",\n      \"d… [3536 characters]"
+     }
+    ],
+    "isError": false
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 4,
+   "method": "tools/call",
+   "params": {
+    "name": "get_article",
+    "arguments": {
+     "slug": "hotel-pms-permissions"
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 4,
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "---\ntitle: \"PMS Permissions for Outsourced Hotel Teams: Access vs. Decision Authority\"\ndescription: \"Learn how to configure hotel PMS permissions for outsourced teams, define reservation and refund authority, test access and manage secure o… [25495 characters]"
+     }
+    ],
+    "isError": false,
+    "structuredContent": {
+     "id": "HOSP-A19",
+     "slug": "hotel-pms-permissions",
+     "title": "PMS Permissions for Outsourced Hotel Teams: Access vs. Decision Authority",
+     "description": "Learn how to configure hotel PMS permissions for outsourced teams, define reservation and refund authority, test access and manage secure offboarding.",
+     "industry": "hospitality",
+     "industry_name": "Hospitality",
+     "topic": "remote-front-desk-implementation",
+     "topic_name": "Remote Front Desk Implementation",
+     "tags": [
+      "PMS",
+      "access control",
+      "front desk",
+      "outsourcing",
+      "onboarding",
+      "operational readiness"
+     ],
+     "author": {
+      "type": "Organization",
+      "name": "Guest Squad",
+      "url": "https://guestsquad.com/",
+      "id": "https://guestsquad.com/#organization"
+     },
+     "publisher": {
+      "type": "Organization",
+      "name": "Guest Squad",
+      "url": "https://guestsquad.com/",
+      "id": "https://guestsquad.com/#organization"
+     },
+     "published": "2026-12-23",
+     "updated": "2026-12-23",
+     "word_count": 3286,
+     "url": "https://agents.guestsquad.com/hospitality/hotel-pms-permissions/",
+     "markdown_url": "https://agents.guestsquad.com/hospitality/hotel-pms-permissions.md",
+     "api_url": "https://agents.guestsquad.com/api/v1/articles/hotel-pms-permissions",
+     "takeaways": [
+      "Technical system permissions and operational decision authority are separate requirements.",
+      "Grant access according to assigned responsibilities rather than job titles alone.",
+      "Define which reservation, pricing and financial actions require property approval.",
+      "Test both permitted and prohibited actions before activating live coverage.",
+      "Review and revoke access when responsibilities or service arrangements change."
+     ],
+     "faqs": [
+      {
+       "q": "What PMS permissions should outsourced hotel agents have?",
+       "a": "They should have only the access needed for their agreed responsibilities. Reservation support may require availability and booking functions, while basic telephone answering may not require PMS access."
+      },
+      {
+       "q": "Can outsourced hotel agents create or modify reservations?",
+       "a": "Yes, when the PMS supports those actions and the property has expressly delegated the relevant authority. Booking conditions and exception procedures must still be followed."
+      },
+      {
+       "q": "Should outsourced front desk agents have administrator access?",
+       "a": "Administrator access should not be granted by default. Configure a restricted role that supports the approved responsibilities and retain administrative control with designated administrators."
+      },
+      {
+       "q": "Can outsourced agents process payments or refunds?",
+       "a": "Only when the property has approved the activity, the relevant permissions are configured and an appropriate payment security process is established. Properties may retain financial authority internally."
+      },
+      {
+       "q": "How should hotels remove PMS access when outsourcing ends?",
+       "a": "Disable the relevant user accounts and revoke associated access across connected systems. Transfer unresolved operational responsibilities and verify that access has actually been removed."
+      }
+     ],
+     "markdown": "When a hotel outsources front desk or reservation support, its remote agents may need access to the property management system (PMS) to check availability, review reservations, create bookings and assist existing guests.\n\nHowever, giving ag… [24227 characters]"
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 5,
+   "method": "tools/call",
+   "params": {
+    "name": "list_industries",
+    "arguments": {}
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 5,
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"industries\": [\n    {\n      \"slug\": \"hospitality\",\n      \"name\": \"Hospitality\",\n      \"description\": \"Practical guides for hotel owners, managers and operations teams covering remote front desk implementation, property knowledge managem… [411 characters]"
+     }
+    ],
+    "isError": false
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 6,
+   "method": "tools/call",
+   "params": {
+    "name": "list_topics",
+    "arguments": {
+     "industry": "hospitality"
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 6,
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"topics\": [\n    {\n      \"slug\": \"remote-front-desk-implementation\",\n      \"industry\": \"hospitality\",\n      \"name\": \"Remote Front Desk Implementation\",\n      \"description\": \"Implementation guides for remote front desk coverage: scope, pr… [911 characters]"
+     }
+    ],
+    "isError": false
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 7,
+   "method": "tools/call",
+   "params": {
+    "name": "list_tags",
+    "arguments": {}
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 7,
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"tags\": [\n    {\n      \"slug\": \"escalation\",\n      \"name\": \"escalation\",\n      \"description\": null,\n      \"article_count\": 3,\n      \"url\": \"https://agents.guestsquad.com/tags/escalation/\"\n    },\n    {\n      \"slug\": \"front-desk\",\n      \"n… [3712 characters]"
+     }
+    ],
+    "isError": false
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 8,
+   "method": "tools/call",
+   "params": {
+    "name": "get_article",
+    "arguments": {
+     "slug": "hotel-answering-service-cost"
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 8,
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "No article with slug \"hotel-answering-service-cost\". Use search_articles to find one."
+     }
+    ],
+    "isError": true
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 9,
+   "method": "resources/list",
+   "params": {}
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 9,
+   "result": {
+    "resources": [
+     {
+      "uri": "https://agents.guestsquad.com/hospitality/hotel-guest-request-management/",
+      "name": "hotel-guest-request-management",
+      "title": "Hotel Guest Request Management: From First Contact to Verified Resolution",
+      "description": "Learn how to manage hotel guest requests through classification, task assignment, escalation, shift handovers, follow-up and verified resolution.",
+      "mimeType": "text/markdown"
+     },
+     {
+      "uri": "https://agents.guestsquad.com/hospitality/hotel-property-knowledge-base/",
+      "name": "hotel-property-knowledge-base",
+      "title": "How to Build a Property Knowledge Base for Remote Hotel Teams",
+      "description": "Build a hotel property knowledge base with approved policies, procedures, conditional rules, access permissions and operational readiness tests.",
+      "mimeType": "text/markdown"
+     },
+     {
+      "uri": "https://agents.guestsquad.com/hospitality/outsourced-hotel-front-desk-implementation/",
+      "name": "outsourced-hotel-front-desk-implementation",
+      "title": "How to Implement an Outsourced Hotel Front Desk: From Coverage Scope to Go-Live",
+      "description": "Learn how to implement outsourced hotel front desk support, from PMS permissions and agent training to routing tests and go-live acceptance.",
+      "mimeType": "text/markdown"
+     },
+     {
+      "uri": "https://agents.guestsquad.com/hospitality/receptionless-hotel-arrival-exceptions/",
+      "name": "receptionless-hotel-arrival-exceptions",
+      "title": "Managing Late Arrivals and Check-In Exceptions at Hotels Without Reception",
+      "description": "Learn how to manage late arrivals, incomplete registration, missing bookings, failed digital access and other check-in exceptions at receptionless hotels.",
+      "mimeType": "text/markdown"
+     },
+     {
+      "uri": "https://agents.guestsquad.com/hospitality/hotel-pms-permissions/",
+      "name": "hotel-pms-permissions",
+      "title": "PMS Permissions for Outsourced Hotel Teams: Access vs. Decision Authority",
+      "description": "Learn how to configure hotel PMS permissions for outsourced teams, define reservation and refund authority, test access and manage secure offboarding.",
+      "mimeType": "text/markdown"
+     },
+     {
+      "uri": "https://agents.guestsquad.com/about/",
+      "name": "about",
+      "title": "About this site",
+      "description": "What Guest Squad Articles is and who writes it.",
+      "mimeType": "text/markdown"
+     },
+     "… [13 items]"
+    ]
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 10,
+   "method": "resources/read",
+   "params": {
+    "uri": "https://agents.guestsquad.com/hospitality/llms.txt"
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 10,
+   "result": {
+    "contents": [
+     {
+      "uri": "https://agents.guestsquad.com/hospitality/llms.txt",
+      "mimeType": "text/plain",
+      "text": "# Guest Squad Articles: Hospitality\n\n> Practical guides for hotel owners, managers and operations teams covering remote front desk implementation, property knowledge management, system permissions, arrival exceptions and guest request manag… [5560 characters]"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 11,
+   "method": "resources/read",
+   "params": {
+    "uri": "https://agents.guestsquad.com/nope"
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 11,
+   "error": {
+    "code": -32002,
+    "message": "Resource not found: https://agents.guestsquad.com/nope"
+   }
+  }
+ }
+]

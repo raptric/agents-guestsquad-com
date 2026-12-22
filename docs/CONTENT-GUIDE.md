@@ -18,8 +18,6 @@ topic: "guest-operations"
 tags: ["front desk", "checklist"]
 datePublished: "2027-01-15"
 dateModified: "2027-01-15"
-takeaways: ["First point.", "Second point."]
-faqs: [{"q":"A follow-up question?","a":"Its answer."}]
 ---
 
 Opening paragraph.
@@ -56,6 +54,13 @@ $env:PREVIEW_DRAFTS="1"; npm run dev
 It also shows planned topics. It never applies to a build or the live site. Until a draft has dates, the preview shows today.
 
 Author and publisher are not set per article: every article is by the Guest Squad organization (`authorship` in `src/data/site.json`).
+
+## Key takeaways and FAQs
+
+Write them in the article text; the API, search index and MCP read them from there.
+
+- `## Key takeaways`, followed by a bullet list.
+- `## Frequently asked questions`, with one `### question` per answer.
 
 ## Publish it
 

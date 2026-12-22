@@ -23,8 +23,6 @@ const articles = defineCollection({
     relatedArticles: z.array(z.string()).default([]),
     relatedServices: z.array(z.url()).default([]),
     relatedIndustries: z.array(z.string()).default([]),
-    takeaways: z.array(z.string()).default([]),
-    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   }),
 });
 

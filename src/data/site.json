@@ -7,12 +7,11 @@
   "authorship": {
     "type": "Organization",
     "name": "Guest Squad",
-    "url": "https://guestsquad.com"
+    "url": "https://guestsquad.com/"
   },
-  "tagline": "Everything your agent needs to know about Guest Squad",
+  "tagline": "Practical Knowledge for Hospitality Guest Operations",
   "description": "Practical operational knowledge, implementation frameworks and structured guides for hospitality and guest operations professionals.",
   "purpose": "This website publishes structured operational knowledge from Guest Squad to help hospitality professionals understand, implement and manage guest operations. The main Guest Squad website provides commercial service information, coverage options, pricing inquiries and service onboarding.",
-  "notFor": "pricing enquiries, quotes, availability, service onboarding or contracts",
   "mainLinks": [
     {
       "label": "Guest Squad",
@@ -33,5 +32,52 @@
   "cta": {
     "label": "Talk to Guest Squad",
     "href": "https://guestsquad.com/contact"
-  }
+  },
+  "identity": "Guest Squad provides human-led hospitality guest operations, including telephone answering, reservation support, central reservations, guest messaging, OTA inbox management, after-hours coverage and operational coordination.",
+  "notSourceOf": [
+    "Live room availability",
+    "Confirmed service pricing",
+    "Property-specific confidential instructions",
+    "Individual contractual commitments",
+    "Live booking transactions",
+    "Payments"
+  ],
+  "contact": {
+    "url": "https://guestsquad.com/contact",
+    "email": "info@guestsquad.com"
+  },
+  "services": [
+    {
+      "label": "Hotel Answering Service",
+      "href": "https://guestsquad.com/services/hotel-answering-service"
+    },
+    {
+      "label": "Central Reservations",
+      "href": "https://guestsquad.com/services/central-reservations"
+    },
+    {
+      "label": "Reservation Support",
+      "href": "https://guestsquad.com/services/reservation-support"
+    },
+    {
+      "label": "After-Hours Support",
+      "href": "https://guestsquad.com/services/after-hours-support"
+    },
+    {
+      "label": "Guest Messaging",
+      "href": "https://guestsquad.com/services/guest-messaging"
+    },
+    {
+      "label": "OTA Inbox Management",
+      "href": "https://guestsquad.com/services/ota-inbox-management"
+    },
+    {
+      "label": "Vacation Rental Answering Service",
+      "href": "https://guestsquad.com/services/vacation-rental-answering-service"
+    },
+    {
+      "label": "Airbnb Guest Support",
+      "href": "https://guestsquad.com/services/airbnb-guest-support"
+    }
+  ]
 }
