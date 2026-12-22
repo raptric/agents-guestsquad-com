@@ -16,7 +16,7 @@ export const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        query: { type: "string", minLength: 1, maxLength: 200, description: 'Keywords, for example "answering service cost" or "OTA inbox checklist".' },
+        query: { type: "string", minLength: 1, maxLength: 200, description: 'Keywords, for example "PMS permissions" or "late arrivals".' },
         industry: { type: "string", description: "Optional industry slug from list_industries. Omit to search every industry." },
         topic: { type: "string", description: "Optional topic slug from list_topics." },
         tag: { type: "string", description: "Optional tag slug from list_tags." },
@@ -33,7 +33,7 @@ export const TOOLS = [
     description: "Get the full text of one article as Markdown, with its title, dates, FAQs and canonical URL. Use a slug from search_articles.",
     inputSchema: {
       type: "object",
-      properties: { slug: { type: "string", pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$", maxLength: 120, description: 'Article slug, for example "hotel-answering-service-cost".' } },
+      properties: { slug: { type: "string", pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$", maxLength: 120, description: 'Article slug, for example "hotel-pms-permissions".' } },
       required: ["slug"],
       additionalProperties: false,
     },

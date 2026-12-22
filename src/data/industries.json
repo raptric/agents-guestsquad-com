@@ -2,21 +2,20 @@
   {
     "slug": "hospitality",
     "name": "Hospitality",
-    "description": "Practical guides for hotel and vacation rental operators on guest calls, after-hours coverage, reservations and guest messaging.",
+    "description": "Practical guides for hotel owners, managers and operations teams covering remote front desk implementation, property knowledge management, system permissions, arrival exceptions and guest request management.",
     "active": true,
-    "summary": "Practical answers from the Guest Squad team on hotel answering services, after-hours and overflow coverage, OTA inboxes and guest messaging for hotels and vacation rentals.",
     "about": "Guest Squad is a managed hospitality call center and guest operations provider for hotels, hotel groups and vacation rental operators: guest calls, reservations, guest messaging, OTA inbox management, after-hours coverage and back-office support.",
-    "coverage": "practical guides on hotel answering services, after-hours and overflow coverage, OTA inboxes and guest messaging for hotels.",
-    "focus": "hotel answering services, after-hours and overflow coverage, OTA inboxes and guest messaging",
-    "homeTitle": "Guides to hotel answering, after-hours and guest messaging",
+    "coverage": "practical guides on remote front desk implementation, property knowledge management, system permissions, arrival exceptions and guest request management.",
+    "focus": "remote front desk implementation, property knowledge management, system permissions, arrival exceptions and guest request management",
+    "homeTitle": "Operational guides for hospitality teams",
     "keywords": [
       "hospitality",
       "hotels",
-      "answering-service"
+      "guest-operations"
     ],
     "queries": [
-      "search Guest Squad articles about hotel answering service cost",
-      "read the guide to after-hours hotel front desk support"
+      "search Guest Squad articles about hotel PMS permissions",
+      "read the guide to late arrivals at hotels without reception"
     ],
     "links": [
       {

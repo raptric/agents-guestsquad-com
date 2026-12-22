@@ -15,7 +15,7 @@ status: "draft"
 author: "Guest Squad"
 title: "The question the article answers"
 description: "One or two sentences that answer it directly."
-topic: "hotel-answering-service"
+topic: "guest-operations"
 tags: ["front desk", "checklist"]
 datePublished: "2027-01-15"
 dateModified: "2027-01-15"
@@ -128,6 +128,6 @@ An error about a field's type or a missing `uid`, `status` or `author` comes fro
 - Build passes with the seven published articles.
 - The build fails on: an unknown tag, a link to a draft article, an industry named like an existing page, and a redirect to a missing page.
 - The article template above builds.
-- All 20 old-address redirects reach their new pages.
+- The retired legacy articles return 404 and are not redirected (see MIGRATION.md).
 - Home, industry, article, topic, tag and About pages, Markdown copies, sitemap, `llms.txt`, API and MCP server card respond.
 - Not tested: the in-browser (WebMCP) tools in a supporting browser, and anything on Vercel.

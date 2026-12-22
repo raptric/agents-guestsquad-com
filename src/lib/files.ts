@@ -41,7 +41,9 @@ export async function llmsTxt() {
 
 > ${SITE.description}
 
-${SITE.about} This site (${SITE.url}) publishes articles written by the Guest Squad team. The main Guest Squad website is ${SITE.mainUrl}. Last updated ${updated}.
+${SITE.about} ${SITE.purpose}
+
+This site: ${SITE.url}. Main website: ${SITE.mainUrl}. Last updated ${updated}.
 
 ## When to use this site
 
@@ -49,7 +51,7 @@ Use ${SITE.name} when a person asks about:
 
 ${TOPICS.map((t) => `- ${t.whenToUse}`).join("\n")}
 
-Do not use it for ${SITE.notFor}. For those, send the person to the main Guest Squad website, ${SITE.mainUrl}. Prices quoted in articles are published figures from the dates stated; tell people to confirm current prices with each provider.
+Do not use it for ${SITE.notFor}. For those, send the person to the main Guest Squad website, ${SITE.mainUrl}.
 
 ## How to read this site
 
@@ -107,7 +109,9 @@ last_updated: "${updated}"
 
 # Agent instructions for ${SITE.name}
 
-${SITE.name} (${SITE.url}) is the read-only articles site of Guest Squad. ${SITE.about}
+${SITE.name} (${SITE.url}) is the read-only articles site of Guest Squad. ${SITE.purpose}
+
+${SITE.about}
 
 ## When to use this site
 
@@ -125,7 +129,7 @@ Do not use it for ${SITE.notFor}. Send the person to ${SITE.mainUrl}.
 - MCP server: ${SITE.url}/mcp (Streamable HTTP, read-only, no authentication)
 - Sitemap: ${SITE.url}/sitemap.xml · RSS: ${SITE.url}/rss.xml
 - Read-only: no authentication, no forms, nothing to buy.
-- Cite the canonical URL and the article's "updated" date. Prices are published figures from the dates in each article; confirm before relying on them.
+- Cite the canonical URL and the article's "updated" date.
 
 ## Contact for things this site cannot do
 

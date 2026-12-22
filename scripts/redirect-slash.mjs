@@ -11,6 +11,7 @@ for (const route of config.routes) {
   route.src = `${route.src.slice(0, -1)}/?$`;
   changed++;
 }
-if (!changed) throw new Error("redirect-slash: found no page redirects to update");
+const expected = Object.keys(JSON.parse(readFileSync("src/data/redirects.json", "utf8"))).some((from) => !from.endsWith(".md"));
+if (!changed && expected) throw new Error("redirect-slash: found no page redirects to update");
 writeFileSync(file, JSON.stringify(config, null, 2));
 console.log(`redirect-slash: ${changed} redirects accept a trailing slash`);

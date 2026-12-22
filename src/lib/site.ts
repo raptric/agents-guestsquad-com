@@ -14,19 +14,18 @@ type Cta = { heading: string; text: string; buttons: (Link & { primary?: boolean
 /** An industry's own wording and links. Required once the industry is active. */
 export type Industry = {
   slug: string; name: string; description: string; active: boolean;
-  summary?: string; about?: string; coverage?: string; focus?: string; homeTitle?: string;
+  about?: string; coverage?: string; focus?: string; homeTitle?: string;
   keywords?: string[]; queries?: string[]; links?: Link[];
   articleCta?: Cta; footerCta?: { heading: string; primary: Link; secondary: Link };
 };
 export const INDUSTRIES = industriesData as Industry[];
 export const ACTIVE_INDUSTRIES = INDUSTRIES.filter((i) => i.active);
 
-const joined = (key: "summary" | "about" | "coverage" | "focus") => ACTIVE_INDUSTRIES.map((i) => i[key]).join(" ");
+const joined = (key: "about" | "coverage" | "focus") => ACTIVE_INDUSTRIES.map((i) => i[key]).join(" ");
 
 /** Site-wide wording is built from the active industries. */
 export const SITE = {
   ...siteData,
-  description: joined("summary"),
   about: joined("about"),
   coverage: joined("coverage"),
   focus: joined("focus"),
@@ -69,7 +68,7 @@ const TAG_LOOKUP = new Map<string, string>(
 function validate(all: Entry[], pages: Page[]) {
   const errors: string[] = [];
   for (const i of ACTIVE_INDUSTRIES)
-    for (const key of ["summary", "about", "coverage", "focus", "homeTitle", "keywords", "queries", "links", "articleCta", "footerCta"] as const)
+    for (const key of ["about", "coverage", "focus", "homeTitle", "keywords", "queries", "links", "articleCta", "footerCta"] as const)
       if (!i[key]) errors.push(`src/data/industries.json: active industry "${i.slug}" is missing "${key}"`);
   const uids = new Set<string>();
   const slugs = new Set<string>();

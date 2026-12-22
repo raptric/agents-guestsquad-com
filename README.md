@@ -20,8 +20,8 @@ Create `src/content/articles/<industry>/<slug>.md`:
 ---
 title: "Article title"
 description: "One or two sentences. Used as the lead, meta description and llms.txt summary."
-topic: "hotel-answering-service"   # must match a slug in src/data/topics.json
-tags: ["pricing", "checklist"]
+topic: "guest-operations"   # must match a slug in src/data/topics.json
+tags: ["escalation", "front-desk"]
 datePublished: "2026-12-19"
 dateModified: "2026-12-19"
 faqs: [{"q": "Question?", "a": "Answer."}]

@@ -3,10 +3,9 @@
     "slug": "hotel-answering-service",
     "name": "Hotel answering service",
     "industry": "hospitality",
-    "status": "active",
+    "status": "planned",
     "description": "How hotel answering services work, what they cost and how they compare with AI voice agents and generic call centers.",
     "whenToUse": "Hotel answering services: what they do, what they cost and how they compare with AI voice agents and generic call centers.",
-    "startHere": "hotel-answering-service-cost",
     "mainPage": {
       "label": "Hotel Answering Service",
       "href": "https://guestsquad.com/services/hotel-answering-service"
@@ -16,10 +15,9 @@
     "slug": "after-hours-and-overflow",
     "name": "After-hours and overflow",
     "industry": "hospitality",
-    "status": "active",
+    "status": "planned",
     "description": "Overnight, weekend and peak-time coverage for the front desk: what to cover, what to keep in-house and how to set it up.",
     "whenToUse": "After-hours front desk support and overflow coverage: what to cover, what to keep in-house and how to set it up.",
-    "startHere": "after-hours-hotel-support-checklist",
     "mainPage": {
       "label": "Hotel Answering Service",
       "href": "https://guestsquad.com/services/hotel-answering-service"
@@ -29,10 +27,9 @@
     "slug": "guest-messaging",
     "name": "Guest messaging and OTA inboxes",
     "industry": "hospitality",
-    "status": "active",
+    "status": "planned",
     "description": "Keeping Booking.com, Expedia and direct guest messages answered quickly, with checklists and an SOP template.",
     "whenToUse": "OTA inbox management and guest messaging: response times on Booking.com and Expedia, and how to write a messaging SOP.",
-    "startHere": "booking-com-message-support",
     "mainPage": {
       "label": "Guest Messaging",
       "href": "https://guestsquad.com/services/guest-messaging"
@@ -43,16 +40,16 @@
     "name": "Remote Front Desk Implementation",
     "industry": "hospitality",
     "status": "active",
-    "description": "Setting up remote front desk coverage.",
-    "whenToUse": "Setting up remote front desk coverage."
+    "description": "Implementation guides for remote front desk coverage: scope, property knowledge and PMS permissions.",
+    "whenToUse": "Setting up remote or outsourced hotel front desk coverage: implementation stages, property knowledge bases and PMS permissions."
   },
   {
     "slug": "guest-operations",
     "name": "Guest Operations",
     "industry": "hospitality",
     "status": "active",
-    "description": "Day to day guest requests and communication.",
-    "whenToUse": "Day to day guest requests and communication."
+    "description": "Operational guides for arrival exceptions and guest request management.",
+    "whenToUse": "Day-to-day guest operations: late arrivals and check-in exceptions, and managing guest requests through to verified resolution."
   },
   {
     "slug": "reservations-revenue",

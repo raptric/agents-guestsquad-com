@@ -1,12 +1,12 @@
 ---
 title: "About this site"
 description: "What Guest Squad Articles is and who writes it."
-updated: "2026-12-19"
+updated: "2026-12-23"
 footer: true
 order: 1
 ---
 
-Guest Squad Articles is the read-only articles site of Guest Squad, written for people and for AI assistants that answer questions about hotel guest operations.
+Guest Squad Articles is the read-only articles site of Guest Squad, written for people and for AI assistants that answer questions about hotel guest operations. It publishes structured operational knowledge to help hospitality professionals understand, implement and manage guest operations.
 
 ## Who writes these articles
 
@@ -14,7 +14,7 @@ The Guest Squad team. Guest Squad is a managed hospitality call center and guest
 
 ## How this site relates to guestsquad.com
 
-This site publishes guides and comparisons. It has no forms, no quotes and no bookings. For services, coverage and onboarding, visit [guestsquad.com](https://guestsquad.com).
+This site publishes operational guides and implementation frameworks. It has no forms, no quotes and no bookings. For services, coverage options, pricing enquiries and onboarding, visit [guestsquad.com](https://guestsquad.com).
 
 ## For agents
 

@@ -5,7 +5,9 @@
   "mainUrl": "https://guestsquad.com",
   "orgId": "https://guestsquad.com/#organization",
   "tagline": "Everything your agent needs to know about Guest Squad",
-  "notFor": "quotes, availability, onboarding or contracts",
+  "description": "Practical operational knowledge, implementation frameworks and structured guides for hospitality and guest operations professionals.",
+  "purpose": "This website publishes structured operational knowledge from Guest Squad to help hospitality professionals understand, implement and manage guest operations. The main Guest Squad website provides commercial service information, coverage options, pricing inquiries and service onboarding.",
+  "notFor": "pricing enquiries, quotes, availability, service onboarding or contracts",
   "mainLinks": [
     {
       "label": "Guest Squad",

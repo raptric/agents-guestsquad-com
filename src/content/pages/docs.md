@@ -1,7 +1,7 @@
 ---
 title: "API and MCP server"
 description: "Public, read-only JSON API, MCP server and WebMCP tools for Guest Squad Articles. No keys, no sign-up."
-updated: "2026-12-19"
+updated: "2026-12-23"
 footer: false
 order: 3
 ---
@@ -37,7 +37,7 @@ Add it to an MCP client as a remote server with the URL above. Example request:
 ```bash
 curl -s https://agents.guestsquad.com/mcp \
   -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_articles","arguments":{"query":"answering service cost"}}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_articles","arguments":{"query":"PMS permissions"}}}'
 ```
 
 ## WebMCP
