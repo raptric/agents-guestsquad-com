@@ -13,7 +13,7 @@ Tested on a local build and local server. Not yet deployed or tested on Vercel.
 9. **Full text:** root and Hospitality files hold all five bodies, one Source line each, no front matter.
 10. **Hierarchy:** root links to industry, industry to topics, topics to article Markdown. No files are generated for empty industries or topics.
 11. **JSON API:** listing, retrieval, search, industry/topic/tag filters, pagination, empty results, 400 and 404 pass; response fields match OpenAPI schemas.
-12. **MCP:** initialize, version negotiation, tools/list, all five tools, filters and errors pass. See `mcp-requests-and-responses.json`.
+12. **MCP:** initialize, version negotiation, tools/list, all five tools, filters and errors pass. See `mcp-requests-and-responses.json` (long values shortened).
 13. **Server card:** 200, application/json.
 14. **MCP resources:** supported. 13 resources (5 articles, 4 pages, 4 llms.txt), all readable.
 15. **Content negotiation:** not supported. `Accept: text/markdown` on the live site returns HTML. Not advertised. Adding it means header-matched rewrites with `Vary: Accept` in the Vercel build output (small change, testable only on a deployment, with a risk of the CDN serving the wrong format).
@@ -21,11 +21,12 @@ Tested on a local build and local server. Not yet deployed or tested on Vercel.
 17. **Parity:** Markdown, full text, API and MCP bodies match the source article with internal links made absolute.
 18. **Canonical and structured data:** canonicals unchanged; JSON-LD parses; one Organization node; BlogPosting image is the existing share image. Not run through an external validator.
 19. **Sitemap and robots.txt:** 32 HTML URLs; no Markdown, text or API URLs; no Disallow rules.
-20. **Legacy URLs:** all 35 retired HTML, Markdown and API addresses return 404; MCP and WebMCP return not found.
+20. **Legacy URLs:** all 35 retired HTML, Markdown and API addresses return 404; MCP returns not found for all seven (WebMCP checked with one).
 21. **Production build:** passes.
 22. **Open points:**
     - Five Guesty pages and one 911.gov page answer 403 to automated requests; check by hand.
-    - The article bodies have one added cross-link sentence each from earlier publishing; nothing changed in this round.
+    - Sitemap `lastmod` dates were not re-checked in this round.
+    - Takeaways and FAQs are no longer accepted as front matter fields; write them in the article body.
     - The site header still links to three services; agents.md lists all eight.
 
 Samples in this folder: `llms.txt`, `llms-full.txt`, `agents.md`, `hospitality-llms.txt`, `topic-llms.txt`, `article.md`, `api-article.json`, `mcp-get-article.json`.
