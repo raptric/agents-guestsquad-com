@@ -46,4 +46,17 @@ In browsers that support WebMCP, every page registers the same five read-only to
 
 ## Other files
 
-[llms.txt](/llms.txt), [llms-full.txt](/llms-full.txt), [agents.md](/agents.md), [search-index.json](/search-index.json), [sitemap.xml](/sitemap.xml), [rss.xml](/rss.xml). Every page also has a Markdown copy: add `.md` to its path.
+[llms.txt](/llms.txt), [llms-full.txt](/llms-full.txt), [agents.md](/agents.md), [search-index.json](/search-index.json), [sitemap.xml](/sitemap.xml), [rss.xml](/rss.xml). 
+
+## Markdown
+
+Every page has a Markdown copy, available two ways:
+
+- Its `.md` URL: replace the trailing slash with `.md`. The home page is `/index.md`.
+- Content negotiation: request the page URL with `Accept: text/markdown`.
+
+```bash
+curl -H "Accept: text/markdown" https://agents.guestsquad.com/hospitality/hotel-pms-permissions/
+```
+
+HTML is returned unless Markdown is clearly preferred: it must be the only type listed, or carry the highest weight while HTML does not. A tie such as `text/markdown, text/html` returns HTML, and `q=0` rejects Markdown. Responses send `Vary: Accept`, and there is no switching by user agent. Cite the canonical HTML URL.

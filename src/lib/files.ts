@@ -68,11 +68,16 @@ const citation = `- Cite the individual article's canonical HTML URL.
 
 Use the Markdown, JSON API and MCP representations to retrieve content. Use the canonical HTML URL as the citation.`;
 
-const conversion = (a: Article) => `Every page has a Markdown copy: replace the trailing slash with \`.md\`.
+const NEGOTIATION = "Or request the page address itself with the header `Accept: text/markdown`.";
+
+const conversion = (a: Article) => `Every page has a Markdown copy: replace the trailing slash with \`.md\`. ${NEGOTIATION}
 
 - HTML: ${articleUrl(a.id)}
 - Markdown: ${mdUrl(a.id)}
-- Home page as Markdown: ${SITE.url}/index.md`;
+- Home page as Markdown: ${SITE.url}/index.md
+- Same Markdown by content negotiation: \`curl -H "Accept: text/markdown" ${articleUrl(a.id)}\`
+
+Cite the canonical HTML URL, whichever way the article was retrieved.`;
 
 const endpoints = () => [
   `- Home page as Markdown: ${SITE.url}/index.md`,
@@ -193,6 +198,8 @@ ${tagCounts(own)}
 
 ## Retrieval
 
+Each article is available as Markdown at its `.md` URL. ${NEGOTIATION}
+
 - Industry page: ${industryUrl(slug)} (Markdown: ${SITE.url}/${slug}.md)
 - All ${i.name} articles in one file: ${SITE.url}/${slug}/llms-full.txt
 - API: ${SITE.url}/api/v1/articles?industry=${slug}
@@ -222,6 +229,10 @@ ${useCasesOf([t]).map((u) => `- ${u}`).join("\n")}
 ## Articles
 
 ${own.map(entry).join("\n")}
+
+## Retrieval
+
+Each article is available as Markdown at its `.md` URL. ${NEGOTIATION}
 
 ## Related indexes
 

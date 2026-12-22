@@ -51,7 +51,7 @@ An article whose `topic` is not in `topics.json` fails the build with a clear er
 
 | URL | Purpose |
 | --- | --- |
-| `/<slug>/` and `/<slug>.md` | Article and its Markdown twin |
+| `/<slug>/` and `/<slug>.md` | Article and its Markdown twin (also served for `Accept: text/markdown`, see `scripts/negotiate.mjs`) |
 | `/index.md`, `/agents.md` | Home as Markdown, instructions for agents |
 | `/llms.txt`, `/llms-full.txt` | Site index, all articles in one file |
 | `/search-index.json` | Articles, topics and tags as JSON |
