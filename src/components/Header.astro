@@ -4,7 +4,7 @@ const { industry } = Astro.props as { industry?: string };
 const all = linksFor(industry);
 const links = all.slice(0, -1); // the main-site link stays in the menu and footer
 ---
-<header class="topbar">
+<header class="topbar" data-std="site-header">
   <div class="topbar-inner">
     <a class="brand" href="/">
       <img src="/brand-assets/guestsquad-logo-horizontal.svg" alt="" width="160" height="34" />

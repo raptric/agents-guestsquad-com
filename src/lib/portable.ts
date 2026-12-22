@@ -39,3 +39,37 @@ export const faqsOf = (body: string): { q: string; a: string }[] =>
       return { q: q.trim(), a: rest.join("\n").trim() };
     })
     .filter((f) => f.q && f.a);
+
+/** Markdown reduced to the text a reader sees, for structured data. */
+export const plainText = (markdown: string): string =>
+  lf(markdown)
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, "")
+    .replace(/(\*\*|__|`)/g, "")
+    .replace(/(^|\W)[*_]([^*_\n]+)[*_](?=\W|$)/g, "$1$2")
+    .replace(/(\p{L})'(?=\p{L})/gu, "$1’") // the page renderer curls apostrophes and quotes
+    .replace(/(^|[\s(])"([^"]+)"/g, "$1“$2”")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** Words in a Markdown body, ignoring table rules, bullets and other syntax. */
+export const wordCount = (markdown: string): number =>
+  plainText(markdown).split(" ").filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+
+/** Wrap the takeaways and FAQ parts of rendered article HTML in labelled sections. The text is unchanged. */
+export function markRegions(html: string): string {
+  const regions: [string, RegExp][] = [
+    ["takeaways", /^<h2 id="(key-takeaways)"/],
+    ["faq", /^<h2 id="(frequently-asked-questions|common-questions|faqs?)"/],
+  ];
+  return html
+    .split(/(?=<h2[\s>])/)
+    .map((part) => {
+      for (const [name, heading] of regions) {
+        const id = part.match(heading)?.[1];
+        if (id) return `<section data-std="${name}" aria-labelledby="${id}">\n${part.trimEnd()}\n</section>\n`;
+      }
+      return part;
+    })
+    .join("");
+}

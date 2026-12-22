@@ -1,0 +1,168 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://guestsquad.com/#organization",
+    "name": "Guest Squad",
+    "alternateName": "GuestSquad",
+    "url": "https://guestsquad.com/",
+    "description": "Guest Squad is a managed hospitality call center and guest operations provider for hotels, hotel groups and vacation rental operators: guest calls, reservations, guest messaging, OTA inbox management, after-hours coverage and back-office support.",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://guestsquad.com/brand-assets/GuestSquad.png"
+    },
+    "areaServed": "Worldwide",
+    "sameAs": [
+      "https://www.linkedin.com/company/guest-squad/",
+      "https://www.crunchbase.com/organization/guest-squad"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://agents.guestsquad.com/#website",
+        "url": "https://agents.guestsquad.com/",
+        "name": "Guest Squad Articles",
+        "description": "Practical operational knowledge, implementation frameworks and structured guides for hospitality and guest operations professionals.",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://guestsquad.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://agents.guestsquad.com/hospitality/hotel-property-knowledge-base/#webpage",
+        "url": "https://agents.guestsquad.com/hospitality/hotel-property-knowledge-base/",
+        "name": "How to Build a Property Knowledge Base for Remote Hotel Teams",
+        "description": "Build a hotel property knowledge base with approved policies, procedures, conditional rules, access permissions and operational readiness tests.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://agents.guestsquad.com/#website"
+        },
+        "publisher": {
+          "@id": "https://guestsquad.com/#organization"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://agents.guestsquad.com/brand-assets/og-image.jpg"
+        }
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": "https://agents.guestsquad.com/hospitality/hotel-property-knowledge-base/#article",
+        "headline": "How to Build a Property Knowledge Base for Remote Hotel Teams",
+        "description": "Build a hotel property knowledge base with approved policies, procedures, conditional rules, access permissions and operational readiness tests.",
+        "url": "https://agents.guestsquad.com/hospitality/hotel-property-knowledge-base/",
+        "mainEntityOfPage": {
+          "@id": "https://agents.guestsquad.com/hospitality/hotel-property-knowledge-base/#webpage"
+        },
+        "image": "https://agents.guestsquad.com/brand-assets/og-image.jpg",
+        "isPartOf": {
+          "@id": "https://agents.guestsquad.com/#website"
+        },
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://guestsquad.com/#organization",
+          "name": "Guest Squad",
+          "url": "https://guestsquad.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://guestsquad.com/#organization",
+          "name": "Guest Squad",
+          "url": "https://guestsquad.com/"
+        },
+        "articleSection": "Remote Front Desk Implementation",
+        "keywords": "knowledge management, onboarding, front desk, hotel policies, SOP, operational readiness",
+        "wordCount": 2132,
+        "inLanguage": "en",
+        "about": {
+          "@id": "https://guestsquad.com/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Articles",
+            "item": "https://agents.guestsquad.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Hospitality",
+            "item": "https://agents.guestsquad.com/hospitality/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Remote Front Desk Implementation",
+            "item": "https://agents.guestsquad.com/hospitality/topics/remote-front-desk-implementation/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "How to Build a Property Knowledge Base for Remote Hotel Teams",
+            "item": "https://agents.guestsquad.com/hospitality/hotel-property-knowledge-base/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://agents.guestsquad.com/hospitality/hotel-property-knowledge-base/#faq",
+        "isPartOf": {
+          "@id": "https://agents.guestsquad.com/hospitality/hotel-property-knowledge-base/#webpage"
+        },
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What should a hotel knowledge base include?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It should contain approved property information, booking terms, policies, operating procedures, FAQs, conditional rules, escalation contacts and references to authoritative sources."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a hotel FAQ and a knowledge base?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A FAQ provides answers to common questions. An operational knowledge base also defines procedures, decision authority, restrictions and escalation requirements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How often should hotel property knowledge be updated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Update it whenever governing policies, facilities, procedures or contacts change. Use scheduled reviews to identify additional gaps and outdated records."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can multiple hotels share a single knowledge base?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Hotels can share group-level standards while maintaining separate property-level instructions, permissions and approved exceptions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the same knowledge base support human teams and AI assistants?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, provided each system retrieves the appropriate approved information and respects its access permissions and operational authority. Using a shared knowledge source does not mean every record should be accessible to every assistant."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -218,6 +218,8 @@ export function tagDescription(tag: { name: string; description?: string; articl
 
 export const articleUrl = (slug: string) => `${SITE.url}/${slug}/`;
 
+/** Absolute URL of the article's share image, or the site-wide one. */
+export const imageUrl = (a?: Article) => new URL(a?.data.image ?? "/brand-assets/og-image.jpg", SITE.url).href;
 export const fmtDate = (iso: string, long = false) =>
   new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", {
     day: "numeric",

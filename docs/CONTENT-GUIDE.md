@@ -62,6 +62,10 @@ Write them in the article text; the API, search index and MCP read them from the
 - `## Key takeaways`, followed by a bullet list.
 - `## Frequently asked questions`, with one `### question` per answer.
 
+## Share image
+
+Optional: `image: /og/<slug>.jpg` in the front matter (1200x630, file under `public/`). Without it the shared Guest Squad image is used.
+
 ## Publish it
 
 Add `datePublished` and `dateModified`, set the topic to `active` if it is planned, then:

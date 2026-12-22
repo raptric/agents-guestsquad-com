@@ -1,4 +1,5 @@
-import { AUTHOR, PUBLISHER, SITE, TOPICS, articleUrl, pageUrl, topicOf, topicUrl, industryOf, industryUrl, type Article, type Page } from "./site";
+import { faqsOf, plainText } from "./portable";
+import { AUTHOR, imageUrl, PUBLISHER, SITE, TOPICS, articleUrl, pageUrl, topicOf, topicUrl, industryOf, industryUrl, type Article, type Page } from "./site";
 
 export const organizationSchema = () => ({
   "@context": "https://schema.org",
@@ -62,10 +63,11 @@ export const articleSchema = (a: Article, words: number) => {
     {
       "@type": "WebPage", "@id": `${url}#webpage`, url, name: a.data.title, description: a.data.description,
       inLanguage: "en", isPartOf: { "@id": `${SITE.url}/#website` }, publisher: { "@id": SITE.orgId },
+      primaryImageOfPage: { "@type": "ImageObject", url: imageUrl(a) },
     },
     {
       "@type": "BlogPosting", "@id": `${url}#article`, headline: a.data.title, description: a.data.description, url,
-      mainEntityOfPage: { "@id": `${url}#webpage` }, image: `${SITE.url}/brand-assets/og-image.jpg`, isPartOf: { "@id": `${SITE.url}/#website` },
+      mainEntityOfPage: { "@id": `${url}#webpage` }, image: imageUrl(a), isPartOf: { "@id": `${SITE.url}/#website` },
       datePublished: a.data.datePublished, dateModified: a.data.dateModified,
       author: organizationRef(AUTHOR),
       publisher: organizationRef(PUBLISHER), articleSection: topic.name, keywords: a.data.tags.join(", "),
@@ -78,6 +80,13 @@ export const articleSchema = (a: Article, words: number) => {
       { name: a.data.title, url },
     ]),
   ];
+  const faqs = faqsOf(a.body ?? "");
+  if (faqs.length) {
+    graph.push({
+      "@type": "FAQPage", "@id": `${url}#faq`, isPartOf: { "@id": `${url}#webpage` }, inLanguage: "en",
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: plainText(f.q), acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })),
+    });
+  }
   return { "@context": "https://schema.org", "@graph": graph };
 };
 

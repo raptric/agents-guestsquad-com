@@ -1,10 +1,9 @@
-import { absolutize, faqsOf, takeawaysOf } from "./portable";
+import { absolutize, faqsOf, takeawaysOf, wordCount } from "./portable";
 import { AUTHOR, PUBLISHER, SITE, TOPICS, ACTIVE_INDUSTRIES, industrySlugOf, industryOf, industryUrl, articleUrl, getArticles, getTags, slugOf, slugify, topicOf, topicUrl, type Article } from "./site";
 
 /** Everything the API, MCP server and search index expose. Built from the same content collection as the pages,
  *  so a published article is included automatically on the next deploy. */
 
-const wc = (s: string) => s.split(/\s+/).filter(Boolean).length;
 const mdUrl = (slug: string) => `${SITE.url}/${slug}.md`;
 const apiUrl = (slug: string) => `${SITE.url}/api/v1/articles/${slug}`;
 const strip = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_`#>|]/g, " ");
@@ -25,7 +24,7 @@ export function articleSummary(a: Article) {
     publisher: PUBLISHER,
     published: a.data.datePublished,
     updated: a.data.dateModified,
-    word_count: wc(a.body ?? ""),
+    word_count: wordCount(a.body ?? ""),
     url: articleUrl(a.id),
     markdown_url: mdUrl(a.id),
     api_url: apiUrl(slugOf(a)),

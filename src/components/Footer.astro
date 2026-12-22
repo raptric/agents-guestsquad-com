@@ -8,7 +8,7 @@ const topics = TOPICS.filter((t) => !scope || t.industry === scope.slug);
 const year = new Date().getFullYear();
 ---
 {slim ? (
-<footer class="site-footer-slim">
+<footer class="site-footer-slim" data-std="site-footer">
   <div class="wrap footer-slim">
     <a class="footer-visit" href={SITE.mainUrl}>Visit {SITE.brand} <span aria-hidden="true">↗</span></a>
     <nav class="footer-links" aria-label="Site resources">
@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 ) : (
-<footer class="site-footer">
+<footer class="site-footer" data-std="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-cta">
       <p>{cta.heading}</p>

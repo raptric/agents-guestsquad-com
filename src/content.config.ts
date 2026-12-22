@@ -18,6 +18,7 @@ const articles = defineCollection({
     uid: z.string(),
     status: z.enum(["draft", "review", "published", "retired"]),
     seoTitle: z.string().optional(),
+    image: z.string().regex(/^(\/|https:\/\/)/).optional(), // share image; a path under public/ or an https URL
     reviewer: z.string().optional(),
     sources: z.array(z.object({ title: z.string(), url: z.url() })).default([]),
     relatedArticles: z.array(z.string()).default([]),

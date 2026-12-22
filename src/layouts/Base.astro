@@ -3,7 +3,7 @@ import "@fontsource-variable/inter";
 import "../styles/base.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { AUTHOR, SITE } from "../lib/site";
+import { AUTHOR, SITE, imageUrl } from "../lib/site";
 import { organizationSchema } from "../lib/schema";
 
 interface Props {
@@ -21,13 +21,14 @@ interface Props {
   skipTarget?: string;
   skipLabel?: string;
   industry?: string;
+  image?: string;
 }
 const {
   title, description, path, md, type = "website", schema, published, modified, section, tags = [],
-  bodyClass, skipTarget = "#main", skipLabel = "Skip to content", industry,
+  bodyClass, skipTarget = "#main", skipLabel = "Skip to content", industry, image,
 } = Astro.props;
 const canonical = `${SITE.url}${path}`;
-const og = `${SITE.url}/brand-assets/og-image.jpg`;
+const og = image ?? imageUrl();
 ---
 <!doctype html>
 <html lang="en">

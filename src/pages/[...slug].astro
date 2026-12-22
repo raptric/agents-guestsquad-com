@@ -1,8 +1,9 @@
 ---
 import { render } from "astro:content";
+import { markRegions, wordCount } from "../lib/portable";
 import Base from "../layouts/Base.astro";
 import ArticleCard from "../components/ArticleCard.astro";
-import { AUTHOR, SITE, getArticles, getPages, topicOf, slugify, slugOf, industryOf, topicPath, fmtDate } from "../lib/site";
+import { AUTHOR, SITE, getArticles, getPages, topicOf, slugify, slugOf, industryOf, topicPath, fmtDate, imageUrl } from "../lib/site";
 import { articleSchema, pageSchema } from "../lib/schema";
 
 export async function getStaticPaths() {
@@ -19,7 +20,9 @@ const topic = article ? topicOf(article) : undefined;
 const industry = article ? industryOf(article) : undefined;
 const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2);
-const words = (entry.body ?? "").split(/\s+/).filter(Boolean).length;
+const words = wordCount(entry.body ?? "");
+const html = article ? markRegions(article.rendered?.html ?? "") : "";
+if (article && !html) throw new Error(`No rendered HTML for ${article.id}`);
 // Hand-picked related articles first, then same topic, then the rest.
 const picked = article ? article.data.relatedArticles : [];
 const rank = (a: (typeof all)[number]) =>
@@ -41,17 +44,18 @@ const related = article
   modified={article.data.dateModified}
   section={topic.name}
   tags={article.data.tags}
+  image={imageUrl(article)}
 >
   <main id="main" class="wrap article-main">
-    <article class="article" aria-labelledby="article-title">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
+    <article class="article" data-std="article" aria-labelledby="article-title">
+      <nav class="breadcrumb" data-std="breadcrumb" aria-label="Breadcrumb">
         <ol>
           <li><a href="/">Articles</a></li>
           <li><a href={`/${industry.slug}/`}>{industry.name}</a></li>
           <li><a href={`${topicPath(topic)}/`}>{topic.name}</a></li>
         </ol>
       </nav>
-      <header>
+      <header data-std="article-head">
         <h1 id="article-title" class="article-title">{article.data.title}</h1>
         <p class="byline">
           <span>By {hasAbout ? <a href="/about/">{AUTHOR.name}</a> : AUTHOR.name}</span>
@@ -65,28 +69,28 @@ const related = article
       </header>
       <p class="article-lead">{article.data.description}</p>
       {toc.length > 1 && (
-        <nav class="toc" aria-labelledby="toc-title">
+        <nav class="toc" data-std="toc" aria-labelledby="toc-title">
           <h2 id="toc-title">In this article</h2>
           <ol class={toc.some((h) => /^\d+\./.test(h.text)) ? "toc-unnumbered" : undefined}>
             {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
           </ol>
         </nav>
       )}
-      <div class="prose"><Content /></div>
+      <div class="prose" data-std="article-body" set:html={html} />
       {article.data.sources.length > 0 && (
         <section class="sources" aria-labelledby="sources-title">
           <h2 id="sources-title">Sources</h2>
           <ul>{article.data.sources.map((s) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
         </section>
       )}
-      <aside class="cta-card" aria-labelledby="cta-title">
+      <aside class="cta-card" data-std="cta" aria-labelledby="cta-title">
         <div class="cta-text"><h2 id="cta-title">{industry.articleCta!.heading}</h2><p>{industry.articleCta!.text}</p></div>
         <div class="btn-row">
           {industry.articleCta!.buttons.map((b) => <a class={b.primary ? "btn btn-gold" : "btn btn-ghost"} href={b.href}>{b.label}</a>)}
         </div>
       </aside>
     </article>
-    <section class="related" aria-labelledby="related-title">
+    <section class="related" data-std="related" aria-labelledby="related-title">
       <div class="related-head">
         <h2 id="related-title" class="section-title">Related articles</h2>
         <a class="inline-link" href={`${topicPath(topic)}/`}>All in {topic.name}</a>
